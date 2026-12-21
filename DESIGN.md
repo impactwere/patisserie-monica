@@ -1,50 +1,41 @@
-# DESIGN · La Pâtisserie de Mónica
+# DESIGN.md · La Pâtisserie de Mónica
 
-**Dirección: «el rótulo de la tienda».** Sale del propio local: pared crema, rótulo manuscrito en verde botella y una flor de
-cinco pétalos turquesa. La web es esa pared: crema, el nombre en grande en verde, la bollería en foto y la flor como sello.
+**Dirección (v2, 21/12/2026):** «MentaCanela con el rótulo de la tienda». Por petición del CEO, la web copia la estructura,
+el motor y los gestos de la de MentaCanela (`Proyectos/MentaCanela/WEB_mentacanela`) y cambia la paleta, las letras y el
+diseño de las piezas para que sea de esta pastelería.
 
-Referencias de la galería (`referencias-webs/galeria`):
-- `kinfolk`: mucho vacío y una pieza grande; lujo por contención.
-- `le-labo`: artesanía creíble, foto del producto real y logo pequeño.
-- `locomotive`: nombre en serif enorme como titular y un sello tipográfico propio.
+## Qué se copia de MentaCanela
+- Estructura: portada con foto a sangre y degradado crema a la izquierda, «Cómo funciona» con tres pasos y foto, vitrina con
+  buscador, saltos con icono y tarjetas con foto, alérgenos con los 14 iconos, «Visítanos» con horario, consejos en carrusel y
+  tarjeta con foto, galería, pie oscuro, botones flotantes (cómo llegar, llamar, asistente) y barra inferior en el móvil.
+- Motor: `web.js` (ficha de producto, «− 1 +» en la tarjeta, hoja del pedido, la pieza que vuela al botón, aviso corto),
+  `plantillas.js` y `construir.py` (las mismas plantillas en el servidor y en el navegador), `efectos.js` (apariciones,
+  carrusel, foto que se enfoca al cargar).
 
-Elegida sin preguntar (el encargo decía «utiliza la estética del lugar» y «prepara ya»). Dos alternativas que se descartaron:
-foto a sangre con titular encima (tipo `rapha`), que se queda sin fuerza con las fotos provisionales, y una editorial en blanco y
-negro (tipo `cereal`), que no se parece a la tienda.
+## Qué cambia
+| | MentaCanela | La Pâtisserie de Mónica |
+|---|---|---|
+| Fondo | crema #FBF7F0 | pared de la tienda #F8F2E8 / #F1E7D6 |
+| Acento | verde menta #17773F | turquesa de la flor #2E8B78 y verde #23705F en botones |
+| Oscuro | cacao #2B1F17 | verde rótulo #1D2B25 (franja y pie) |
+| Letras | Fraunces + DM Sans | Instrument Serif (cursiva para el nombre y los precios, como el rótulo) + Figtree |
+| Tarjeta | foto cuadrada, sombra | foto en **arco de escaparate**, borde fino, sin sombra hasta el hover |
+| Precio | negrita sans | serif cursiva, como escrito en pizarra |
+| Pedido | bandeja de madera con platos | **caja de cartón kraft** con cada pieza en su cápsula de papel |
+| Confirmación | visto dentro de un círculo | **la flor del logotipo** girando hasta quedarse como sello |
+| Flujo | pedido en mesa por QR y pago simulado | encargo para recoger: día, hora, nombre y teléfono; se paga en la tienda |
 
 ## Tokens
-| Papel | Valor |
-|---|---|
-| Fondo (pared) | `#F4EEE3` |
-| Superficie (papel de la caja) | `#FBF8F2` |
-| Tinta (rótulo) | `#1F3D31` |
-| Texto secundario | `#4F5D55` (6,9:1 sobre el fondo) |
-| Línea | `#E0D6C4` |
-| Acento: la flor | `#2E8B78` (solo en la flor, el foco y la marca de «añadido»; nunca en texto pequeño) |
-| Aviso (errores) | `#A3341F` |
+- Colores: `--crema #F8F2E8`, `--crema2 #F1E7D6`, `--papel #FFF`, `--linea #E6DBC8`, `--menta #23705F`, `--menta-osc #1F3D31`,
+  `--menta-logo #2E8B78`, `--canela #9A5B23`, `--cacao #1D2B25`, `--texto #2F2E29`, `--suave #625C53`, `--kraft #C9A273`.
+- Radios: 12 / 18 / 22 px y arco `999px 999px 14px 14px` en la foto de la tarjeta. Curva `cubic-bezier(.2,.7,.2,1)`.
+- Movimiento: solo responde a acciones (añadir, abrir, confirmar) y lo que entra al bajar; con «reducir movimiento» nada se mueve.
 
-- Letras: **Instrument Serif** (titulares y precios grandes; cursiva para el nombre) y **Figtree** variable (todo lo demás).
-  Las dos OFL, en `fuentes-web/`.
-- Escala (px): 13 · 15 · 17 · 20 · 26 · 36 · 56 · clamp(56–132) para el rótulo. 8 tamaños.
-- Espacios: múltiplos de 4 (4, 8, 12, 16, 24, 32, 48, 72, 112).
-- Radios: 4 (botones, campos), 12 (fotos, hojas), 999 (contador «− 1 +»).
-- Una curva: `cubic-bezier(.2,.7,.2,1)`, 180 ms al tocar y 600 ms la entrada.
-
-## Reglas
-- Una acción principal por pantalla: «Encargar para recoger» en el héroe, «+» en la vitrina y «Enviar encargo» en la hoja.
-- Botones rectos de radio 4: el principal en tinta con letra crema y el secundario con borde de tinta. Sin cápsulas ni flechas.
-- Fotos cuadradas (12 px de radio) y una vertical en el héroe. Sin pies de foto.
-- Precios en serif, con espacio fijo antes del €.
-- Lo que no está confirmado lleva su marca: los precios «orientativos» en la cabecera de la vitrina y el horario «por confirmar» salvo el lunes.
-
-## Gesto de firma: la flor
-La flor de cinco pétalos del logo, siempre igual: en el rótulo, como sello sobre la foto de la portada, en el botón «Mi encargo»
-(gira un pétalo, 72°, cada vez que se añade algo: así se sabe que ha entrado) y como sello grande al confirmar el encargo.
-
-## Movimiento
-Entrada del héroe una vez al cargar y el giro de la flor al añadir. Todo lo demás solo responde al tocar (hundirse al pulsar,
-subrayado al pasar). Con «reducir movimiento» no se mueve nada y todo se ve en su sitio.
+## Fotos
+Generadas con GPT (Codex con la cuenta de ChatGPT) con un mismo estilo: mármol cálido, pared crema, luz de ventana por la
+izquierda, detalles turquesa. Encargos en `Proyectos/Patisserie_Monica/Imágenes/gpt/`. Se cambian por fotos de la tienda
+cuando las den (con permiso escrito).
 
 ## Lo que no se hace
-Fondo oscuro, Cinzel o Cormorant, antetítulos en mayúsculas, rejillas de tarjetas con icono, desplegables para esconder,
-partículas o brillos, avisos flotantes, estrellas o notas de reseñas, frases de relleno, «abierto ahora» sacado de un horario sin confirmar.
+Fondos oscuros con brillos, partículas, antetítulos en mayúsculas, inventar reseñas o «lo más vendido», enseñar «abierto
+ahora» de un día sin confirmar, valoración de Google en la página.

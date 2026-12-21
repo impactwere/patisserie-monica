@@ -1,89 +1,44 @@
-"""La Pâtisserie de Mónica · construye la web a partir de ficha.json.
-
-    python construir.py
-
-Escribe ficha.js (los datos para el navegador) y rellena en index.html los bloques marcados con <!--NOMBRE-->…<!--/NOMBRE-->:
-la vitrina, los saltos, el horario, el aviso de alérgenos, la línea de hoy y el JSON-LD. La vitrina sale solo de aquí (la
-página la mejora con JavaScript, no la vuelve a pintar), así se ve y se indexa sin JavaScript y no hay dos versiones (W0067).
+"""Construye la web de La Pâtisserie de Mónica a partir de ficha.json (el constructor de MentaCanela).
+   python construir.py  → escribe ficha.js y estampa en index.html la vitrina, los saltos, el horario, los alérgenos, los
+                          consejos y el JSON-LD, con las mismas plantillas que usa la web en vivo (plantillas.js, ejecutado
+                          con node): así las dos pintan lo mismo (W0067).
+Una foto que no existe en img/fotos/ se quita del producto (la web no enseña imágenes rotas).
 """
-import html
-import json
-import pathlib
-import re
+import html as H, json, pathlib, re, subprocess, sys
 
-AQUI = pathlib.Path(__file__).parent
-F = json.loads((AQUI / 'ficha.json').read_text(encoding='utf-8'))
-e = lambda s: html.escape(str(s), quote=True)
+sys.stdout.reconfigure(encoding='utf-8')
+AQUI = pathlib.Path(__file__).resolve().parent
 
 
-def euros(x):
-    return f"{x:.2f}".replace('.', ',') + '\u00a0€'
-
-
-def tramos(t):
-    return ' y '.join(f'{a}–{c}' for a, c in t) if t else 'Cerrado'
-
-
-def producto(p):
-    foto = (f'<img src="img/fotos/{e(p["foto"])}.webp" alt="{e(p["nombre"])}" width="640" height="640" loading="lazy" decoding="async">'
-            if p.get('foto') else '<svg class="sinfoto-flor" aria-hidden="true"><use href="#flor"/></svg>')
-    et = ''.join(f'<span class="etiqueta">{e(F["etiquetas"][x]["txt"])}</span>' for x in p.get('etiquetas', []) if x in F['etiquetas'])
-    grupos = p.get('grupos', [])
-    opciones = ''
-    if grupos:
-        g = F['grupos'][grupos[0]]
-        opciones = f'<p class="prod-opc">{e(g["nombre"].strip("¿?"))}: {e(", ".join(i["nombre"].lower() for i in g["items"]))}</p>'
-    nom = p.get('corto') or p['nombre']
-    return f'''<article class="prod{' prod-sinfoto' if not p.get('foto') else ''}" id="p-{e(p['id'])}" data-id="{e(p['id'])}"{' data-opciones' if grupos else ''}>
-  <div class="prod-foto">{foto}</div>
-  <div class="prod-tx">
-    <h4 class="prod-nombre">{e(p['nombre'])}</h4>
-    <p class="prod-desc">{e(p['desc'])}</p>
-    {opciones}{f'<p class="prod-et">{et}</p>' if et else ''}
-  </div>
-  <div class="prod-pie">
-    <span class="precio" data-assumed>{euros(p['precio'])}</span>
-    <div class="cant js-solo" data-cant="0">
-      <button class="cant-menos" type="button" aria-label="Quitar un {e(nom)}" disabled><svg aria-hidden="true"><use href="#i-menos"/></svg></button>
-      <output class="cant-n" aria-label="Unidades de {e(nom)} en tu encargo">0</output>
-      <button class="cant-mas" type="button" aria-label="Añadir {e(nom)}"><svg aria-hidden="true"><use href="#i-mas"/></svg></button>
-    </div>
-  </div>
-</article>'''
-
-
-def vitrina():
-    v = []
+def ficha_efectiva():
+    F = json.loads((AQUI / 'ficha.json').read_text(encoding='utf-8'))
+    faltan = []
     for s in F['secciones']:
-        prods = '\n'.join(producto(p) for p in s['platos'] if not p.get('oculto'))
-        v.append(f'''<section class="parte" id="s-{e(s['id'])}" aria-labelledby="t-{e(s['id'])}">
-  <div class="parte-cab"><h3 class="parte-titulo" id="t-{e(s['id'])}">{e(s['nombre'])}</h3><p class="parte-intro">{e(s.get('intro', ''))}</p></div>
-  <div class="prods">
-{prods}
-  </div>
-</section>''')
-    return '\n'.join(v)
+        for p in s['platos']:
+            if p.get('foto') and not (AQUI / 'img' / 'fotos' / f"{p['foto']}.webp").exists():
+                faltan.append(p['foto']); p.pop('foto')
+    if faltan:
+        print('Aviso: sin foto todavía (se enseñan en fila, sin imagen):', ', '.join(sorted(set(faltan))))
+    return {k: v for k, v in F.items() if not k.startswith('_')}
 
 
-def saltos():
-    return ''.join(f'<a href="#s-{e(s["id"])}">{e(s.get("salto") or s["nombre"])}</a>' for s in F['secciones'])
+def render(F):
+    js = r"""
+const MC = require('./nucleo.js'); const P = require('./plantillas.js');
+let d = ''; process.stdin.on('data', (c) => d += c).on('end', () => { const F = JSON.parse(d);
+  process.stdout.write(JSON.stringify({ carta: P.cartaHTML(F), saltos: P.saltosHTML(F), horario: P.horarioHTML(F), leyenda: P.leyendaAlergenosHTML(), resenas: P.resenasHTML(F) })); });
+"""
+    r = subprocess.run(['node', '-e', js], input=json.dumps(F), capture_output=True, text=True, encoding='utf-8', cwd=AQUI)
+    if r.returncode:
+        sys.exit(r.stderr)
+    return json.loads(r.stdout)
 
 
-def horario():
-    conf = set(F.get('diasConfirmados', []))
-    filas = ''.join(
-        f'<tr data-dia="{i}"><th scope="row">{e(h["dia"])}</th><td>{e(tramos(h["tramos"]))}</td><td class="h-conf">{"" if F.get("horarioConfirmado") or i in conf else "por confirmar"}</td></tr>'
-        for i, h in enumerate(F['horario']))
-    nota = '' if F.get('horarioConfirmado') else '<p class="horario-nota">Solo el lunes está comprobado en su ficha de Google. Antes de ir en otro día, llama al 949 20 03 32.</p>'
-    return f'<table class="horario"><caption class="oculto">Horario de la tienda</caption><tbody>{filas}</tbody></table>{nota}'
+def esc(s):
+    return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
 
-def hoy():
-    h = F['horario'][0]
-    return f'<p class="heroe-hoy" id="hoy">Lunes: {e(tramos(h["tramos"]))}</p>'
-
-
-def jsonld():
+def jsonld(F):
     dias = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
     d = {'@context': 'https://schema.org', '@type': 'Bakery', 'name': F['nombre'], 'telephone': '+34 ' + F['telefono'],
          'address': {'@type': 'PostalAddress', 'streetAddress': F['direccion'], 'postalCode': '19005', 'addressLocality': 'Guadalajara', 'addressCountry': 'ES'}}
@@ -95,23 +50,32 @@ def jsonld():
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
 
 
-def rellena(txt, nombre, contenido):
-    patron = re.compile(rf'<!--{nombre}-->.*?<!--/{nombre}-->', re.S)
-    assert len(patron.findall(txt)) == 1, f'falta o se repite el bloque {nombre}'
-    return patron.sub(lambda _: f'<!--{nombre}-->{contenido}<!--/{nombre}-->', txt)
+def estampa(html, marca, contenido):
+    patron = re.compile(r'<!--%s-->.*?<!--/%s-->' % (marca, marca), re.S)
+    nuevo = f'<!--{marca}-->{contenido}<!--/{marca}-->'
+    if patron.search(html):
+        return patron.sub(lambda _: nuevo, html)
+    assert f'<!--{marca}-->' in html, f'falta la marca {marca} en index.html'
+    return html.replace(f'<!--{marca}-->', nuevo)
 
 
 def main():
-    pag = AQUI / 'index.html'
-    t = pag.read_text(encoding='utf-8')
-    for n, c in [('JSONLD', jsonld()), ('HOY', hoy()), ('SALTOS', saltos()), ('VITRINA', '\n' + vitrina() + '\n'),
-                 ('ALERGENOS', e(F['alergenosTexto'])), ('HORARIO', horario())]:
-        t = rellena(t, n, c)
-    pag.write_bytes(t.replace('\r\n', '\n').encode('utf-8'))
-    datos = {k: v for k, v in F.items() if not k.startswith('_')}
-    (AQUI / 'ficha.js').write_bytes(('/* Generado por construir.py desde ficha.json: no editar a mano. */\nwindow.FICHA = ' + json.dumps(datos, ensure_ascii=False) + ';\n').encode('utf-8'))
+    F = ficha_efectiva()
+    (AQUI / 'ficha.js').write_text('/* Generado por construir.py desde ficha.json: no editar a mano. */\nwindow.FICHA = ' + json.dumps(F, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
+    R = render(F)
+    html = (AQUI / 'index.html').read_text(encoding='utf-8')
+    for marca, cont in [('JSONLD', jsonld(F)), ('SALTOS', R['saltos']), ('CARTA', R['carta']), ('HORARIO', R['horario']),
+                        ('LEYENDA', R['leyenda']), ('RESENAS', R['resenas']), ('ALERGENOS', esc(F['alergenosTexto'])),
+                        ('DIRECCION', esc(f"{F['direccion']} · {F['ciudad']}")), ('TELEFONO', esc(F['telefono']))]:
+        html = estampa(html, marca, cont)
+    # enlaces con su destino ya en el HTML (funcionan sin JavaScript)
+    tel = 'tel:+34' + re.sub(r'\D', '', F['telefono'])
+    html = re.sub(r'data-tel href="[^"]*"', f'data-tel href="{tel}"', html)
+    for i, k in [('dMapa', 'mapa'), ('dOpi', 'opiniones'), ('mapaVer', 'mapa')]:
+        html = re.sub(rf'id="{i}" href="[^"]*"', f'id="{i}" href="{H.escape(F[k])}"', html)
+    (AQUI / 'index.html').write_text(html, encoding='utf-8', newline='\n')  # LF: si no, en Windows git ve todo el archivo cambiado
     n = sum(len(s['platos']) for s in F['secciones'])
-    print(f'index.html y ficha.js listos: {n} productos en {len(F["secciones"])} partes')
+    print(f'ok: {n} productos, {len(F["secciones"])} partes, {sum(1 for s in F["secciones"] for p in s["platos"] if p.get("foto"))} con foto')
 
 
 if __name__ == '__main__':

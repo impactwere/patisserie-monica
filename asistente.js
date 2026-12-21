@@ -204,7 +204,8 @@
     const h = H[e.dia];
     if (!conf(e.dia)) return R(`Hoy (${h.dia.toLowerCase()}) el horario de ejemplo es *${MC.tramosTxt(h.tramos)}*, pero ese día *está por confirmar*. Para no llevarte un chasco, llama al *${tel()}*.`, { op: [lnk(`Llamar al ${tel()}`, telHref()), btn('Ver todo el horario', 'horario completo')] });
     if (e.abierto) return R(`Sí, *ahora está abierta* ✅ Hoy (${h.dia.toLowerCase()}): ${MC.tramosTxt(h.tramos)}.`, { op: [btn('¿Dónde estáis?'), btn('¿Qué me recomiendas?')] });
-    return R(`Ahora mismo *está cerrada*.${e.abre ? ` Abre *${e.abre}*.` : ''}${h.tramos.length ? ` Hoy (${h.dia.toLowerCase()}): ${MC.tramosTxt(h.tramos)}.` : ''}`, { op: [btn('Ver todo el horario', 'horario completo')] });
+    const abreOk = e.abre && (e.diaAbre === undefined || conf(e.diaAbre));
+    return R(`Ahora mismo *está cerrada*.${abreOk ? ` Abre *${e.abre}*.` : e.abre ? ` Cuándo vuelve a abrir está *por confirmar*: llama al *${tel()}* antes de ir.` : ''}${h.tramos.length ? ` Hoy (${h.dia.toLowerCase()}): ${MC.tramosTxt(h.tramos)}.` : ''}`, { op: [btn('Ver todo el horario', 'horario completo')] });
   }
   function lista(titulo, platos, nota, op) {
     return R(`${titulo}\n${platos.map((p) => `• *${p.corto || p.nombre}*: ${MC.tieneSuplementos(F(), p) ? 'desde ' : ''}${euros(MC.desde(F(), p))}${p.agotado ? ' (agotado ahora)' : ''}`).join('\n')}${nota ? `\n\n${nota}` : ''}`, { cards: platos.filter((p) => !p.agotado).slice(0, 3).map((p) => tarjeta(p)), op });
@@ -713,7 +714,7 @@ Si estás en la tienda, avisa también al personal (o llama al *${tel()}*). Desd
     if (/\b(recomiend\w*|aconsej\w*|sugier\w*|que pido|que me pido|lo mejor|especialidad|famoso|tipico|primera vez|no se que)\b/.test(t)) {
       if (/\b(salado\w*|salada\w*|sin dulce\w*)\b/.test(t)) return R(`En la vitrina de esta web todo es dulce. Si tienen algo salado, te lo dicen en el *${tel()}*.`);
       const l = ['cruffin', 'cookie-chocolate', 'croissant-frambuesa', 'rol-canela'].map(P).filter((p) => p && !p.agotado);
-      return l.length ? lista('Si es tu primera vez, empieza por lo que más sale de su obrador:', l.slice(0, 4), 'Dime cuál te apetece y te lo añado al encargo.') : R(`Pregunta en la tienda qué queda hoy: *${tel()}*.`);
+      return l.length ? lista('Si es tu primera vez, prueba alguna de estas:', l.slice(0, 4), 'Dime cuál te apetece y te lo añado al encargo.') : R(`Pregunta en la tienda qué queda hoy: *${tel()}*.`);
     }
     if (/\b(barat\w*|economic\w*)\b/.test(t)) { const l = PLATOS.filter((p) => !p.agotado && !MC.fueraDeHora(p)).sort((a, b) => MC.desde(f, a) - MC.desde(f, b)).slice(0, 5); return lista('Lo más económico ahora:', l); }
     if (/\b(oferta\w*|promo\w*|descuento\w*|too good to go)\b/.test(t)) return R(`En esta web no hay ofertas ni descuentos. Si tienen alguna promoción, te la cuentan en la tienda.`);

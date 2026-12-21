@@ -1,23 +1,57 @@
-# WEB_patisserie-monica · instrucciones para Claude
+# Propuesta de web de La Pâtisserie de Mónica (vitrina, encargo para recoger y asistente automático) · ImpactWere
 
-Propuesta de web para La Pâtisserie de Mónica (pastelería, Guadalajara). Vitrina, encargo para recoger y asistente
-automático. Demo: `noindex`, banda de propuesta, nada se envía ni se cobra. Lee antes `README.md` (qué datos son reales).
+<!-- Generado por _Montaje/claude_md.py de la carpeta de trabajo (repositorio impactwere/impactwere). No edites lo de arriba de
+     «Notas propias»: cámbialo en ese script y vuelve a lanzarlo. Lo de «Notas propias» es tuyo y se conserva. -->
 
-## Reglas de este proyecto
+- **Repositorio:** https://github.com/impactwere/patisserie-monica (público) · rama `main`
+- **Su sitio en la carpeta de trabajo:** `Proyectos/Patisserie_Monica/WEB_patisserie-monica` (la marca `WEB_` dice qué es: web publicada)
+- **Qué es:** Propuesta de web de La Pâtisserie de Mónica: vitrina, encargo para recoger y asistente automático
+- **Publicado en:** https://impactwere.com/patisserie-monica/
 
-- **La vitrina sale de `ficha.json`.** Nunca se edita a mano el bloque VITRINA de `index.html` ni `ficha.js`: se cambia la
-  ficha y `python construir.py`.
-- **No inventar** precios, horarios, productos ni formas de pago. Lo no confirmado va marcado (`data-assumed`, «por
-  confirmar») y el asistente nunca dice «abierto ahora» de un día sin confirmar.
-- **Asistente** (`asistente.js`): primero el 112 ante una reacción, nunca «sin gluten» asegurado, pedir una persona va antes
-  que nada, el texto del visitante siempre como texto. Tras cambiarlo: `node --check asistente.js` y
-  `node pruebas/conversa.mjs pruebas/conversaciones.json` sin errores y revisando las respuestas.
-- Valoración de Google: no se muestra; solo el enlace a sus opiniones.
-- Fotos: provisionales con créditos en `privacidad.html#creditos`. No usar fotos de la tienda sin su permiso. GPT para
-  imágenes solo cuando el CEO lo autorice.
-- Diseño: `DESIGN.md` manda (colores de la pared y el rótulo, la flor como único gesto, sin tarjetas con sombra ni brillos).
+Responde siempre en español.
 
-## Antes de subir
+## 1. Antes de empezar CUALQUIER tarea (obligatorio, en este orden)
 
-`node ../../../context/04_Pruebas_y_simulaciones/revisar-todo.mjs .` sin ningún MAL, barrido a 320/390/768/1024/1366 sin
-hallazgos y las conversaciones revisadas. Reglas comunes de git y publicación: `CLAUDE.md` de la raíz de Impactwere.
+1. `git status` → si hay archivos cambiados que no son de esta tarea, **para y pregunta** de quién son antes de tocar nada.
+2. `git fetch` y `git status -sb` → si la primera línea dice `behind` (o `detrás`), un compañero ha subido cambios: `git pull --ff-only`.
+   Si el pull no se puede hacer limpio (conflicto, o la rama se ha separado), **para y explica las dos versiones**; no lo resuelvas a ciegas.
+3. Si dice `ahead` (o `adelante`), hay commits de una sesión anterior sin subir: dilo y súbelos (punto 2 de abajo) antes de empezar lo nuevo.
+4. Lee la memoria del equipo antes de cambiar el comportamiento: `../../../Programas/PROGRAMA_memoria-bots/REGLAS.md` («Lo esencial») y `../../../Programas/PROGRAMA_memoria-bots/sectores/Restaurante.md`. Son fallos ya vistos: se aplican desde el principio.
+5. Es una web: lee `../../../context/README.md` (lista de publicación, legal, seguridad, diseño sin ruido) y `../../../Programas/PROGRAMA_memoria-bots/webs/REGLAS-WEB.md` antes de crear o cambiar nada. Si hay que rediseñarla o rehacerla de cero, primero el selector de estilos (`python ../../../context/06_Diseño_y_contenido/selector-estilos/estilos.py --negocio "…" --sector …`) y que la persona elija.
+6. **Skills que apoyan la tarea:** abre `../../../Recursos_Claude/SKILLS-POR-TAREA.md` (apartado 1 y el 0) y carga con `Skill` las que encajen, solo esas. Para este repositorio, como mínimo: `diseno-web` (o el selector de estilos) para diseñar · `revision-web` (o `web-quality-audit` + `better-interface`), `accessibility` y `break-ui` para revisar · `copywriting` para textos · `seo` y `../../../context/09_SEO/SEO.md` si es una web real · `owasp-cheatsheets` (filas «Web estática» y «Formularios»). Siempre: `superpowers:brainstorming` antes de algo nuevo · `superpowers:systematic-debugging` si algo falla · `/code-review` o `ponytail-review` antes de subir · `superpowers:verification-before-completion` antes de decir «hecho».
+
+## 2. Al terminar cada cambio que funcione (obligatorio)
+
+1. Pruebas: ``node --check` de los .js, `node pruebas/conversa.mjs pruebas/conversaciones.json http://127.0.0.1:8797` (con CHROME=<chrome.exe>) revisando las respuestas, y `node pruebas/barrido.mjs` (ver README)`. **Si fallan, no se sube**: arregla o deshaz, y dilo.
+   Y como es una web, también `node ../../../context/04_Pruebas_y_simulaciones/revisar-todo.mjs .` (todo de una vez) o, por separado, `node ../../../context/04_Pruebas_y_simulaciones/verificar-web.mjs .` sin ningún MAL (la lista de publicación entera), `node ../../../context/04_Pruebas_y_simulaciones/csp-humo.mjs . --aviso` (la CSP no rompe nada y el aviso de demo se ve al cargar), si lleva asistente `node ../../../context/04_Pruebas_y_simulaciones/sonda-asistente.mjs .`, `node ../../../context/04_Pruebas_y_simulaciones/accesibilidad.mjs .` sin fallos graves y, si cambia el aspecto, `node ../../../context/06_Diseño_y_contenido/ruido-visual.mjs index.html`.
+2. `git add` solo de los archivos que has tocado (nunca `git add .` a ciegas), `git commit -m "qué cambia y por qué"` y **`git push`**.
+3. `git status -sb` otra vez: no debe quedar `ahead` ni archivos sin guardar. Si el push se rechaza porque alguien subió antes: `git pull --rebase`, pruebas otra vez y `git push`.
+4. Di qué has cambiado, qué has comprobado y qué no.
+
+Nunca: `git push --force`, reescribir la historia de la rama principal, saltarse comprobaciones (`--no-verify`), ni subir `.env`, claves, `datos/` o copias.
+Cambios grandes o arriesgados: rama (`git switch -c <nombre>`), `git push -u origin <nombre>` y *pull request* (`gh pr create`).
+
+## 3. Reglas de este repositorio
+
+- GitHub Pages: un push a `main` publica en https://impactwere.com/patisserie-monica/ .
+- Diseño, estructura y motor copiados de MentaCanela (`DESIGN.md` dice qué se copia y qué cambia): paleta de la pared y el rótulo de la tienda, Instrument Serif + Figtree, foto en arco, caja de cartón y la flor del logotipo como sello.
+- La vitrina sale de `ficha.json` → `python construir.py` (escribe `ficha.js` y los bloques de `index.html` con `plantillas.js`): nunca se editan a mano esos bloques.
+- **No inventar** precios, horarios, productos, formas de pago ni «lo más vendido». Solo el horario del lunes está comprobado (Google): lo demás va como «por confirmar» y ni la web ni el asistente dicen «abierto» o «abre» de un día sin confirmar.
+- Asistente (`asistente.js`, sin IA externa): 112 lo primero ante una reacción, nunca «sin gluten» asegurado, pedir una persona va antes que nada, el texto del visitante siempre como texto. Tras cambiarlo: `node --check` y las 32 conversaciones de `pruebas/conversaciones.json` revisadas.
+- Fotos creadas con GPT para la propuesta (encargos en `../Imágenes/gpt/`); créditos en `privacidad.html#creditos`. Fotos de la tienda solo con su permiso escrito. La valoración de Google no se muestra.
+- Datos reales de clientes: no se copian, no se pegan en herramientas externas y no se usan en pruebas ni simulaciones.
+- Las claves viven en `.env` (local) y en el servicio donde se despliega; aquí solo sus nombres. Si ves una clave en algo que se va a subir, para y avisa.
+
+## 4. Comandos
+
+- `python construir.py` · `python pruebas/servidor.py . 8797` · `CHROME=<chrome.exe> node pruebas/conversa.mjs pruebas/conversaciones.json http://127.0.0.1:8797` · `CHROME=<chrome.exe> node pruebas/capturas.mjs http://127.0.0.1:8797`
+
+## 5. El resto de ImpactWere
+
+Las reglas del equipo, el mapa de carpetas y todos los repositorios están en el `CLAUDE.md` de la raíz de la carpeta de trabajo (`../../../CLAUDE.md`).
+Para ver de un vistazo si algún repositorio tiene cambios sin subir o sin traer: `../../../COMPROBAR.cmd`.
+Si este repositorio está clonado suelto (sin la carpeta de trabajo): `gh repo clone impactwere/impactwere` y sigue su `README.md`.
+
+## Notas propias
+
+(Apunta aquí lo que aprendas de este repositorio que no esté en el código: decisiones, cuentas, trampas.)
