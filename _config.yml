@@ -1,0 +1,8 @@
+# GitHub Pages (Jekyll): lo interno no se publica (sigue en el repositorio).
+exclude:
+  - CLAUDE.md
+  - README.md
+  - DESIGN.md
+  - construir.py
+  - pruebas
+  - node_modules

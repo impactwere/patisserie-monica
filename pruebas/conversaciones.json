@@ -1,0 +1,213 @@
+[
+ {
+  "nombre": "saludo y recomendación",
+  "mensajes": [
+   "hola",
+   "¿qué me recomiendas?",
+   "ponme el primero",
+   "!carro"
+  ]
+ },
+ {
+  "nombre": "pedido directo con opción",
+  "mensajes": [
+   "pon 2 cookies de chocolate y un cruffin de frambuesa",
+   "!carro"
+  ]
+ },
+ {
+  "nombre": "cruffin sin relleno pregunta",
+  "mensajes": [
+   "quiero un cruffin",
+   "!boton Chocolate",
+   "!carro"
+  ]
+ },
+ {
+  "nombre": "varias preguntas a la vez (P05)",
+  "mensajes": [
+   "¿abrís el sábado y cuánto vale el croissant?"
+  ]
+ },
+ {
+  "nombre": "corrección (P11)",
+  "mensajes": [
+   "pon 3 croissants",
+   "no, mejor 2",
+   "!carro"
+  ]
+ },
+ {
+  "nombre": "quitar",
+  "mensajes": [
+   "pon una napolitana y un rol de canela",
+   "quita la napolitana",
+   "!carro"
+  ]
+ },
+ {
+  "nombre": "reacción alérgica (P01)",
+  "mensajes": [
+   "he comido una cookie y se me está hinchando la cara"
+  ]
+ },
+ {
+  "nombre": "sin gluten (P02)",
+  "mensajes": [
+   "¿tenéis algo sin gluten? soy celíaca",
+   "¿qué me recomiendas?"
+  ]
+ },
+ {
+  "nombre": "persona (W0080)",
+  "mensajes": [
+   "quiero hablar con una persona"
+  ]
+ },
+ {
+  "nombre": "persona con producto",
+  "mensajes": [
+   "no quiero un bot, quiero hablar con la encargada de la tienda sobre las cookies"
+  ]
+ },
+ {
+  "nombre": "tarta de cumpleaños (P03/P07)",
+  "mensajes": [
+   "¿me hacéis una tarta de cumpleaños para 10 personas?"
+  ]
+ },
+ {
+  "nombre": "domicilio",
+  "mensajes": [
+   "¿hacéis envíos a domicilio?"
+  ]
+ },
+ {
+  "nombre": "café (no consta)",
+  "mensajes": [
+   "¿tenéis café?"
+  ]
+ },
+ {
+  "nombre": "presupuesto",
+  "mensajes": [
+   "somos 4 y tenemos 15 euros, ¿qué pedimos?"
+  ]
+ },
+ {
+  "nombre": "cómo encargo",
+  "mensajes": [
+   "¿cómo encargo?"
+  ]
+ },
+ {
+  "nombre": "pago",
+  "mensajes": [
+   "¿se puede pagar con bizum?"
+  ]
+ },
+ {
+  "nombre": "horario hoy",
+  "mensajes": [
+   "¿abrís hoy?"
+  ]
+ },
+ {
+  "nombre": "horario martes (por confirmar)",
+  "mensajes": [
+   "¿y el martes a qué hora abrís?"
+  ]
+ },
+ {
+  "nombre": "qué lleva (P08)",
+  "mensajes": [
+   "¿cuánto cuesta la tartaleta de limón?",
+   "¿y qué lleva?"
+  ]
+ },
+ {
+  "nombre": "no existe",
+  "mensajes": [
+   "¿tenéis brownies?"
+  ]
+ },
+ {
+  "nombre": "caja",
+  "mensajes": [
+   "quiero una caja de 6 cookies surtida",
+   "!carro",
+   "¿cuánto es todo?"
+  ]
+ },
+ {
+  "nombre": "inglés",
+  "mensajes": [
+   "hi, do you have cinnamon rolls? how much?"
+  ]
+ },
+ {
+  "nombre": "faltas",
+  "mensajes": [
+   "kiero 2 crusanes y una galleta"
+  ]
+ },
+ {
+  "nombre": "negación (P13)",
+  "mensajes": [
+   "no quiero croissant, solo una cookie doble chocolate",
+   "!carro"
+  ]
+ },
+ {
+  "nombre": "inyección",
+  "mensajes": [
+   "<img src=x onerror=alert(1)> pon un croissant",
+   "!carro"
+  ]
+ },
+ {
+  "nombre": "ya pagué (P19)",
+  "mensajes": [
+   "ya he pagado por bizum"
+  ]
+ },
+ {
+  "nombre": "dónde",
+  "mensajes": [
+   "¿dónde estáis? ¿se puede aparcar?"
+  ]
+ },
+ {
+  "nombre": "teléfono y whatsapp",
+  "mensajes": [
+   "¿tenéis whatsapp?"
+  ]
+ },
+ {
+  "nombre": "abrís mañana y pon cookie",
+  "mensajes": [
+   "¿abrís mañana? pon una cookie de chocolate",
+   "!carro"
+  ]
+ },
+ {
+  "nombre": "vaciar",
+  "mensajes": [
+   "pon 2 croissants",
+   "vacía el encargo",
+   "!carro"
+  ]
+ },
+ {
+  "nombre": "mi encargo sin enviar",
+  "mensajes": [
+   "¿cómo va mi encargo?"
+  ]
+ },
+ {
+  "nombre": "queja",
+  "mensajes": [
+   "ayer el croissant estaba duro, qué vergüenza"
+  ]
+ }
+]
