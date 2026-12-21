@@ -2,8 +2,8 @@
 
 Propuesta de ImpactWere para **La Pâtisserie de Mónica** (Bulevar Clara Campoamor, 19 · 19005 Guadalajara · 949 20 03 32).
 Web estática con vitrina, **encargo para recoger en tienda** (día y hora dentro del horario, una hora de margen, pago al
-recoger) y un **asistente automático** que contesta con los datos de la vitrina y añade piezas al encargo. Diseño, estructura y
-motor copiados de MentaCanela, con la paleta, las letras y las piezas de esta tienda (`DESIGN.md`).
+recoger) y un **asistente automático** que contesta con los datos de la vitrina y añade piezas al encargo. Diseño propio, «La caja»
+(`DESIGN.md`); el motor del encargo y el asistente salen de MentaCanela.
 
 - **Publicada (demo):** https://impactwere.com/patisserie-monica/ · repositorio `impactwere/patisserie-monica` (público).
 
@@ -27,11 +27,13 @@ productos), `python construir.py` y se vuelven a pasar las pruebas. La valoraci�
 
 ## Cómo está hecho
 
-- `ficha.json` → `python construir.py` → `ficha.js` y los bloques de `index.html` (vitrina, saltos, horario, alérgenos,
-  consejos y JSON-LD), pintados con `plantillas.js` igual que en el navegador. La vitrina sale **solo** de la ficha.
+- `ficha.json` → `python construir.py` → `ficha.js` y los bloques de `index.html` (vitrina, saltos, horario, consejos,
+  dirección, teléfono y JSON-LD), pintados con `plantillas.js` igual que en el navegador. La vitrina sale **solo** de la ficha.
 - `nucleo.js`: reloj de Madrid, horario, horas de recogida, precios y validación del encargo (sin DOM).
-- `web.js` (motor de MentaCanela): ficha de cada pieza con sus opciones, «− 1 +», hoja «Mi encargo» con la caja de cartón,
-  día y hora de recogida, nombre y teléfono, confirmación con la flor. `efectos.js`: apariciones, carrusel, la pieza que vuela.
+- `web.js` (motor común de los pedidos): ficha de cada pieza con sus opciones, «− 1 +», «Mi encargo» con la caja que se llena,
+  día y hora de recogida, nombre y teléfono, y la confirmación con la caja que se cierra.
+- `arranque.js` marca si hay JavaScript y si se puede mover; `efectos.js`: la escena de la portada y la pieza que vuela.
+- `../Imágenes/preparar_piezas.py`: de los PNG de GPT a `img/piezas/` (recortes, sombras, cajas) y `img/fotos/`.
 - `asistente.js`: asistente en el navegador, sin IA externa. Sale del de MentaCanela (86 conversaciones probadas);
   `pruebas/adaptar_asistente.py` deja constancia de cada cambio respecto al original.
 - `estilos.css` y `DESIGN.md`: el sistema (colores de la pared y el rótulo de la tienda, Instrument Serif + Figtree en local).

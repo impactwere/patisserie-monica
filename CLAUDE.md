@@ -54,4 +54,12 @@ Si este repositorio está clonado suelto (sin la carpeta de trabajo): `gh repo c
 
 ## Notas propias
 
-(Apunta aquí lo que aprendas de este repositorio que no esté en el código: decisiones, cuentas, trampas.)
+- **v3 «La caja» (21/12/2026):** el diseño ya **no** es una copia de MentaCanela (el apartado 3 lo dice por la v2). Manda `DESIGN.md`.
+  El motor del encargo y el asistente sí vienen de allí.
+- **La escena es *sticky* dentro de `.via`** (absoluta, del alto de la escena). Con un margen negativo en su lugar se sale por debajo y
+  tapa la vitrina.
+- **Sitio de cada pieza de la portada: en `estilos.css`** (`--x --y --w --r --z` por tamaño de pantalla). Su hueco en la caja, en `SITIO`
+  de `efectos.js`; si cambia, cambiarlo también en `../Imágenes/preparar_piezas.py` (caja quieta).
+- **Producto nuevo con foto:** hacen falta `img/fotos/<foto>.webp`, `img/piezas/<foto>.webp` y `img/piezas/sombra-<foto>.webp`.
+- **La 404 en local** solo carga estilos si se sirve bajo `/patisserie-monica/`; en el barrido contra `127.0.0.1:8797` da falsos fallos.
+- **Medir de una en una:** con varias pruebas de Chrome a la vez salen hallazgos falsos.

@@ -200,7 +200,7 @@
     let d = MC.DIAS.findIndex((x) => new RegExp(`\\b${x}\\b`).test(t));
     if (/\bmanana\b/.test(t) && !/\bpor la manana\b/.test(t)) d = (e.dia + 1) % 7;
     if (/\b(completo|semana|todos los dias|horarios)\b/.test(t)) return R(`🕐 Horario:\n${H.map((h, i) => `${h.dia}: *${MC.tramosTxt(h.tramos)}*${conf(i) ? '' : ' (por confirmar)'}`).join('\n')}${f.horarioConfirmado ? '' : `\n\nSolo el lunes está comprobado en su ficha de Google. Si vas otro día, llama antes al *${tel()}*.`}`);
-    if (d >= 0 && d !== e.dia) { const h = H[d]; return R(h.tramos.length ? `El *${h.dia.toLowerCase()}* abren de *${MC.tramosTxt(h.tramos)}*.${nota(d)}` : `El *${h.dia.toLowerCase()}* está *cerrado*.${nota(d)}`, { op: [btn('Ver todo el horario', 'horario completo')] }); }
+    if (d >= 0 && d !== e.dia) { const h = H[d], dia = h.dia.toLowerCase(); return R(!conf(d) ? `Para el *${dia}* el horario de ejemplo es: *${h.tramos.length ? MC.tramosTxt(h.tramos) : 'cerrado'}*.${nota(d)}` : h.tramos.length ? `El *${dia}* abren de *${MC.tramosTxt(h.tramos)}*.` : `El *${dia}* está *cerrado*.`, { op: [btn('Ver todo el horario', 'horario completo')] }); }
     const h = H[e.dia];
     if (!conf(e.dia)) return R(`Hoy (${h.dia.toLowerCase()}) el horario de ejemplo es *${MC.tramosTxt(h.tramos)}*, pero ese día *está por confirmar*. Para no llevarte un chasco, llama al *${tel()}*.`, { op: [lnk(`Llamar al ${tel()}`, telHref()), btn('Ver todo el horario', 'horario completo')] });
     if (e.abierto) return R(`Sí, *ahora está abierta* ✅ Hoy (${h.dia.toLowerCase()}): ${MC.tramosTxt(h.tramos)}.`, { op: [btn('¿Dónde estáis?'), btn('¿Qué me recomiendas?')] });
@@ -705,6 +705,15 @@ Si estás en la tienda, avisa también al personal (o llama al *${tel()}*). Desd
     if (/\b(bizum|tarjeta|efectivo|datafono|pagar|pago|apple pay|google pay)\b/.test(t)) return R(`El encargo se *paga al recogerlo* en la tienda; por la web no se cobra nada. Qué formas de pago aceptan (tarjeta, Bizum…) no lo tengo confirmado: pregúntalo al *${tel()}*.`);
     if (/\b(accesib\w*|silla de ruedas|carrito)\b/.test(t)) return R('Sí: en su ficha de Google figura con *acceso en silla de ruedas*.', { ir: 'visitanos' });
     if (/\b(terraza|wifi|internet|bano|aseo|perro\w*|mascota\w*)\b/.test(t)) return R(`Eso no lo tengo en la información de la tienda y no quiero inventármelo. Te lo resuelven al momento en el *${tel()}*.`, { op: [lnk(`Llamar al ${tel()}`, telHref())] });
+    // «algo con frambuesa», «algo de limón»: se mira en el nombre, la descripción y los rellenos de cada pieza
+    const alg = /\balgo (?:con|de|que lleve|que tenga|a) (?:el |la |los |las )?([a-zñ ]+)$/.exec(t.replace(/[^a-zñ ]+/g, ' ').replace(/ +/g, ' ').trim());
+    if (alg) {
+      const pal = singTxt(alg[1].replace(/ (por favor|hoy|aqui)$/, '')).split(' ').filter((w) => w.length > 2 && !VACIAS.has(w));
+      const texto = (p) => ` ${singTxt(norm([p.nombre, p.desc, ...(p.grupos || []).map((g) => MC.grupo(f, g)).filter(Boolean).flatMap((g) => g.items.map((it) => it.nombre))].join(' ')))} `;
+      const l = pal.length ? PLATOS.filter((p) => !p.agotado && pal.every((w) => texto(p).includes(` ${w} `))) : [];
+      const dicho = /algo\s+(?:con|de|que lleve|que tenga|a)\s+([^?!.,;*<>]+)/i.exec(crudo);
+      if (l.length) return lista(`Con *${(dicho ? dicho[1] : alg[1]).trim()}* en la vitrina:`, l);
+    }
     // temas de la casa
     if (/\b(tarta|tartas|pastel\w*|postre\w*|merienda|merendar)\b/.test(t) && !unicos.length) {
       const tartas = sec('tartas');

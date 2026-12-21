@@ -5,23 +5,26 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>La Pâtisserie de Mónica · Pastelería en Guadalajara</title>
-<meta name="description" content="Cookies, croissants, cruffins y tartas en el Bulevar Clara Campoamor de Guadalajara. Encarga tus piezas y pásate a recogerlas.">
+<meta name="description" content="Cookies, croissants, cruffins y tartas en el Bulevar Clara Campoamor de Guadalajara. Monta tu caja en la web y pasa a recogerla.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#F7F1E7">
+<meta name="theme-color" content="#1D2B25">
 <meta name="page-kind" content="place">
 <link rel="canonical" href="https://impactwere.com/patisserie-monica/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="La Pâtisserie de Mónica · Pastelería en Guadalajara">
 <meta property="og:description" content="Cookies, croissants y cruffins en el Bulevar Clara Campoamor. Encarga y recoge.">
-<meta property="og:image" content="https://impactwere.com/patisserie-monica/img/portada.webp">
+<meta property="og:image" content="https://impactwere.com/patisserie-monica/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://impactwere.com/patisserie-monica/">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono-180.png">
 <link rel="preload" href="fuentes-web/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes-web/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fuentes-web/letras.css">
 <link rel="stylesheet" href="estilos.css">
-<link rel="preload" as="image" href="img/portada.webp" media="(min-width: 721px)">
-<link rel="preload" as="image" href="img/portada-movil.webp" media="(max-width: 720px)">
+<script src="arranque.js"></script>
 <!--JSONLD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Bakery", "name": "La Pâtisserie de Mónica", "telephone": "+34 949 20 03 32", "address": {"@type": "PostalAddress", "streetAddress": "Bulevar Clara Campoamor, 19", "postalCode": "19005", "addressLocality": "Guadalajara", "addressCountry": "ES"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "10:00", "closes": "14:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "16:00", "closes": "18:00"}]}</script><!--/JSONLD-->
 </head>
 <body>
@@ -33,24 +36,25 @@
 </svg>
 <a class="saltar" href="#vitrina">Saltar a la vitrina</a>
 <div class="demo-franja" role="note">
-  <p><span><b><span class="franja-larga">Propuesta de ImpactWere para La Pâtisserie de Mónica</span><span class="franja-corta">Propuesta de ImpactWere</span></b>: no es la web oficial.<br class="franja-corta"> Carta y precios de ejemplo; los encargos no se envían.</span></p>
+  <p><b>Propuesta de ImpactWere, no es la web oficial.</b> <span>Carta y precios de ejemplo; los encargos no se envían.</span></p>
 </div>
 <header class="cab" id="cab">
   <div class="cab-in">
     <a class="marca" href="#inicio" aria-label="La Pâtisserie de Mónica, ir al inicio">
       <svg class="marca-flor" aria-hidden="true"><use href="#flor"/></svg>
-      <span class="marca-nombre" aria-hidden="true"><span class="marca-la">La Pâtisserie</span> de Mónica</span>
+      <span class="marca-nombre" aria-hidden="true">La Pâtisserie de Mónica</span>
     </a>
     <nav class="menu" aria-label="Secciones">
       <a href="#vitrina">Vitrina</a>
-      <a href="#s-cookies">Cookies</a>
-      <a href="#s-bolleria">Bollería</a>
       <a href="#encargar">Cómo encargar</a>
       <a href="#visitanos">Visítanos</a>
     </nav>
-    <p class="pildora" id="pildora" hidden><i aria-hidden="true"></i><span></span></p>
+    <button class="asis-btn" id="asisBtn" type="button" aria-expanded="false" aria-controls="asis" aria-label="¿Te ayudo? Abrir el asistente automático">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
+      <span>¿Te ayudo?</span>
+  </button>
     <button class="btn-pedido" id="btnPedido" type="button" aria-label="Ver mi encargo" aria-haspopup="dialog">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Zm3 0a3 3 0 0 1 6 0"/></svg>
+      <svg class="ico-caja" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 10.5h15v8a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5z"/><path class="ico-tapa" d="M3.5 7.5h17v3h-17z"/></svg>
       <span class="btn-pedido-txt">Mi encargo</span>
       <b class="cuenta" id="cuentaPedido" hidden>0</b>
     </button>
@@ -58,126 +62,108 @@
 </header>
 
 <main id="principal">
-  <section class="portada" id="inicio" aria-labelledby="titular">
-    <picture class="portada-foto">
-      <source media="(max-width: 720px)" srcset="img/portada-movil.webp" width="720" height="900">
-      <img src="img/portada.webp" alt="Mostrador de mármol con croissants, cruffins con frambuesa y cookies recién horneadas" width="1600" height="1067" fetchpriority="high" decoding="async">
-    </picture>
-    <div class="portada-txt">
-      <h1 id="titular"><span class="lema">Recién horneado.</span> Cookies, croissants y cruffins en el Bulevar</h1>
-      <p class="entradilla">Elige en la vitrina, dinos a qué hora pasas y te lo dejan apartado en La Pâtisserie de Mónica, en Guadalajara.</p>
-      <div class="portada-botones">
-        <a class="boton boton-principal" href="#vitrina">Ver la vitrina</a>
-        <a class="boton boton-sec" href="#visitanos">Cómo llegar</a>
+  <!-- La escena: las piezas de la portada caen en la caja al bajar. Sin JavaScript o con «reducir movimiento» la portada queda
+       quieta y «Cómo encargar» enseña la caja ya llena. -->
+  <div class="escena" id="escena">
+    <div class="via" aria-hidden="true"><div class="lienzo" id="lienzo">
+      <div class="caja" id="caja">
+        <img class="caja-base" src="img/piezas/caja.webp" alt="" width="900" height="900" decoding="async">
       </div>
-    </div>
-  </section>
+      <span class="pz pz-croissant" data-abre="croissant"><img class="pz-sombra" src="img/piezas/sombra-croissant.webp" alt="" width="160" height="160" decoding="async"><img class="pz-foto" fetchpriority="high" src="img/piezas/croissant.webp" srcset="img/piezas/croissant-s.webp 360w, img/piezas/croissant.webp 640w" sizes="(max-width: 720px) 66vw, 32vw" alt="" width="640" height="640" decoding="async"></span>
+      <span class="pz pz-cruffin" data-abre="cruffin"><img class="pz-sombra" src="img/piezas/sombra-cruffin.webp" alt="" width="160" height="160" decoding="async"><img class="pz-foto" src="img/piezas/cruffin.webp" srcset="img/piezas/cruffin-s.webp 360w, img/piezas/cruffin.webp 640w" sizes="(max-width: 720px) 36vw, 19vw" alt="" width="640" height="640" decoding="async"></span>
+      <span class="pz pz-cookie-chocolate" data-abre="cookie-chocolate"><img class="pz-sombra" src="img/piezas/sombra-cookie-chocolate.webp" alt="" width="160" height="160" decoding="async"><img class="pz-foto" src="img/piezas/cookie-chocolate.webp" srcset="img/piezas/cookie-chocolate-s.webp 360w, img/piezas/cookie-chocolate.webp 640w" sizes="(max-width: 720px) 36vw, 19vw" alt="" width="640" height="640" decoding="async"></span>
+      <span class="pz pz-tartaleta-limon" data-abre="tartaleta-limon"><img class="pz-sombra" src="img/piezas/sombra-tartaleta-limon.webp" alt="" width="160" height="160" decoding="async"><img class="pz-foto" src="img/piezas/tartaleta-limon.webp" srcset="img/piezas/tartaleta-limon-s.webp 360w, img/piezas/tartaleta-limon.webp 640w" sizes="(max-width: 720px) 36vw, 19vw" alt="" width="640" height="640" decoding="async"></span>
+      <span class="pz pz-rol-canela" data-abre="rol-canela"><img class="pz-sombra" src="img/piezas/sombra-rol-canela.webp" alt="" width="160" height="160" decoding="async"><img class="pz-foto" src="img/piezas/rol-canela.webp" srcset="img/piezas/rol-canela-s.webp 360w, img/piezas/rol-canela.webp 640w" sizes="(max-width: 720px) 36vw, 19vw" alt="" width="640" height="640" decoding="async"></span>
+      <span class="pz pz-cookie-doble" data-abre="cookie-doble"><img class="pz-sombra" src="img/piezas/sombra-cookie-doble.webp" alt="" width="160" height="160" decoding="async"><img class="pz-foto" src="img/piezas/cookie-doble.webp" srcset="img/piezas/cookie-doble-s.webp 360w, img/piezas/cookie-doble.webp 640w" sizes="(max-width: 720px) 36vw, 19vw" alt="" width="640" height="640" decoding="async"></span>
+      <span class="pz pz-napolitana" data-abre="napolitana"><img class="pz-sombra" src="img/piezas/sombra-napolitana.webp" alt="" width="160" height="160" decoding="async"><img class="pz-foto" src="img/piezas/napolitana.webp" srcset="img/piezas/napolitana-s.webp 360w, img/piezas/napolitana.webp 640w" sizes="(max-width: 720px) 36vw, 19vw" alt="" width="640" height="640" decoding="async"></span>
+      <span class="pz pz-croissant-frambuesa" data-abre="croissant-frambuesa"><img class="pz-sombra" src="img/piezas/sombra-croissant-frambuesa.webp" alt="" width="160" height="160" decoding="async"><img class="pz-foto" src="img/piezas/croissant-frambuesa.webp" srcset="img/piezas/croissant-frambuesa-s.webp 360w, img/piezas/croissant-frambuesa.webp 640w" sizes="(max-width: 720px) 36vw, 19vw" alt="" width="640" height="640" decoding="async"></span>
+      <span class="pz pz-tarta-queso" data-abre="tarta-queso"><img class="pz-sombra" src="img/piezas/sombra-tarta-queso.webp" alt="" width="160" height="160" decoding="async"><img class="pz-foto" src="img/piezas/tarta-queso.webp" srcset="img/piezas/tarta-queso-s.webp 360w, img/piezas/tarta-queso.webp 640w" sizes="(max-width: 720px) 36vw, 19vw" alt="" width="640" height="640" decoding="async"></span>
+      <span class="pz pz-frambuesa"><img class="pz-sombra" src="img/piezas/sombra-frambuesa.webp" alt="" width="160" height="160" decoding="async"><img class="pz-foto" src="img/piezas/frambuesa.webp" alt="" width="240" height="240" decoding="async"></span>
+      <span class="pz pz-chocolate"><img class="pz-sombra" src="img/piezas/sombra-chocolate.webp" alt="" width="160" height="160" decoding="async"><img class="pz-foto" src="img/piezas/chocolate.webp" alt="" width="240" height="240" decoding="async"></span>
+      <span class="pz pz-almendra"><img class="pz-sombra" src="img/piezas/sombra-almendra.webp" alt="" width="160" height="160" decoding="async"><img class="pz-foto" src="img/piezas/almendra.webp" alt="" width="240" height="240" decoding="async"></span>
+      <div class="tapa" id="tapa"><img src="img/piezas/tapa.webp" alt="" width="900" height="900" decoding="async"><svg class="sello" id="sello"><use href="#flor"/></svg></div>
+      <div class="etiqueta" id="etiqueta"><small>Para Lucía</small><b>lunes, 17:00</b></div>
+    </div></div>
 
-  <section class="como" id="encargar" aria-labelledby="como-t">
-    <div class="ancho como-rejilla">
-      <div>
-      <h2 id="como-t" class="titulo">Encarga y pásate a recogerlo</h2>
-      <p class="como-mesa"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v10H3zM3 11h18M7 15h3"/></svg><span><b>Por la web no se paga nada.</b> Pagas al recoger tu encargo en la tienda.</span></p>
-      <ol class="pasos">
-        <li><span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Zm3 0a3 3 0 0 1 6 0"/></svg></span>
-          <b>Elige en la vitrina</b><span>¿El cruffin de frambuesa o de chocolate? ¿La caja de cookies surtida? Añade lo que quieras y revisa el total.</span></li>
-        <li><span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
-          <b>Dinos día y hora</b><span>Solo salen las horas en las que la tienda está abierta, con al menos una hora de margen para preparártelo.</span></li>
-        <li><span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 11l7-6 7 6v8H5z"/><path d="M10 19v-5h4v5"/></svg></span>
-          <b>Recógelo en la tienda</b><span>A tu nombre, en el Bulevar Clara Campoamor. Pagas allí mismo al llevártelo.</span></li>
-      </ol>
+    <section class="portada" id="inicio" aria-labelledby="titular">
+      <h1 id="titular"><span class="renglon"><span>La Pâtisserie</span></span> <span class="renglon"><span>de Mónica</span></span></h1>
+      <div class="portada-pie">
+        <p class="entradilla">Cookies, croissants y cruffins en el Bulevar Clara Campoamor, Guadalajara. Monta tu caja y pasa a recogerla.</p>
+        <div class="portada-botones">
+          <a class="boton boton-claro" href="#vitrina">Montar mi caja</a>
+          <a class="enlace-claro" href="#visitanos">Cómo llegar</a>
+        </div>
       </div>
-      <figure class="como-foto"><img src="img/encargo.webp" alt="Caja de cartón abierta con seis cookies surtidas y una cinta turquesa" width="960" height="960" loading="lazy" decoding="async"></figure>
-    </div>
-  </section>
+    </section>
+
+    <section class="como" id="encargar" aria-labelledby="como-t">
+      <div class="como-fijo">
+        <div class="ancho como-rejilla">
+          <div class="como-txt">
+            <h2 id="como-t" class="titulo">Así se llena tu caja</h2>
+            <ol class="pasos" id="pasos">
+              <li class="activo"><b>Elige tus piezas</b><div><p>Añádelas en la vitrina y mira el total mientras eliges.</p></div></li>
+              <li><b>Di cuándo pasas</b><div><p>Día y hora, siempre con la tienda abierta y una hora de margen.</p></div></li>
+              <li><b>Recógela cerrada</b><div><p>A tu nombre, en el Bulevar. Pagas allí: por la web no se cobra nada.</p></div></li>
+            </ol>
+          </div>
+          <div class="hueco" id="hueco"><img class="caja-quieta" src="img/piezas/caja-llena.webp" alt="Caja de cartón con nueve piezas de la vitrina, vista desde arriba" width="900" height="900" loading="lazy" decoding="async"></div>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <section class="carta" id="vitrina" aria-labelledby="carta-t">
     <div class="ancho">
       <div class="carta-cab">
-        <div>
-          <h2 id="carta-t" class="titulo">¿Qué te llevas hoy?</h2>
-          <p class="carta-nota" data-assumed>Carta y precios de ejemplo, por confirmar con la tienda.</p>
-        </div>
+        <h2 id="carta-t" class="titulo">¿Qué te llevas hoy?</h2>
         <label class="buscador">
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
           <span class="solo-lector">Buscar en la vitrina</span>
-          <input id="buscar" type="search" placeholder="Busca: cookie, frambuesa, canela…" autocomplete="off">
+          <input id="buscar" type="search" placeholder="Cookie, frambuesa, canela…" autocomplete="off">
         </label>
       </div>
-      <nav class="saltos" id="saltos" aria-label="Partes de la vitrina"><!--SALTOS--><a href="#s-cookies"><img src="img/iconos/sec-cookies.webp" alt="" width="24" height="24" loading="lazy" decoding="async">Cookies</a><a href="#s-bolleria"><img src="img/iconos/sec-bolleria.webp" alt="" width="24" height="24" loading="lazy" decoding="async">Bollería</a><a href="#s-tartas"><img src="img/iconos/sec-tartas.webp" alt="" width="24" height="24" loading="lazy" decoding="async">Tartas</a><!--/SALTOS--></nav>
+      <noscript><p class="sin-js">Para añadir piezas hace falta JavaScript. También puedes encargar por teléfono: <a href="tel:+34949200332">949 20 03 32</a>.</p></noscript>
+      <nav class="saltos" id="saltos" aria-label="Partes de la vitrina"><!--SALTOS--><a href="#s-cookies">Cookies</a><a href="#s-bolleria">Bollería</a><a href="#s-tartas">Tartas</a><!--/SALTOS--></nav>
       <p class="aviso-busqueda" id="sinResultados" hidden role="status">No hay nada con ese nombre en la vitrina. Prueba con otra palabra o pregunta al asistente.</p>
-      <div id="cartaBloques"><!--CARTA--><section class="bloque" id="s-cookies" data-sec="cookies" aria-labelledby="t-cookies"><div class="bloque-cab"><img class="bloque-ico" src="img/iconos/sec-cookies.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><h3 class="bloque-t" id="t-cookies">Cookies</h3><p class="bloque-intro">Gruesas, tostadas por fuera y tiernas por dentro.</p></div><div class="tarjetas"><article class="plato" id="p-cookie-chocolate" data-id="cookie-chocolate"><button class="plato-abre" type="button" data-abre="cookie-chocolate" aria-label="Ver Cookie de chocolate"><img src="img/fotos/cookie-chocolate.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Cookie de chocolate</h4><p class="plato-d">Masa de mantequilla con trozos grandes de chocolate con leche y negro.</p><p class="etqs"><span class="etq etq-casera">Del obrador</span></p></div><div class="plato-pie"><span class="pr" data-assumed>2,80 €</span><button class="mas" type="button" data-anade="cookie-chocolate" aria-label="Añadir Cookie de chocolate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article><article class="plato" id="p-cookie-doble" data-id="cookie-doble"><button class="plato-abre" type="button" data-abre="cookie-doble" aria-label="Ver Doble chocolate"><img src="img/fotos/cookie-doble.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Doble chocolate</h4><p class="plato-d">Masa de cacao con pepitas de chocolate negro y blanco.</p><p class="etqs"><span class="etq etq-casera">Del obrador</span></p></div><div class="plato-pie"><span class="pr" data-assumed>3,00 €</span><button class="mas" type="button" data-anade="cookie-doble" aria-label="Añadir Doble chocolate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article><article class="plato" id="p-caja-cookies" data-id="caja-cookies"><button class="plato-abre" type="button" data-abre="caja-cookies" aria-label="Ver Caja de 6 cookies"><img src="img/fotos/caja-cookies.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Caja de 6 cookies</h4><p class="plato-d">Seis cookies en su caja, surtidas o de un solo sabor.</p><p class="etqs"><span class="etq etq-caja">Para regalar</span></p></div><div class="plato-pie"><span class="pr" data-assumed>16,00 €</span><button class="mas" type="button" data-anade="caja-cookies" aria-label="Añadir Caja de 6 cookies"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article></div></section><section class="bloque" id="s-bolleria" data-sec="bolleria" aria-labelledby="t-bolleria"><div class="bloque-cab"><img class="bloque-ico" src="img/iconos/sec-bolleria.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><h3 class="bloque-t" id="t-bolleria">Croissants y bollería</h3><p class="bloque-intro">Hojaldre de mantequilla, horneado cada mañana.</p></div><div class="tarjetas"><article class="plato" id="p-croissant" data-id="croissant"><button class="plato-abre" type="button" data-abre="croissant" aria-label="Ver Croissant"><img src="img/fotos/croissant.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Croissant</h4><p class="plato-d">El de siempre: capas finas y crujientes, mantequilla y nada más.</p><p class="etqs"><span class="etq etq-casera">Del obrador</span></p></div><div class="plato-pie"><span class="pr" data-assumed>1,80 €</span><button class="mas" type="button" data-anade="croissant" aria-label="Añadir Croissant"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article><article class="plato" id="p-croissant-frambuesa" data-id="croissant-frambuesa"><button class="plato-abre" type="button" data-abre="croissant-frambuesa" aria-label="Ver Croissant de frambuesa"><img src="img/fotos/croissant-frambuesa.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Croissant de frambuesa</h4><p class="plato-d">Abierto y relleno de crema pastelera con un toque de mermelada de frambuesa.</p><p class="etqs"><span class="etq etq-casera">Del obrador</span></p></div><div class="plato-pie"><span class="pr" data-assumed>3,20 €</span><button class="mas" type="button" data-anade="croissant-frambuesa" aria-label="Añadir Croissant de frambuesa"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article><article class="plato" id="p-napolitana" data-id="napolitana"><button class="plato-abre" type="button" data-abre="napolitana" aria-label="Ver Napolitana"><img src="img/fotos/napolitana.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Napolitana</h4><p class="plato-d">Hojaldre de croissant con dos barritas de chocolate negro.</p><p class="etqs"><span class="etq etq-casera">Del obrador</span></p></div><div class="plato-pie"><span class="pr" data-assumed>2,20 €</span><button class="mas" type="button" data-anade="napolitana" aria-label="Añadir Napolitana"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article><article class="plato" id="p-rol-canela" data-id="rol-canela"><button class="plato-abre" type="button" data-abre="rol-canela" aria-label="Ver Rol de canela"><img src="img/fotos/rol-canela.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Rol de canela</h4><p class="plato-d">Espiral de masa tierna con canela y azúcar moreno, glaseada.</p><p class="etqs"><span class="etq etq-casera">Del obrador</span></p></div><div class="plato-pie"><span class="pr" data-assumed>2,80 €</span><button class="mas" type="button" data-anade="rol-canela" aria-label="Añadir Rol de canela"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article></div><ul class="filas"><li class="fila" id="p-cruffin" data-id="cruffin"><button class="fila-abre" type="button" data-abre="cruffin"><span class="fila-n">Cruffin</span><span class="fila-d">Masa de croissant horneada en molde de magdalena, rebozada en azúcar y rellena.</span><p class="etqs"><span class="etq etq-casera">Del obrador</span></p></button><span class="pr" data-assumed>3,30 €</span><button class="mas" type="button" data-anade="cruffin" aria-label="Añadir Cruffin"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></li></ul></section><section class="bloque" id="s-tartas" data-sec="tartas" aria-labelledby="t-tartas"><div class="bloque-cab"><img class="bloque-ico" src="img/iconos/sec-tartas.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><h3 class="bloque-t" id="t-tartas">Tartas por porción</h3><p class="bloque-intro">Para merendar aquí al lado o llevártela.</p></div><div class="tarjetas"><article class="plato" id="p-tarta-queso" data-id="tarta-queso"><button class="plato-abre" type="button" data-abre="tarta-queso" aria-label="Ver Tarta de queso"><img src="img/fotos/tarta-queso.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Tarta de queso</h4><p class="plato-d">Cremosa, al horno, sobre base de galleta.</p><p class="etqs"><span class="etq etq-casera">Del obrador</span></p></div><div class="plato-pie"><span class="pr" data-assumed>3,80 €</span><button class="mas" type="button" data-anade="tarta-queso" aria-label="Añadir Tarta de queso"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article><article class="plato" id="p-tartaleta-limon" data-id="tartaleta-limon"><button class="plato-abre" type="button" data-abre="tartaleta-limon" aria-label="Ver Tartaleta de limón"><img src="img/fotos/tartaleta-limon.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Tartaleta de limón</h4><p class="plato-d">Masa sablé, crema de limón y merengue tostado al soplete.</p><p class="etqs"><span class="etq etq-casera">Del obrador</span></p></div><div class="plato-pie"><span class="pr" data-assumed>3,50 €</span><button class="mas" type="button" data-anade="tartaleta-limon" aria-label="Añadir Tartaleta de limón"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article></div></section><!--/CARTA--></div>
-      <section class="alergenos" id="alergenos" aria-labelledby="alerg-t">
-        <div class="alerg-cab">
-          <h3 id="alerg-t" class="bloque-t">Alérgenos</h3>
-          <p class="nota-alergenos"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3v.01"/></svg><span id="alergenosTxt"><!--ALERGENOS-->Los alérgenos de cada pieza los tiene la tienda por escrito: pídelos antes de encargar. Esta web no puede garantizar que algo esté libre de gluten, frutos secos o trazas.<!--/ALERGENOS--></span></p>
-        </div>
-        <ul class="alerg-lista"><!--LEYENDA--><li><img src="img/iconos/al-gluten.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Gluten</span></li><li><img src="img/iconos/al-crustaceos.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Crustáceos</span></li><li><img src="img/iconos/al-huevos.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Huevos</span></li><li><img src="img/iconos/al-pescado.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Pescado</span></li><li><img src="img/iconos/al-cacahuetes.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Cacahuetes</span></li><li><img src="img/iconos/al-soja.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Soja</span></li><li><img src="img/iconos/al-lacteos.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Lácteos</span></li><li><img src="img/iconos/al-frutos-cascara.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Frutos de cáscara</span></li><li><img src="img/iconos/al-apio.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Apio</span></li><li><img src="img/iconos/al-mostaza.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Mostaza</span></li><li><img src="img/iconos/al-sesamo.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Sésamo</span></li><li><img src="img/iconos/al-sulfitos.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Sulfitos</span></li><li><img src="img/iconos/al-altramuces.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Altramuces</span></li><li><img src="img/iconos/al-moluscos.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Moluscos</span></li><!--/LEYENDA--></ul>
-        <p class="alerg-nota">Cuando la tienda marque los alérgenos de una pieza, verás estos iconos junto a ella. Si tienes una alergia o eres celíaco, confírmalo siempre en la tienda antes de encargar.</p>
-      </section>
+      <div id="cartaBloques"><!--CARTA--><section class="bloque" id="s-cookies" data-sec="cookies" aria-labelledby="t-cookies"><div class="bloque-cab"><h3 class="bloque-t" id="t-cookies">Cookies</h3><p class="bloque-intro">Gruesas, tostadas por fuera y tiernas por dentro.</p></div><div class="tarjetas"><article class="plato a3" id="p-cookie-chocolate" data-id="cookie-chocolate"><button class="plato-abre" type="button" data-abre="cookie-chocolate" aria-label="Ver Cookie de chocolate"><img src="img/fotos/cookie-chocolate.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Cookie de chocolate</h4><p class="plato-d">Masa de mantequilla con trozos grandes de chocolate con leche y negro.</p></div><div class="plato-pie"><span class="pr" data-assumed>2,80 €</span><button class="mas" type="button" data-anade="cookie-chocolate" aria-label="Añadir Cookie de chocolate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article><article class="plato a3" id="p-cookie-doble" data-id="cookie-doble"><button class="plato-abre" type="button" data-abre="cookie-doble" aria-label="Ver Doble chocolate"><img src="img/fotos/cookie-doble.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Doble chocolate</h4><p class="plato-d">Masa de cacao con pepitas de chocolate negro y blanco.</p></div><div class="plato-pie"><span class="pr" data-assumed>3,00 €</span><button class="mas" type="button" data-anade="cookie-doble" aria-label="Añadir Doble chocolate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article><article class="plato a6" id="p-caja-cookies" data-id="caja-cookies"><button class="plato-abre" type="button" data-abre="caja-cookies" aria-label="Ver Caja de 6 cookies"><img src="img/fotos/caja-cookies.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Caja de 6 cookies</h4><p class="plato-d">Seis cookies en su caja, surtidas o de un solo sabor.</p></div><div class="plato-pie"><span class="pr" data-assumed>16,00 €</span><button class="mas" type="button" data-anade="caja-cookies" aria-label="Añadir Caja de 6 cookies"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article></div></section><section class="bloque" id="s-bolleria" data-sec="bolleria" aria-labelledby="t-bolleria"><div class="bloque-cab"><h3 class="bloque-t" id="t-bolleria">Croissants y bollería</h3><p class="bloque-intro">Hojaldre de mantequilla, capa a capa.</p></div><div class="tarjetas"><article class="plato a5" id="p-croissant" data-id="croissant"><button class="plato-abre" type="button" data-abre="croissant" aria-label="Ver Croissant"><img src="img/fotos/croissant.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Croissant</h4><p class="plato-d">El de siempre: capas finas y crujientes, mantequilla y nada más.</p></div><div class="plato-pie"><span class="pr" data-assumed>1,80 €</span><button class="mas" type="button" data-anade="croissant" aria-label="Añadir Croissant"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article><article class="plato a7" id="p-croissant-frambuesa" data-id="croissant-frambuesa"><button class="plato-abre" type="button" data-abre="croissant-frambuesa" aria-label="Ver Croissant de frambuesa"><img src="img/fotos/croissant-frambuesa.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Croissant de frambuesa</h4><p class="plato-d">Abierto y relleno de crema pastelera con un toque de mermelada de frambuesa.</p></div><div class="plato-pie"><span class="pr" data-assumed>3,20 €</span><button class="mas" type="button" data-anade="croissant-frambuesa" aria-label="Añadir Croissant de frambuesa"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article><article class="plato a4" id="p-napolitana" data-id="napolitana"><button class="plato-abre" type="button" data-abre="napolitana" aria-label="Ver Napolitana"><img src="img/fotos/napolitana.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Napolitana</h4><p class="plato-d">Hojaldre de croissant con dos barritas de chocolate negro.</p></div><div class="plato-pie"><span class="pr" data-assumed>2,20 €</span><button class="mas" type="button" data-anade="napolitana" aria-label="Añadir Napolitana"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article><article class="plato a4" id="p-cruffin" data-id="cruffin"><button class="plato-abre" type="button" data-abre="cruffin" aria-label="Ver Cruffin"><img src="img/fotos/cruffin.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Cruffin</h4><p class="plato-d">Masa de croissant horneada en molde de magdalena, rebozada en azúcar y rellena.</p></div><div class="plato-pie"><span class="pr" data-assumed>3,30 €</span><button class="mas" type="button" data-anade="cruffin" aria-label="Añadir Cruffin"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article><article class="plato a4" id="p-rol-canela" data-id="rol-canela"><button class="plato-abre" type="button" data-abre="rol-canela" aria-label="Ver Rol de canela"><img src="img/fotos/rol-canela.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Rol de canela</h4><p class="plato-d">Espiral de masa tierna con canela y azúcar moreno, glaseada.</p></div><div class="plato-pie"><span class="pr" data-assumed>2,80 €</span><button class="mas" type="button" data-anade="rol-canela" aria-label="Añadir Rol de canela"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article></div></section><section class="bloque" id="s-tartas" data-sec="tartas" aria-labelledby="t-tartas"><div class="bloque-cab"><h3 class="bloque-t" id="t-tartas">Tartas por porción</h3><p class="bloque-intro">Una porción para la merienda, o dos.</p></div><div class="tarjetas"><article class="plato a7" id="p-tarta-queso" data-id="tarta-queso"><button class="plato-abre" type="button" data-abre="tarta-queso" aria-label="Ver Tarta de queso"><img src="img/fotos/tarta-queso.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Tarta de queso</h4><p class="plato-d">Cremosa, al horno, sobre base de galleta.</p></div><div class="plato-pie"><span class="pr" data-assumed>3,80 €</span><button class="mas" type="button" data-anade="tarta-queso" aria-label="Añadir Tarta de queso"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article><article class="plato a5" id="p-tartaleta-limon" data-id="tartaleta-limon"><button class="plato-abre" type="button" data-abre="tartaleta-limon" aria-label="Ver Tartaleta de limón"><img src="img/fotos/tartaleta-limon.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></button><div class="plato-txt"><h4 class="plato-n">Tartaleta de limón</h4><p class="plato-d">Masa sablé, crema de limón y merengue tostado al soplete.</p></div><div class="plato-pie"><span class="pr" data-assumed>3,50 €</span><button class="mas" type="button" data-anade="tartaleta-limon" aria-label="Añadir Tartaleta de limón"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article></div></section><!--/CARTA--></div>
+    </div>
+  </section>
+
+  <section class="antes" aria-labelledby="antes-t">
+    <div class="ancho antes-rejilla">
+      <h2 id="antes-t" class="titulo">Antes de encargar</h2>
+      <dl class="notas"><!--CONSEJOS--><div><dt>Con margen</dt><dd>Encarga con una hora de margen, como mínimo. Solo te enseñamos horas con la tienda abierta.</dd></div><div><dt>Para regalar</dt><dd>La caja de 6 cookies va surtida o de un solo sabor, y te la llevas cerrada.</dd></div><div id="alergenos"><dt>Alergias</dt><dd>Los alérgenos de cada pieza los tiene la tienda por escrito: pídelos antes de encargar. Esta web no puede garantizar que algo esté libre de gluten, frutos secos o trazas.</dd></div><div><dt>Al recoger</dt><dd>Pagas allí, al llevártelo. Si no llegas a tu hora, llama al 949 20 03 32 y avisa.</dd></div><!--/CONSEJOS--></dl>
     </div>
   </section>
 
   <section class="visita" id="visitanos" aria-labelledby="visita-t">
-    <div class="ancho visita-rejilla">
-      <div>
-        <h2 id="visita-t" class="titulo">En el Bulevar Clara Campoamor, Guadalajara</h2>
-        <p class="estado estado-hoy" id="estado" data-abierto=""><i aria-hidden="true"></i><span>Horario</span></p>
-        <table class="horario" aria-label="Horario de la semana"><!--HORARIO--><tbody><tr data-dia="0"><th scope="row">Lunes</th><td>10:00–14:00 y 16:00–18:00</td></tr><tr data-dia="1" data-assumed><th scope="row">Martes<small class="h-conf">por confirmar</small></th><td>10:00–14:00 y 16:00–18:00</td></tr><tr data-dia="2" data-assumed><th scope="row">Miércoles<small class="h-conf">por confirmar</small></th><td>10:00–14:00 y 16:00–18:00</td></tr><tr data-dia="3" data-assumed><th scope="row">Jueves<small class="h-conf">por confirmar</small></th><td>10:00–14:00 y 16:00–18:00</td></tr><tr data-dia="4" data-assumed><th scope="row">Viernes<small class="h-conf">por confirmar</small></th><td>10:00–14:00 y 16:00–18:00</td></tr><tr data-dia="5" data-assumed><th scope="row">Sábado<small class="h-conf">por confirmar</small></th><td>10:00–14:00</td></tr><tr data-dia="6" data-assumed><th scope="row">Domingo<small class="h-conf">por confirmar</small></th><td>Cerrado</td></tr></tbody><!--/HORARIO--></table>
-        <p class="nota-horario" id="notaHorario">El horario del lunes es el de su ficha de Google; el resto de días está por confirmar con la tienda. Llama antes de ir en festivos.</p>
-        <div class="resenas" id="resenas" aria-roledescription="carrusel" aria-labelledby="resenas-t">
-          <div class="resenas-cab">
-            <h3 id="resenas-t">Antes de encargar</h3>
-            <div class="resenas-flechas" hidden>
-              <button type="button" class="resenas-flecha" data-paso="-1" aria-label="Consejo anterior"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-              <button type="button" class="resenas-flecha" data-paso="1" aria-label="Consejo siguiente"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-            </div>
+    <div class="ancho">
+      <h2 id="visita-t" class="visita-calle"><!--DIRECCION-->Bulevar Clara Campoamor, 19<!--/DIRECCION--></h2>
+      <div class="visita-rejilla">
+        <div class="visita-datos">
+          <p class="visita-dir">19005 Guadalajara. Se entra bien en silla de ruedas.</p>
+          <p class="visita-tel"><a data-tel href="tel:+34949200332"><!--TELEFONO-->949 20 03 32<!--/TELEFONO--></a></p>
+          <div class="visita-botones">
+            <a class="boton boton-claro" id="dMapa" href="https://www.google.com/maps/search/?api=1&amp;query=La%20P%C3%A2tisserie%20de%20M%C3%B3nica%2C%20Bulevar%20Clara%20Campoamor%2019%2C%20Guadalajara" target="_blank" rel="noopener">Abrir en Google Maps</a>
+            <a class="enlace-claro" id="dOpi" href="https://www.google.com/maps/search/?api=1&amp;query=La%20P%C3%A2tisserie%20de%20M%C3%B3nica%20Guadalajara" target="_blank" rel="noopener">Leer sus opiniones</a>
           </div>
-          <ul class="resenas-lista" id="resenasLista" tabindex="0" aria-label="Consejos para encargar (desliza para ver más)"><!--RESENAS--><li class="resena" id="resena-0"><div><p>Encarga con al menos una hora de margen y elige a qué hora pasas: solo salen horas en las que la tienda está abierta.</p></div><p class="resena-autor"><span class="resena-ini" aria-hidden="true">C</span><span><b>Con margen</b><small>La Pâtisserie de Mónica</small></span></p></li><li class="resena" id="resena-1"><div><p>La caja de 6 cookies va surtida o de un solo sabor. Elígelo al añadirla y te la dejan cerrada, lista para llevar.</p></div><p class="resena-autor"><span class="resena-ini" aria-hidden="true">P</span><span><b>Para regalar</b><small>La Pâtisserie de Mónica</small></span></p></li><li class="resena" id="resena-2"><div><p>Si tienes alguna alergia, pide en la tienda los alérgenos de cada pieza antes de encargar: la web no puede garantizar nada sin trazas.</p></div><p class="resena-autor"><span class="resena-ini" aria-hidden="true">A</span><span><b>Alergias</b><small>La Pâtisserie de Mónica</small></span></p></li><li class="resena" id="resena-3"><div><p>Te pedimos solo tu nombre y un teléfono. Pagas al recogerlo en la tienda y, si no llegas a la hora, llama para avisar.</p></div><p class="resena-autor"><span class="resena-ini" aria-hidden="true">A</span><span><b>Al recoger</b><small>La Pâtisserie de Mónica</small></span></p></li><!--/RESENAS--></ul>
-          <div class="resenas-puntos" id="resenasPuntos" hidden></div>
+        </div>
+        <div class="visita-horario">
+          <p class="estado estado-hoy" id="estado" data-abierto=""><i aria-hidden="true"></i><span>Horario</span></p>
+          <table class="horario" aria-label="Horario de la semana"><!--HORARIO--><tbody><tr data-dia="0"><th scope="row">Lunes</th><td class="h-barra" aria-hidden="true"><svg viewBox="0 0 1000 24" preserveAspectRatio="none"><line class="regla" x1="0" y1="12" x2="1000" y2="12"/><rect class="tramo" x="91" y="3" width="364" height="18" rx="5"/><rect class="tramo" x="636" y="3" width="182" height="18" rx="5"/></svg></td><td class="h-txt">10:00–14:00 y 16:00–18:00</td></tr><tr data-dia="1" data-assumed><th scope="row">Martes</th><td class="h-barra" aria-hidden="true"><svg viewBox="0 0 1000 24" preserveAspectRatio="none"><line class="regla" x1="0" y1="12" x2="1000" y2="12"/><rect class="tramo" x="91" y="3" width="364" height="18" rx="5"/><rect class="tramo" x="636" y="3" width="182" height="18" rx="5"/></svg></td><td class="h-txt">10:00–14:00 y 16:00–18:00<small class="solo-lector"> (por confirmar)</small></td></tr><tr data-dia="2" data-assumed><th scope="row">Miércoles</th><td class="h-barra" aria-hidden="true"><svg viewBox="0 0 1000 24" preserveAspectRatio="none"><line class="regla" x1="0" y1="12" x2="1000" y2="12"/><rect class="tramo" x="91" y="3" width="364" height="18" rx="5"/><rect class="tramo" x="636" y="3" width="182" height="18" rx="5"/></svg></td><td class="h-txt">10:00–14:00 y 16:00–18:00<small class="solo-lector"> (por confirmar)</small></td></tr><tr data-dia="3" data-assumed><th scope="row">Jueves</th><td class="h-barra" aria-hidden="true"><svg viewBox="0 0 1000 24" preserveAspectRatio="none"><line class="regla" x1="0" y1="12" x2="1000" y2="12"/><rect class="tramo" x="91" y="3" width="364" height="18" rx="5"/><rect class="tramo" x="636" y="3" width="182" height="18" rx="5"/></svg></td><td class="h-txt">10:00–14:00 y 16:00–18:00<small class="solo-lector"> (por confirmar)</small></td></tr><tr data-dia="4" data-assumed><th scope="row">Viernes</th><td class="h-barra" aria-hidden="true"><svg viewBox="0 0 1000 24" preserveAspectRatio="none"><line class="regla" x1="0" y1="12" x2="1000" y2="12"/><rect class="tramo" x="91" y="3" width="364" height="18" rx="5"/><rect class="tramo" x="636" y="3" width="182" height="18" rx="5"/></svg></td><td class="h-txt">10:00–14:00 y 16:00–18:00<small class="solo-lector"> (por confirmar)</small></td></tr><tr data-dia="5" data-assumed><th scope="row">Sábado</th><td class="h-barra" aria-hidden="true"><svg viewBox="0 0 1000 24" preserveAspectRatio="none"><line class="regla" x1="0" y1="12" x2="1000" y2="12"/><rect class="tramo" x="91" y="3" width="364" height="18" rx="5"/></svg></td><td class="h-txt">10:00–14:00<small class="solo-lector"> (por confirmar)</small></td></tr><tr data-dia="6" data-assumed><th scope="row">Domingo</th><td class="h-barra" aria-hidden="true"><svg viewBox="0 0 1000 24" preserveAspectRatio="none"><line class="regla" x1="0" y1="12" x2="1000" y2="12"/></svg></td><td class="h-txt">Cerrado<small class="solo-lector"> (por confirmar)</small></td></tr></tbody><!--/HORARIO--></table>
+          <p class="nota-horario" id="notaHorario"><svg aria-hidden="true" viewBox="0 0 30 12"><rect class="tramo" x="1" y="1" width="28" height="10" rx="4"/></svg>Por confirmar con la tienda: solo el lunes sale en su ficha de Google. En festivos, llama antes.</p>
         </div>
       </div>
-      <div class="visita-tarjeta">
-        <figure class="visita-foto-fig">
-          <img class="visita-foto" src="img/ambiente.webp" alt="Ilustración de ambiente para la propuesta: vitrina de una pastelería con croissants y cookies" width="960" height="640" loading="lazy" decoding="async">
-          <figcaption>Imagen de ambiente creada para la propuesta</figcaption>
-        </figure>
-        <dl class="datos">
-          <div><dt>Dirección</dt><dd id="dDir"><!--DIRECCION-->Bulevar Clara Campoamor, 19 · 19005 Guadalajara<!--/DIRECCION--></dd></div>
-          <div><dt>Teléfono</dt><dd><a data-tel href="tel:+34949200332"><!--TELEFONO-->949 20 03 32<!--/TELEFONO--></a></dd></div>
-          <div><dt>Acceso</dt><dd>Entrada accesible en silla de ruedas</dd></div>
-        </dl>
-        <div class="visita-botones">
-          <a class="boton boton-principal" id="dMapa" href="https://www.google.com/maps/search/?api=1&amp;query=La%20P%C3%A2tisserie%20de%20M%C3%B3nica%2C%20Bulevar%20Clara%20Campoamor%2019%2C%20Guadalajara" target="_blank" rel="noopener">Abrir en Google Maps</a>
-          <a class="boton boton-sec" data-tel href="tel:+34949200332">Llamar</a>
-        </div>
-        <div class="opiniones">
-          <p><b>¿Ya la conoces?</b></p>
-          <a id="dOpi" href="https://www.google.com/maps/search/?api=1&amp;query=La%20P%C3%A2tisserie%20de%20M%C3%B3nica%20Guadalajara" target="_blank" rel="noopener">Leer sus opiniones en Google</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="ancho galeria-local" aria-labelledby="galeria-t">
-      <h3 id="galeria-t">Recién salido del obrador</h3>
-      <ul class="galeria-lista" tabindex="0" aria-label="Imágenes orientativas de la vitrina (desliza para ver más)">
-        <li><img src="img/fotos/cruffin.webp" alt="Cruffin con frambuesa" width="640" height="640" loading="lazy" decoding="async"></li>
-        <li><img src="img/fotos/croissant-frambuesa.webp" alt="Croissant de crema y frambuesa" width="640" height="640" loading="lazy" decoding="async"></li>
-        <li><img src="img/fotos/cookie-doble.webp" alt="Cookies de doble chocolate" width="640" height="640" loading="lazy" decoding="async"></li>
-        <li><img src="img/fotos/tartaleta-limon.webp" alt="Tartaleta de limón y merengue" width="640" height="640" loading="lazy" decoding="async"></li>
-        <li><img src="img/fotos/rol-canela.webp" alt="Rol de canela glaseado" width="640" height="640" loading="lazy" decoding="async"></li>
-      </ul>
-      <p class="galeria-fuente">Imágenes orientativas creadas con IA para esta propuesta, hasta tener fotos de la tienda.</p>
     </div>
   </section>
 </main>
 
 <footer class="pie">
   <div class="ancho pie-in">
-    <div class="pie-marca"><span class="pie-nombre"><svg class="marca-flor" aria-hidden="true"><use href="#flor"/></svg> La Pâtisserie de Mónica</span><p>Pastelería en Guadalajara</p></div>
-    <p>Propuesta de <a href="https://impactwere.github.io/" rel="noopener">ImpactWere</a>: no es la web oficial de La Pâtisserie de Mónica. Los encargos de prueba no salen de tu navegador y no se cobra nada.
-      Carta y precios de ejemplo, por confirmar con la tienda. Fotos ilustrativas creadas con IA.</p>
-    <p class="pie-enlaces"><a href="privacidad.html">Privacidad</a> · <a href="privacidad.html#almacenamiento">Qué se guarda</a> · <a href="privacidad.html#creditos">Créditos</a> · <a href="privacidad.html#aviso">Aviso legal</a></p>
+    <p class="pie-nombre"><svg class="marca-flor" aria-hidden="true"><use href="#flor"/></svg> La Pâtisserie de Mónica</p>
+    <p class="pie-txt">Propuesta de <a href="https://impactwere.github.io/" rel="noopener">ImpactWere</a>: no es la web oficial de la tienda. Los encargos de prueba no salen de tu navegador y no se cobra nada. Carta y precios de ejemplo, por confirmar. Fotos ilustrativas creadas con IA.</p>
+    <p class="pie-enlaces"><a href="privacidad.html">Privacidad</a><a href="privacidad.html#almacenamiento">Qué se guarda</a><a href="privacidad.html#creditos">Créditos</a><a href="privacidad.html#aviso">Aviso legal</a></p>
   </div>
 </footer>
 
@@ -188,7 +174,7 @@
 <!-- ficha de una pieza -->
 <dialog class="hoja" id="ficha" aria-labelledby="fichaNombre">
   <form method="dialog" class="hoja-in" id="fichaForm">
-    <button class="cerrar" value="cancelar" type="submit" aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="cerrar" type="button" aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="ficha-detalle">
       <div class="ficha-foto" id="fichaFoto"></div>
       <div class="hoja-cuerpo">
@@ -222,15 +208,15 @@
 <!-- mi encargo -->
 <dialog class="hoja hoja-pedido" id="pedido" aria-labelledby="pedidoTitulo">
   <form method="dialog" class="hoja-in" id="pedidoForm" novalidate>
+    <button class="cerrar" type="button" aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="mesa-caja" id="bandeja" aria-hidden="true" hidden><div class="caja-m" id="cajaPedido"></div></div>
     <header class="hoja-cab">
       <div class="hoja-cab-tx">
         <h3 class="hoja-titulo" id="pedidoTitulo">Mi encargo</h3>
         <p class="hoja-cab-sub" id="pedidoResumen" aria-live="polite"></p>
       </div>
-      <button class="cerrar" value="cancelar" type="submit" aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </header>
     <div class="hoja-cuerpo">
-      <div class="bandeja" id="bandeja" aria-hidden="true" hidden><div class="bandeja-platos" id="bandejaPlatos"></div></div>
       <div id="pedidoVacio" class="vacio" hidden>
         <p>Aún no has añadido nada.</p>
         <button type="button" class="boton boton-sec" id="irCarta">Ver la vitrina</button>
@@ -263,7 +249,7 @@
     <div class="hoja-pie" id="pedidoPie">
       <p class="hoja-error" id="pedidoError" role="alert" hidden></p>
       <div class="total"><span class="total-tx">Total<small id="pedidoCuantos"></small></span><b id="pedidoTotal">0,00&nbsp;€</b></div>
-      <button class="boton boton-principal boton-ancho" type="button" id="pedidoEnviar">Apartar mi encargo</button>
+      <button class="boton boton-principal boton-ancho" type="submit" id="pedidoEnviar">Apartar mi encargo</button>
     </div>
   </form>
 </dialog>
@@ -271,14 +257,14 @@
 <!-- encargo apartado: confirmación -->
 <dialog class="hoja hoja-ok" id="confirmacion" aria-labelledby="okTitulo" aria-describedby="okSub">
   <form method="dialog" class="hoja-in">
+    <div class="mesa-caja" aria-hidden="true"><div class="caja-m" id="cajaOk"></div></div>
     <div class="hoja-cuerpo ok-cuerpo" id="okCuerpo" tabindex="-1">
-      <div class="ok-sello" aria-hidden="true"><svg class="ok-flor"><use href="#flor"/></svg></div>
       <h3 class="hoja-titulo" id="okTitulo">Encargo apartado</h3>
       <p class="ok-sub" id="okSub"></p>
+      <p class="ok-pago" id="okPago"></p>
       <p class="ok-codigo">Código de encargo <b id="okCodigo"></b><small id="okHora"></small></p>
       <ul class="ok-lineas" id="okLineas"></ul>
       <div class="total ok-total"><span>Total</span><b id="okTotal"></b></div>
-      <p class="ok-pago" id="okPago"></p>
     </div>
     <div class="hoja-pie">
       <div class="pie-fila">
@@ -291,63 +277,6 @@
 
 <div class="aviso-flotante" id="toast" role="status" aria-live="polite" hidden></div>
 
-<!-- botones flotantes: cómo llegar, llamar y asistente -->
-<div class="flotantes" id="flotantes">
-  <button class="atajo atajo-mapa" type="button" data-atajo="dlgMapa" aria-haspopup="dialog" aria-label="Cómo llegar a La Pâtisserie de Mónica" title="Cómo llegar">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
-  </button>
-  <button class="atajo atajo-tel" type="button" data-atajo="dlgTel" aria-haspopup="dialog" aria-label="Llamar a la tienda" title="Llamar">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>
-  </button>
-  <button class="asis-btn" id="asisBtn" type="button" aria-expanded="false" aria-controls="asis" aria-label="¿Te ayudo? Abrir el asistente automático">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
-    <span>¿Te ayudo?</span>
-  </button>
-</div>
-
-<!-- cómo llegar -->
-<dialog class="hoja hoja-atajo" id="dlgMapa" aria-labelledby="mapaT">
-  <form method="dialog" class="hoja-in">
-    <button class="cerrar" value="cancelar" type="submit" aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <div class="atajo-foto">
-      <img src="img/ambiente.webp" alt="Ilustración de ambiente para la propuesta" width="960" height="640" loading="lazy" decoding="async">
-      <span class="atajo-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
-    </div>
-    <div class="hoja-cuerpo">
-      <p class="ficha-sec">Cómo llegar</p>
-      <h3 class="hoja-titulo" id="mapaT">Te esperamos en el Bulevar</h3>
-      <p class="atajo-txt"><b id="mapaDir"><!--DIRECCION-->Bulevar Clara Campoamor, 19 · 19005 Guadalajara<!--/DIRECCION--></b><br><span>Bulevar Clara Campoamor, Guadalajara</span></p>
-      <p class="estado estado-hoy" data-abierto=""><i aria-hidden="true"></i><span>Horario</span></p>
-    </div>
-    <div class="hoja-pie">
-      <div class="pie-fila">
-        <button class="boton boton-sec" type="submit" value="cancelar">Ahora no</button>
-        <a class="boton boton-principal boton-ancho" id="mapaVer" href="https://www.google.com/maps/search/?api=1&amp;query=La%20P%C3%A2tisserie%20de%20M%C3%B3nica%2C%20Bulevar%20Clara%20Campoamor%2019%2C%20Guadalajara" target="_blank" rel="noopener">Abrir en Google Maps</a>
-      </div>
-    </div>
-  </form>
-</dialog>
-
-<!-- llamar -->
-<dialog class="hoja hoja-atajo" id="dlgTel" aria-labelledby="telT">
-  <form method="dialog" class="hoja-in">
-    <button class="cerrar" value="cancelar" type="submit" aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <div class="atajo-foto">
-      <img src="img/fotos/croissant.webp" alt="Croissant de mantequilla" width="640" height="640" loading="lazy" decoding="async">
-    </div>
-    <div class="hoja-cuerpo">
-      <p class="ficha-sec">Llamar</p>
-      <h3 class="hoja-titulo" id="telT">¿Una tarta entera o una duda?</h3>
-      <p class="atajo-txt">Para tartas por encargo, alérgenos o cualquier cosa que no esté en la web, llama a la tienda: <b><!--TELEFONO-->949 20 03 32<!--/TELEFONO--></b>.</p>
-    </div>
-    <div class="hoja-pie">
-      <div class="pie-fila">
-        <button class="boton boton-sec" type="submit" value="cancelar">Ahora no</button>
-        <a class="boton boton-principal boton-ancho" data-tel href="tel:+34949200332">Llamar a la tienda</a>
-      </div>
-    </div>
-  </form>
-</dialog>
 
 <section class="asis" id="asis" aria-label="Asistente automático de la tienda">
   <header class="asis-cab">

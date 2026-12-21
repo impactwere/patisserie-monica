@@ -209,5 +209,14 @@
   "mensajes": [
    "ayer el croissant estaba duro, qué vergüenza"
   ]
+ },
+ {
+  "nombre": "por ingrediente",
+  "mensajes": [
+   "¿tenéis algo con frambuesa?",
+   "algo de limón",
+   "¿hay algo con pistacho?",
+   "algo con chocolate blanco"
+  ]
  }
 ]

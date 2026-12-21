@@ -223,7 +223,7 @@
       "id": "bolleria",
       "salto": "Bollería",
       "nombre": "Croissants y bollería",
-      "intro": "Hojaldre de mantequilla, horneado cada mañana.",
+      "intro": "Hojaldre de mantequilla, capa a capa.",
       "platos": [
         {
           "id": "croissant",
@@ -319,7 +319,7 @@
       "id": "tartas",
       "salto": "Tartas",
       "nombre": "Tartas por porción",
-      "intro": "Para merendar aquí al lado o llevártela.",
+      "intro": "Una porción para la merienda, o dos.",
       "platos": [
         {
           "id": "tarta-queso",
@@ -361,19 +361,20 @@
   "consejos": [
     {
       "nombre": "Con margen",
-      "texto": "Encarga con al menos una hora de margen y elige a qué hora pasas: solo salen horas en las que la tienda está abierta."
+      "texto": "Encarga con una hora de margen, como mínimo. Solo te enseñamos horas con la tienda abierta."
     },
     {
       "nombre": "Para regalar",
-      "texto": "La caja de 6 cookies va surtida o de un solo sabor. Elígelo al añadirla y te la dejan cerrada, lista para llevar."
+      "texto": "La caja de 6 cookies va surtida o de un solo sabor, y te la llevas cerrada."
     },
     {
       "nombre": "Alergias",
-      "texto": "Si tienes alguna alergia, pide en la tienda los alérgenos de cada pieza antes de encargar: la web no puede garantizar nada sin trazas."
+      "id": "alergenos",
+      "texto": "Los alérgenos de cada pieza los tiene la tienda por escrito: pídelos antes de encargar. Esta web no puede garantizar que algo esté libre de gluten, frutos secos o trazas."
     },
     {
       "nombre": "Al recoger",
-      "texto": "Te pedimos solo tu nombre y un teléfono. Pagas al recogerlo en la tienda y, si no llegas a la hora, llama para avisar."
+      "texto": "Pagas allí, al llevártelo. Si no llegas a tu hora, llama al 949 20 03 32 y avisa."
     }
   ]
 }

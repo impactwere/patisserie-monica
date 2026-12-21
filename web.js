@@ -1,4 +1,4 @@
-/* La Pâtisserie de Mónica · la vitrina en vivo, el encargo para recoger y su confirmación (el motor de MentaCanela).
+/* La Pâtisserie de Mónica · la vitrina en vivo, el encargo para recoger y su confirmación (motor común de los pedidos de ImpactWere).
    Reglas de la memoria aplicadas: precios y validación solo en nucleo.js (P04); nada se cobra ni se envía: es una propuesta y
    el encargo se queda en este navegador (CHECKLIST §4); todo lo que escribe el visitante se pinta como texto (W0006); el
    botón de enviar se bloquea mientras «envía» (W0005); precios con espacio fijo (W0059); nunca «abierto ahora» de un día
@@ -24,9 +24,6 @@
     const e = MC.estado(F); const hoyOk = confirmado(e.dia);
     // «abre…» solo si ese día está comprobado
     const abre = e.abre && (e.diaAbre === undefined ? hoyOk : confirmado(e.diaAbre)) ? e.abre : '';
-    const pil = $('#pildora');
-    if (hoyOk) { pil.dataset.abierto = e.abierto ? 'si' : 'no'; const pt = pil.lastElementChild; pt.textContent = e.abierto ? 'Abierto' : 'Cerrado'; const lg = document.createElement('span'); lg.className = 'pil-largo'; lg.textContent = e.abierto ? ` hasta las ${e.hasta}` : ' ahora'; pt.append(lg); pil.hidden = false; }
-    else pil.hidden = true;
     $$('.estado-hoy').forEach((est) => {
       const sp = est.lastElementChild; sp.textContent = '';
       if (!hoyOk) { est.dataset.abierto = ''; const b = document.createElement('b'); b.textContent = 'Horario por confirmar'; sp.append(b, document.createTextNode(` · llama al ${F.telefono} antes de ir`)); return; }
@@ -34,19 +31,33 @@
       const b = document.createElement('b'); b.textContent = e.abierto ? 'Abierto ahora' : 'Cerrado ahora';
       sp.append(b, document.createTextNode(e.abierto ? ` · hasta las ${MC.horaTxt(e.hasta)}` : abre ? ` · abre ${abre}` : ''));
     });
-    $$('.horario tr').forEach((tr) => tr.classList.toggle('hoy', Number(tr.dataset.dia) === e.dia));
+    $$('.horario tr').forEach((tr) => {
+      const hoy = Number(tr.dataset.dia) === e.dia; tr.classList.toggle('hoy', hoy);
+      // la raya del momento actual, solo en la fila de hoy y dentro de la franja dibujada
+      const svg = $('.h-barra svg', tr); let raya = $('.ahora', svg); const x = P.enX(MC.ahora().min);
+      if (!hoy || x <= 0 || x >= 1000) { if (raya) raya.remove(); return; }
+      if (!raya) { raya = document.createElementNS('http://www.w3.org/2000/svg', 'line'); raya.setAttribute('class', 'ahora'); raya.setAttribute('y1', '-3'); raya.setAttribute('y2', '27'); svg.append(raya); }
+      raya.setAttribute('x1', x); raya.setAttribute('x2', x);
+    });
     $('#notaHorario').hidden = !!F.horarioConfirmado;
   }
   // ---------------------------------------------------------------- vitrina: saltos y buscador
   let ioSaltos = null;
+  function marcaSalto(a) {
+    const nav = $('#saltos');
+    $$('a', nav).forEach((x) => x.setAttribute('aria-current', x === a ? 'true' : 'false'));
+    nav.style.setProperty('--sx', `${a.offsetLeft}px`); nav.style.setProperty('--sw', a.offsetWidth);
+    if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2, behavior: reducido() ? 'instant' : 'smooth' });
+  }
   function observaSaltos() {
     if (!('IntersectionObserver' in window)) return;
     if (ioSaltos) ioSaltos.disconnect();
-    const enlaces = $$('#saltos a');
-    ioSaltos = new IntersectionObserver((xs) => xs.forEach((x) => {
-      if (!x.isIntersecting) return;
-      enlaces.forEach((a) => { const si = a.getAttribute('href') === `#${x.target.id}`; a.setAttribute('aria-current', si ? 'true' : 'false'); if (si) { const c = $('#saltos'); c.scrollTo({ left: a.offsetLeft - c.clientWidth / 2 + a.clientWidth / 2, behavior: reducido() ? 'instant' : 'smooth' }); } });
-    }), { rootMargin: '-40% 0px -55% 0px' });
+    // se marca la última parte que ya ha pasado de media pantalla; así acierta también cuando se llega de un salto
+    ioSaltos = new IntersectionObserver(() => {
+      const bs = $$('.bloque').filter((b) => b.getClientRects().length); if (!bs.length) return;
+      const b = bs.filter((x) => x.getBoundingClientRect().top < innerHeight * 0.45).pop() || bs[0];
+      const a = $(`#saltos a[href="#${b.id}"]`); if (a && a.getAttribute('aria-current') !== 'true') marcaSalto(a);
+    }, { rootMargin: '-40% 0px -55% 0px' });
     $$('.bloque').forEach((b) => ioSaltos.observe(b));
   }
   // buscador: nombre, descripción, etiquetas y palabras clave
@@ -63,6 +74,7 @@
       });
       s.classList.toggle('oculto-busqueda', !n); hay += n;
     });
+    $('#cartaBloques').classList.toggle('filtrando', !!q);
     $('#sinResultados').hidden = !q || hay > 0;
   }
 
@@ -142,7 +154,7 @@
     if (!callado) aviso(`Añadido: ${l.cant > 1 ? `${l.cant} × ` : ''}${r.linea.nombre}`);
     document.dispatchEvent(new CustomEvent('mc:anadido', { detail: { id: l.id, foto: MC.fotoSel(MC.plato(F, l.id), l.sel), origen: origenAnadir } }));
     const origen = origenAnadir?.closest('[data-anade]') || (origenAnadir ? origenFicha : null);
-    if (!callado && origen && origen.isConnected) requestAnimationFrame(() => {
+    if (!callado && origen && origen.isConnected && $('#barraPedido').getClientRects().length) requestAnimationFrame(() => {
       const borde = $('#barraPedido').getBoundingClientRect().top;
       const rect = origen.getBoundingClientRect();
       if (rect.bottom > borde && rect.top < innerHeight) window.scrollBy({top: rect.bottom - borde + 10, behavior: 'instant'});
@@ -163,16 +175,38 @@
   const ficha = $('#ficha');
   let fichaP = null, fichaCant = 1, origenFicha = null;
   const DEFECTO = new Set(['blanco', 'normal', 'sin']);
+  // Radios que se ven de verdad (el navegador encoge los que no caben), para que el arco no dé un salto al final
+  function redondeo(im) {
+    const c = im.parentElement, s = getComputedStyle(c), r = c.getBoundingClientRect();
+    const [a, b, d, e] = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map((k) => parseFloat(s[`border${k}Radius`]) || 0);
+    const f = Math.min(1, r.width / (a + b || 1), r.width / (d + e || 1), r.height / (a + e || 1), r.height / (b + d || 1));
+    return [a, b, d, e].map((x) => `${x * f}px`).join(' ');
+  }
+  // La foto de la vitrina crece hasta ser la de la ficha, y vuelve a su sitio al cerrar (View Transitions; donde no las hay,
+  // la ficha se abre sin más). Las promesas se capturan: interrumpirla no es un error (W0016).
+  function conFoto(de, cambia, a) {
+    if (!document.startViewTransition || reducido() || !de || !de.complete) { cambia(); return; }
+    let hacia = null; const forma = redondeo(de); de.style.viewTransitionName = 'foto-pieza';
+    const t = document.startViewTransition(() => { de.style.viewTransitionName = ''; cambia(); hacia = a(); if (hacia) hacia.style.viewTransitionName = 'foto-pieza'; });
+    t.ready.then(() => { if (hacia) document.documentElement.animate({ borderRadius: [forma, redondeo(hacia)] }, { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both', pseudoElement: '::view-transition-group(foto-pieza)' }); }).catch(() => {});
+    t.updateCallbackDone.catch(() => {});
+    t.finished.catch(() => {}).then(() => { de.style.viewTransitionName = ''; if (hacia) hacia.style.viewTransitionName = ''; });
+  }
+  const fotoVitrina = (id) => { const im = $(`#p-${CSS.escape(id)} .plato-abre img`); if (!im) return null; const r = im.parentElement.getBoundingClientRect(); return r.width && r.bottom > 80 && r.top < innerHeight - 40 ? im : null; };
+  function cierraFicha() { conFoto($('#fichaFoto img'), () => ficha.close('cancelar'), () => fichaP && fotoVitrina(fichaP.id)); }
   function abreFicha(id, origen) {
+    const deVitrina = origen && origen.closest && origen.closest('.plato') ? fotoVitrina(id) : null;
+    if (deVitrina && !ficha.open) conFoto(deVitrina, () => montaFicha(id, origen), () => $('#fichaFoto img')); else montaFicha(id, origen);
+  }
+  function montaFicha(id, origen) {
     const p = MC.plato(F, id); if (!p) return;
     fichaP = p; fichaCant = 1; origenFicha = origen || document.activeElement;
     const fo = $('#fichaFoto'); fo.innerHTML = ''; fo.classList.toggle('sin', !p.foto);
     // las variantes (pan integral, otra salsa, otro sabor…) se precargan para que el cambio de foto sea al momento
     for (const v of p.variantes || []) if (v.foto) { const pre = new Image(); pre.decoding = 'async'; pre.src = P.foto(v.foto); }
-    if (p.foto) { const i = document.createElement('img'); i.src = P.foto(p.foto); i.alt = p.nombre; i.width = 640; i.height = 640; i.decoding = 'async'; fo.append(i); }
+    if (p.foto) { const i = document.createElement('img'); i.src = P.foto(p.foto); i.alt = p.nombre; i.width = 800; i.height = 800; i.decoding = 'sync'; fo.append(i); }
     $('#fichaSec').textContent = p.secNombre;
     $('#fichaNombre').textContent = p.nombre;
-    $('#fichaEtq').innerHTML = (p.etiquetas || []).filter((e) => F.etiquetas?.[e]).length ? `<span class="etqs">${(p.etiquetas || []).filter((e) => F.etiquetas?.[e]).map((e) => `<span class="etq etq-${P.esc(e)}">${P.esc(F.etiquetas[e].txt)}</span>`).join('')}</span>` : '';
     $('#fichaDesc').textContent = p.desc || '';
     const al = (p.alergenos || []).filter((x) => P.NOMBRE_AL[x]); const fa = $('.ficha-alerg', ficha);
     if (al.length) fa.innerHTML = `<b>Contiene:</b> ${al.map((x) => `<span class="al-chip"><img src="${P.icoAl(x)}" alt="" width="22" height="22" loading="lazy" decoding="async">${P.esc(P.NOMBRE_AL[x])}</span>`).join('')}<br><small>Lo indica la tienda. Si tienes una alergia, confírmalo con ellos antes de encargar.</small>`;
@@ -263,7 +297,7 @@
       if (fs) {
         const gr = MC.grupo(F, fs.dataset.grupo);
         const e = document.createElement('p'); e.className = 'grupo-error'; e.setAttribute('role', 'alert');
-        e.textContent = gr.tipo === 'uno' ? `Elige una opción de ${gr.nombre.toLowerCase()} para seguir.` : `Elige al menos ${gr.min} para seguir.`;
+        e.textContent = gr.tipo === 'uno' ? 'Elige una opción para seguir.' : `Elige al menos ${gr.min} para seguir.`;
         fs.classList.add('falta'); fs.append(e);
         fs.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         const i = $('input', fs); if (i) i.focus({ preventScroll: true });
@@ -277,7 +311,11 @@
     if (location.hash.startsWith('#plato-')) history.replaceState(null, '', location.pathname + location.search);
     if (origenFicha && document.contains(origenFicha)) origenFicha.focus({ preventScroll: true });
   });
-  ficha.addEventListener('click', (e) => { if (e.target === ficha) ficha.close('cancelar'); });
+  ficha.addEventListener('click', (e) => { if (e.target === ficha) cierraFicha(); });
+  ficha.addEventListener('cancel', (e) => { e.preventDefault(); cierraFicha(); });
+  // la «X» es un botón normal: así Intro en la nota añade la pieza, en vez de cerrar sin guardar nada
+  $('.cerrar', ficha).addEventListener('click', cierraFicha);
+  $('#fichaForm').addEventListener('submit', (e) => { e.preventDefault(); $('#fichaAnadir').click(); });
 
   // clics en la carta (delegados: la carta se repinta con los datos del panel)
   document.addEventListener('click', (e) => {
@@ -288,51 +326,44 @@
 
   // ---------------------------------------------------------------- mi pedido
   const dlgPedido = $('#pedido');
-  // La caja: cada línea del encargo es una pieza dentro de una caja de pastelería abierta; si llevas varias, se apilan («×2»).
-  // Los platos se conservan entre repintados para que se deslicen a su nuevo sitio; lo nuevo cae, lo que se quita se levanta.
-  const SITIOS = [ // centro (x, y en %) y diámetro (en % del alto de la bandeja), colocados a mano para que no parezca una rejilla
-    [], [[50, 50, 92]], [[30, 52, 84], [70, 48, 84]], [[17, 55, 72], [50, 44, 72], [83, 55, 72]],
-    [[20, 30, 62], [55, 25, 62], [37, 75, 62], [74, 70, 62]], [[13, 30, 56], [45, 24, 56], [79, 31, 56], [28, 75, 56], [63, 74, 56]],
-    [[12, 29, 54], [44, 23, 54], [77, 29, 54], [21, 75, 54], [53, 77, 54], [86, 72, 54]],
-  ];
-  const platosB = new Map(); // clave de línea → elemento
+  // La caja: cada pieza que llevas es una pieza dentro de la caja, vista desde arriba. Hasta 9 se ven; el resto, «+3».
+  // Las que ya estaban se conservan entre repintados para que se deslicen a su nuevo sitio; lo nuevo cae y lo que se quita sale.
+  const fila = (y, xs, d) => xs.map((x) => [x, y, d]);
+  const HUECOS = [[], [[50, 50, 66]], [[33, 35, 50], [66, 65, 50]], [[31, 32, 45], [69, 37, 45], [47, 70, 45]],
+    [...fila(30, [30, 70], 41), ...fila(70, [30, 70], 41)], [...fila(32, [22, 50, 78], 31), ...fila(67, [35, 65], 33)], [...fila(32, [22, 50, 78], 31), ...fila(67, [22, 50, 78], 31)]];
+  const REJA = [22.5, 50, 77.5].flatMap((y) => fila(y, [22.5, 50, 77.5], 28.5));
   const giro = (t) => { let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) | 0; return ((h >>> 0) % 1000) / 1000; };
-  function pintaBandeja() {
-    const b = $('#bandeja'), cont = $('#bandejaPlatos'); if (!b || !cont) return;
-    const lineas = carro.map((l) => ({ l, p: MC.plato(F, l.id), k: claveLinea(l) })).filter((x) => x.p && x.p.foto);
-    b.hidden = !lineas.length;
-    const MAX = 6, ver = lineas.length > MAX ? lineas.slice(0, MAX - 1) : lineas, resto = lineas.length - ver.length;
-    const sitios = SITIOS[ver.length + (resto ? 1 : 0)] || [];
-    const vivos = new Set();
+  const MAXV = 9;
+  function llenaCaja(cont, lineas) {
+    if (!cont.firstChild) { const b = new Image(); b.src = 'img/piezas/caja.webp'; b.alt = ''; b.className = 'caja-base'; b.width = 900; b.height = 900; cont.append(b); }
+    const todas = [];
+    for (const l of lineas) { const p = MC.plato(F, l.id); if (p && p.foto) for (let i = 0; i < l.cant; i++) todas.push({ k: `${claveLinea(l)}#${i}`, foto: p.foto }); }
+    const ver = todas.slice(0, MAXV), resto = todas.length - ver.length, sitios = HUECOS[ver.length] || REJA;
+    const hay = new Map($$('.pieza-c:not(.se-va)', cont).map((el) => [el.dataset.k, el])); let nuevas = 0;
     ver.forEach((x, i) => {
-      vivos.add(x.k);
-      let el = platosB.get(x.k); const nuevo = !el;
-      if (nuevo) {
-        el = document.createElement('span'); el.className = 'plato-b';
-        el.innerHTML = '<span class="pila pila-2"></span><span class="pila pila-1"></span><span class="ceramica"><span class="comida"><img alt="" width="160" height="160" decoding="async"></span></span><b class="plato-x"></b>';
-        el.querySelector('img').src = P.foto(MC.fotoSel(x.p, x.l.sel));
-        el.style.setProperty('--r', `${(giro(x.k) - 0.5) * 24}deg`);
-        platosB.set(x.k, el); cont.append(el);
-        if (!reducido()) { el.classList.add('cae'); el.addEventListener('animationend', () => el.classList.remove('cae'), { once: true }); }
+      let el = hay.get(x.k); hay.delete(x.k);
+      if (!el) {
+        el = document.createElement('span'); el.className = 'pieza-c'; el.dataset.k = x.k;
+        for (const [c, f] of [['pz-sombra', `sombra-${x.foto}`], ['pz-foto', x.foto]]) { const im = new Image(); im.className = c; im.src = P.recorte(f); im.alt = ''; el.append(im); }
+        el.style.setProperty('--r', `${Math.round((giro(x.k) - 0.5) * 70)}deg`);
+        if (!reducido()) { el.classList.add('cae'); el.style.setProperty('--t', `${0.1 + nuevas++ * 0.06}s`); el.addEventListener('animationend', () => el.classList.remove('cae'), { once: true }); }
+        cont.append(el);
       }
-      const [cx, cy, d] = sitios[i];
-      el.style.setProperty('--x', `${cx}%`); el.style.setProperty('--y', `${cy}%`); el.style.setProperty('--d', `${(d * 0.433).toFixed(1)}%`);
-      const antes = Number(el.dataset.cant || 0), cant = x.l.cant;
-      el.dataset.cant = String(cant); el.dataset.pila = String(Math.min(3, cant));
-      el.querySelector('.plato-x').textContent = cant > 1 ? `×${cant}` : '';
-      if (!nuevo && cant !== antes && !reducido()) { el.classList.remove('late'); void el.offsetWidth; el.classList.add('late'); }
+      ['--x', '--y', '--d'].forEach((v, n) => el.style.setProperty(v, `${sitios[i][n]}%`));
     });
-    for (const [k, el] of platosB) if (!vivos.has(k)) {
-      platosB.delete(k);
-      if (reducido() || b.hidden) el.remove(); else { el.classList.add('se-va'); setTimeout(() => el.remove(), 320); }
-    }
-    let mas = $('.bandeja-mas', cont);
-    if (resto) {
-      if (!mas) { mas = document.createElement('span'); mas.className = 'bandeja-mas'; cont.append(mas); }
-      const [cx, cy, d] = sitios[sitios.length - 1];
-      mas.style.setProperty('--x', `${cx}%`); mas.style.setProperty('--y', `${cy}%`); mas.style.setProperty('--d', `${(d * 0.433).toFixed(1)}%`);
-      mas.textContent = `+${resto}`;
-    } else if (mas) mas.remove();
+    for (const el of hay.values()) { if (reducido()) el.remove(); else { el.classList.add('se-va'); setTimeout(() => el.remove(), 300); } }
+    let mas = $('.caja-resto', cont);
+    if (resto && !mas) { mas = document.createElement('span'); mas.className = 'caja-resto'; cont.append(mas); }
+    if (mas) { if (resto) mas.textContent = `+${resto}`; else mas.remove(); }
+  }
+  function pintaBandeja() { $('#bandeja').hidden = !carro.length; llenaCaja($('#cajaPedido'), carro); }
+  // la confirmación: la misma caja con tus piezas, se cierra y se sella con la flor
+  function cierraCaja(lineas) {
+    const c = $('#cajaOk'); c.textContent = ''; llenaCaja(c, lineas); $$('.cae', c).forEach((x) => x.classList.remove('cae'));
+    const t = document.createElement('div'); t.className = 'tapa';
+    const im = new Image(); im.src = 'img/piezas/tapa.webp'; im.alt = ''; im.width = 900; im.height = 900;
+    const s = $('#sello').cloneNode(true); s.removeAttribute('id'); s.removeAttribute('style');
+    t.append(im, s); c.append(t);
   }
   const ICO_PAPELERA = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10.5 10.5v5M13.5 10.5v5"/></svg>';
   /** Quita una línea con una pequeña salida (la fila se pliega) antes de repintar. */
@@ -401,7 +432,7 @@
   function rellenaHoras() {
     const previo = fHora.value || datosGuardados().hora || '';
     fHora.textContent = '';
-    if (!fDia.value) { fHora.append(new Option('Primero elige el día', '')); fHora.disabled = true; return; }
+    if (!fDia.value) { fHora.append(new Option('Antes, el día', '')); fHora.disabled = true; return; }
     fHora.disabled = false;
     fHora.append(new Option('Elige una hora', ''));
     for (const h of MC.horasDe(F, fDia.value)) fHora.append(new Option(h, h));
@@ -445,8 +476,9 @@
       } finally { enviando = false; btn.disabled = false; btn.classList.remove('cargando'); btn.textContent = txt; }
     }, reducido() ? 0 : 900);
   }
-  $('#pedidoEnviar').addEventListener('click', enviar);
-  $('#pedidoForm').addEventListener('submit', (e) => { if (e.submitter && e.submitter.value === 'cancelar') return; e.preventDefault(); enviar(); });
+  $('.cerrar', dlgPedido).addEventListener('click', () => dlgPedido.close('cancelar'));
+  // el botón es de envío: sin uno, Intro no hace nada en un formulario con varios campos de texto
+  $('#pedidoForm').addEventListener('submit', (e) => { e.preventDefault(); enviar(); });
 
   // ---------------------------------------------------------------- confirmación: el encargo queda apartado (demostración)
   const dlgOk = $('#confirmacion');
@@ -456,7 +488,7 @@
     if (!ultimo) return false;
     const p = ultimo;
     $('#okSub').textContent = `Recógelo ${MC.fechaTxt(p.recogida.fecha)} a las ${p.recogida.hora}, a nombre de ${p.nombre}.`;
-    $('#okCodigo').textContent = p.codigo;
+    $('#okCodigo').textContent = p.codigo; cierraCaja(p.lineas);
     const ul = $('#okLineas'); ul.innerHTML = '';
     p.lineas.forEach((l, i) => {
       const li = document.createElement('li'); li.style.setProperty('--i', i);
@@ -482,33 +514,17 @@
   dlgOk.addEventListener('click', (e) => { if (e.target === dlgOk) dlgOk.close(); });
 
 
-  // En móvil el mismo botón del asistente viaja a la cabecera. El carrito queda libre.
-  const enCabecera = matchMedia('(max-width: 720px)');
-  function colocaChat() {
-    const boton = $('#asisBtn');
-    if (enCabecera.matches) $('#btnPedido').before(boton);
-    else $('#flotantes').append(boton);
-  }
-  colocaChat();
-  enCabecera.addEventListener('change', colocaChat);
-
-  // ---------------------------------------------------------------- atajos flotantes: cómo llegar y llamar
-  $$('[data-atajo]').forEach((b) => b.addEventListener('click', () => {
-    const d = document.getElementById(b.dataset.atajo); if (!d) return;
-    pintaHorario(); d.showModal();
-  }));
-  $$('.hoja-atajo').forEach((d) => {
-    d.addEventListener('click', (e) => { if (e.target === d) d.close('cancelar'); });
-    $$('a[target="_blank"]', d).forEach((a) => a.addEventListener('click', () => setTimeout(() => d.close('ok'), 150)));
-  });
-
   // ---------------------------------------------------------------- cabecera, datos y arranque
   function datos() {
     const tel = `tel:+34${String(F.telefono).replace(/\D/g, '')}`;
     $$('[data-tel]').forEach((a) => { a.href = tel; });
   }
-  const cab = $('#cab'), portada = $('#inicio');
-  if ('IntersectionObserver' in window) new IntersectionObserver(([x]) => cab.classList.toggle('solida', !x.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(portada);
+  // La cabecera va sobre el verde de la escena y pasa a crema al salir de ella; el nombre entra cuando el de la portada sale.
+  if ('IntersectionObserver' in window) {
+    const mira = (el, clase, donde, rootMargin, al = false) => new IntersectionObserver(([x]) => donde.classList.toggle(clase, x.isIntersecting !== al), { rootMargin }).observe(el);
+    mira($('#escena'), 'solida', $('#cab'), '-64px 0px -60% 0px', true);
+    mira($('#titular'), 'en-portada', document.body, '-70px 0px 0px 0px');
+  }
   $('#buscar').addEventListener('input', filtra);
   function abreDesdeHash() { const m = /^#plato-([a-z0-9-]+)$/.exec(location.hash); if (m && MC.plato(F, m[1])) abreFicha(m[1]); }
   window.addEventListener('hashchange', abreDesdeHash);

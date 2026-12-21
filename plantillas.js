@@ -1,4 +1,4 @@
-/* La Pâtisserie de Mónica · plantillas de la vitrina (las de MentaCanela). Las usa construir.py (con node, para la versión
+/* La Pâtisserie de Mónica · plantillas de la vitrina. Las usa construir.py (con node, para la versión
    estática de index.html) y web.js: así las dos pintan exactamente lo mismo (W0067). Todo dato pasa por esc() (W0006). */
 (function (raiz) {
   'use strict';
@@ -6,9 +6,9 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ICO_MAS = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
   const foto = (f) => `img/fotos/${encodeURIComponent(f)}.webp`;
-  // iconos dibujados por GPT para la propuesta (img/iconos): uno por parte de la vitrina y los 14 alérgenos de la UE
-  const ICO_SEC = new Set(['cookies', 'bolleria', 'tartas']);
-  const icoSec = (id) => (ICO_SEC.has(id) ? `img/iconos/sec-${id}.webp` : '');
+  // la misma pieza recortada y vista desde arriba: es la que cae en la caja (portada, «Mi encargo» y confirmación)
+  const recorte = (f) => `img/piezas/${encodeURIComponent(f)}.webp`;
+  // iconos dibujados por GPT para la propuesta (img/iconos): los 14 alérgenos de la UE, solo si la tienda los marca
   const ALERGENOS = [
     ['gluten', 'Gluten'], ['crustaceos', 'Crustáceos'], ['huevos', 'Huevos'], ['pescado', 'Pescado'], ['cacahuetes', 'Cacahuetes'],
     ['soja', 'Soja'], ['lacteos', 'Lácteos'], ['frutos-cascara', 'Frutos de cáscara'], ['apio', 'Apio'], ['mostaza', 'Mostaza'],
@@ -33,15 +33,17 @@
   }
   function estadoPlato(p) { return p.agotado ? '<span class="agotado">Agotado</span>' : ''; }
 
-  function tarjeta(F, p, grande = false) {
+  function tarjeta(F, p, ancho = 4) {
     const n = p.corto || p.nombre;
-    return `<article class="plato${grande ? ' plato-grande' : ''}${p.agotado ? ' es-agotado' : ''}" id="${grande ? 'd' : 'p'}-${esc(p.id)}" data-id="${esc(p.id)}">`
+    return `<article class="plato a${ancho}${p.agotado ? ' es-agotado' : ''}" id="p-${esc(p.id)}" data-id="${esc(p.id)}">`
       + `<button class="plato-abre" type="button" data-abre="${esc(p.id)}" aria-label="Ver ${esc(n)}">`
-      + `<img src="${foto(p.foto)}" alt="" width="480" height="480" loading="lazy" decoding="async"></button>`
-      + `<div class="plato-txt"><${grande ? 'h3' : 'h4'} class="plato-n">${esc(n)}</${grande ? 'h3' : 'h4'}>${p.desc ? `<p class="plato-d">${esc(p.desc)}</p>` : ''}${etiquetas(F, p)}${alergIcos(p)}</div>`
-      + `<div class="plato-pie"><span class="pr"${F.preciosConfirmados ? "" : " data-assumed"}>${precioTxt(F, p)}</span>${estadoPlato(p)}`
+      + `<img src="${foto(p.foto)}" alt="" width="800" height="800" loading="lazy" decoding="async"></button>`
+      + `<div class="plato-txt"><h4 class="plato-n">${esc(n)}</h4>${p.desc ? `<p class="plato-d">${esc(p.desc)}</p>` : ''}${alergIcos(p)}</div>`
+      + `<div class="plato-pie"><span class="pr"${F.preciosConfirmados ? '' : ' data-assumed'}>${precioTxt(F, p)}</span>${estadoPlato(p)}`
       + `<button class="mas" type="button" data-anade="${esc(p.id)}" aria-label="Añadir ${esc(n)}"${p.agotado ? ' disabled' : ''}>${ICO_MAS}</button></div></article>`;
   }
+  // Ancho de cada pieza en una rejilla de 12 columnas: cada parte de la vitrina tiene su ritmo, no tres tarjetas iguales.
+  const RITMO = { 1: [12], 2: [7, 5], 3: [3, 3, 6], 4: [7, 5, 5, 7], 5: [5, 7, 4, 4, 4] };
   function fila(F, p) {
     const n = p.corto || p.nombre;
     return `<li class="fila${p.agotado ? ' es-agotado' : ''}" id="p-${esc(p.id)}" data-id="${esc(p.id)}">`
@@ -55,33 +57,33 @@
       if (!vis.length) return '';
       const conFoto = vis.filter((p) => p.foto), sinFoto = vis.filter((p) => !p.foto);
       return `<section class="bloque" id="s-${esc(s.id)}" data-sec="${esc(s.id)}" aria-labelledby="t-${esc(s.id)}">`
-        + `<div class="bloque-cab">${icoSec(s.id) ? `<img class="bloque-ico" src="${icoSec(s.id)}" alt="" width="72" height="72" loading="lazy" decoding="async">` : ''}<h3 class="bloque-t" id="t-${esc(s.id)}">${esc(s.nombre)}</h3>`
+        + `<div class="bloque-cab"><h3 class="bloque-t" id="t-${esc(s.id)}">${esc(s.nombre)}</h3>`
         + `${s.soloHasta ? `<span class="hasta" data-hasta="${esc(s.soloHasta)}">Hasta las ${esc(s.soloHasta)}</span>` : ''}`
         + `${s.intro ? `<p class="bloque-intro">${esc(s.intro)}</p>` : ''}</div>`
-        + `${conFoto.length ? `<div class="tarjetas">${conFoto.map((p) => tarjeta(F, p)).join('')}</div>` : ''}`
+        + `${conFoto.length ? `<div class="tarjetas">${conFoto.map((p, i) => tarjeta(F, p, (RITMO[conFoto.length] || [])[i] || 4)).join('')}</div>` : ''}`
         + `${sinFoto.length ? `<ul class="filas">${sinFoto.map((p) => fila(F, p)).join('')}</ul>` : ''}</section>`;
     }).join('');
   }
   function saltosHTML(F) {
-    return F.secciones.filter((s) => s.platos.some((p) => !p.oculto)).map((s) => `<a href="#s-${esc(s.id)}">${icoSec(s.id) ? `<img src="${icoSec(s.id)}" alt="" width="24" height="24" loading="lazy" decoding="async">` : ''}${esc(s.salto || s.corto || s.nombre)}</a>`).join('');
+    return F.secciones.filter((s) => s.platos.some((p) => !p.oculto)).map((s) => `<a href="#s-${esc(s.id)}">${esc(s.salto || s.corto || s.nombre)}</a>`).join('');
   }
-  const DESTACADOS = ['cruffin', 'cookie-chocolate', 'croissant-frambuesa'];
-  function destacadosHTML(F) {
-    return DESTACADOS.map((id) => MC.plato(F, id)).filter((p) => p && !p.oculto && p.foto).map((p) => tarjeta(F, p, true)).join('');
-  }
+  // La semana como una línea de tiempo: cada tramo es una barra entre las 9 y las 20. Llena = comprobado; a trazos = por
+  // confirmar (no se inventa un horario). Se dibuja en SVG con atributos: la CSP no deja estilos en línea.
+  const DESDE = 9 * 60, HASTA = 20 * 60, ANCHO = 1000;
+  const enX = (m) => Math.round((Math.min(HASTA, Math.max(DESDE, m)) - DESDE) / (HASTA - DESDE) * ANCHO);
   function horarioHTML(F) {
-    // Solo los días comprobados van sin marca; el resto dice «por confirmar» (no se inventa un horario).
     const conf = (i) => F.horarioConfirmado || (F.diasConfirmados || []).includes(i);
-    return `<tbody>${F.horario.map((h, i) => `<tr data-dia="${i}"${conf(i) ? '' : ' data-assumed'}><th scope="row">${esc(h.dia)}${conf(i) ? '' : '<small class="h-conf">por confirmar</small>'}</th><td>${esc(h.tramos && h.tramos.length ? MC.tramosTxt(h.tramos) : 'Cerrado')}</td></tr>`).join('')}</tbody>`;
+    return `<tbody>${F.horario.map((h, i) => {
+      const barras = (h.tramos || []).map(([a, c]) => `<rect class="tramo" x="${enX(MC.aMin(a))}" y="3" width="${enX(MC.aMin(c)) - enX(MC.aMin(a))}" height="18" rx="5"/>`).join('');
+      return `<tr data-dia="${i}"${conf(i) ? '' : ' data-assumed'}><th scope="row">${esc(h.dia)}</th>`
+        + `<td class="h-barra" aria-hidden="true"><svg viewBox="0 0 ${ANCHO} 24" preserveAspectRatio="none"><line class="regla" x1="0" y1="12" x2="${ANCHO}" y2="12"/>${barras}</svg></td>`
+        + `<td class="h-txt">${esc(h.tramos && h.tramos.length ? MC.tramosTxt(h.tramos) : 'Cerrado')}${conf(i) ? '' : '<small class="solo-lector"> (por confirmar)</small>'}</td></tr>`;
+    }).join('')}</tbody>`;
   }
-  function leyendaAlergenosHTML() {
-    return ALERGENOS.map(([id, n]) => `<li><img src="${icoAl(id)}" alt="" width="40" height="40" loading="lazy" decoding="async"><span>${esc(n)}</span></li>`).join('');
+  // Lo que conviene saber antes de encargar (textos propios de la web; no se importan reseñas de nadie).
+  function consejosHTML(F) {
+    return (F.consejos || []).map((r) => `<div${r.id ? ` id="${esc(r.id)}"` : ''}><dt>${esc(r.nombre)}</dt><dd>${esc(r.texto)}</dd></div>`).join('');
   }
-  // Consejos de uso de la carta. No se importan reseñas ni identidades de terceros.
-  function resenasHTML(F) {
-    return (F.consejos || []).map((r, i) => `<li class="resena" id="resena-${i}"><div><p>${esc(r.texto)}</p></div>`
-      + `<p class="resena-autor"><span class="resena-ini" aria-hidden="true">${esc((r.nombre || '?').trim().charAt(0))}</span><span><b>${esc(r.nombre)}</b><small>La Pâtisserie de Mónica</small></span></p></li>`).join('');
-  }
-  const api = { esc, foto, resenasHTML, cartaHTML, saltosHTML, destacadosHTML, horarioHTML, precioTxt, DESTACADOS, ALERGENOS, NOMBRE_AL, icoAl, alergIcos, leyendaAlergenosHTML };
+  const api = { esc, foto, recorte, cartaHTML, saltosHTML, consejosHTML, horarioHTML, precioTxt, enX, ALERGENOS, NOMBRE_AL, icoAl, alergIcos };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else raiz.MCPlantillas = api;
 })(typeof window !== 'undefined' ? window : globalThis);

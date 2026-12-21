@@ -1,5 +1,5 @@
-"""Construye la web de La Pâtisserie de Mónica a partir de ficha.json (el constructor de MentaCanela).
-   python construir.py  → escribe ficha.js y estampa en index.html la vitrina, los saltos, el horario, los alérgenos, los
+"""Construye la web de La Pâtisserie de Mónica a partir de ficha.json .
+   python construir.py  → escribe ficha.js y estampa en index.html la vitrina, los saltos, el horario, los
                           consejos y el JSON-LD, con las mismas plantillas que usa la web en vivo (plantillas.js, ejecutado
                           con node): así las dos pintan lo mismo (W0067).
 Una foto que no existe en img/fotos/ se quita del producto (la web no enseña imágenes rotas).
@@ -26,7 +26,7 @@ def render(F):
     js = r"""
 const MC = require('./nucleo.js'); const P = require('./plantillas.js');
 let d = ''; process.stdin.on('data', (c) => d += c).on('end', () => { const F = JSON.parse(d);
-  process.stdout.write(JSON.stringify({ carta: P.cartaHTML(F), saltos: P.saltosHTML(F), horario: P.horarioHTML(F), leyenda: P.leyendaAlergenosHTML(), resenas: P.resenasHTML(F) })); });
+  process.stdout.write(JSON.stringify({ carta: P.cartaHTML(F), saltos: P.saltosHTML(F), horario: P.horarioHTML(F), consejos: P.consejosHTML(F) })); });
 """
     r = subprocess.run(['node', '-e', js], input=json.dumps(F), capture_output=True, text=True, encoding='utf-8', cwd=AQUI)
     if r.returncode:
@@ -65,13 +65,13 @@ def main():
     R = render(F)
     html = (AQUI / 'index.html').read_text(encoding='utf-8')
     for marca, cont in [('JSONLD', jsonld(F)), ('SALTOS', R['saltos']), ('CARTA', R['carta']), ('HORARIO', R['horario']),
-                        ('LEYENDA', R['leyenda']), ('RESENAS', R['resenas']), ('ALERGENOS', esc(F['alergenosTexto'])),
-                        ('DIRECCION', esc(f"{F['direccion']} · {F['ciudad']}")), ('TELEFONO', esc(F['telefono']))]:
+                        ('CONSEJOS', R['consejos']),
+                        ('DIRECCION', esc(F['direccion'])), ('TELEFONO', esc(F['telefono']))]:
         html = estampa(html, marca, cont)
     # enlaces con su destino ya en el HTML (funcionan sin JavaScript)
     tel = 'tel:+34' + re.sub(r'\D', '', F['telefono'])
     html = re.sub(r'data-tel href="[^"]*"', f'data-tel href="{tel}"', html)
-    for i, k in [('dMapa', 'mapa'), ('dOpi', 'opiniones'), ('mapaVer', 'mapa')]:
+    for i, k in [('dMapa', 'mapa'), ('dOpi', 'opiniones')]:
         html = re.sub(rf'id="{i}" href="[^"]*"', f'id="{i}" href="{H.escape(F[k])}"', html)
     (AQUI / 'index.html').write_text(html, encoding='utf-8', newline='\n')  # LF: si no, en Windows git ve todo el archivo cambiado
     n = sum(len(s['platos']) for s in F['secciones'])
