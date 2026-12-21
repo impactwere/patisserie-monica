@@ -102,7 +102,9 @@ body.en-portada .marca-nombre { opacity: 0; translate: 0 12px; }
 .pz[data-abre] { cursor: pointer; }
 .pz img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .pz-foto { rotate: calc(var(--r) * 1deg); }
-.pz-sombra { rotate: calc(var(--r) * 1deg); translate: 7% 12%; scale: 1.06; opacity: .5; }
+.pz-sombra { rotate: calc(var(--r) * 1deg); translate: 5.6% 9.6%; scale: 1.06; opacity: .5; }
+/* la imagen de la sombra lleva un 12,5 % de margen por lado para que el difuminado acabe en transparente */
+:is(.pz, .pieza-c) .pz-sombra { inset: -12.5%; width: 125%; height: 125%; max-width: none; }
 .viva .pz :is(.pz-foto, .pz-sombra) { rotate: none; translate: none; scale: none; }
 .pz-croissant { --x: 86; --y: 36; --w: min(31vw, 53svh); --r: -6; --z: 1; }
 .pz-cruffin { --x: 57.5; --y: 23; --w: min(17vw, 30svh); --r: 12; --z: .6; }
@@ -292,8 +294,9 @@ html:not(.js) :is(.mas, .btn-pedido, .asis-btn, .buscador) { display: none; }
 .caja-m::before { content: ''; position: absolute; inset: 3%; box-shadow: 0 24px 44px rgba(6, 34, 28, .5); }
 .caja-m .caja-base { position: absolute; inset: 0; }
 .pieza-c { position: absolute; left: var(--x); top: var(--y); width: var(--d); aspect-ratio: 1; transform: translate(-50%, -50%); transition: left .45s var(--curva), top .45s var(--curva), width .45s var(--curva); }
-.pieza-c img { position: absolute; inset: 0; width: 100%; height: 100%; rotate: var(--r); }
-.pieza-c .pz-sombra { translate: 3% 5%; scale: 1.04; opacity: .55; }
+.pieza-c img { position: absolute; rotate: var(--r); }
+.pieza-c .pz-foto { inset: 0; width: 100%; height: 100%; }
+.pieza-c .pz-sombra { translate: 2.4% 4%; scale: 1.04; opacity: .55; }
 .pieza-c.cae { animation: pieza-cae .55s var(--curva) backwards; animation-delay: var(--t, 0s); }
 @keyframes pieza-cae { from { opacity: 0; transform: translate(-50%, -110%) rotate(-24deg) scale(1.5); } 45% { opacity: 1; } }
 .pieza-c.se-va { transition: transform .28s ease-in, opacity .28s; transform: translate(-50%, -110%) scale(1.25); opacity: 0; }

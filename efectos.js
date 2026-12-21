@@ -75,7 +75,7 @@
         p.el.style.opacity = lim(n * 2.2);
         p.el.style.transform = `translate3d(${(x - p.w / 2).toFixed(2)}px,${(yy - p.w / 2).toFixed(2)}px,0) scale(${esc.toFixed(4)})`;
         p.foto.style.transform = `rotate(${giro.toFixed(2)}deg)`;
-        p.sombra.style.transform = `translate(${(2 + alto * 6).toFixed(2)}%,${(3 + alto * 11).toFixed(2)}%) rotate(${giro.toFixed(2)}deg) scale(${(1.02 + alto * 0.1).toFixed(3)})`;
+        p.sombra.style.transform = `translate(${(1.6 + alto * 4.8).toFixed(2)}%,${(2.4 + alto * 8.8).toFixed(2)}%) rotate(${giro.toFixed(2)}deg) scale(${(1.02 + alto * 0.1).toFixed(3)})`;
         p.sombra.style.opacity = lim(0.72 - alto * 0.26).toFixed(3);
       }
 
