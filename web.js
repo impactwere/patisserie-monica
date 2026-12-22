@@ -31,15 +31,21 @@
       const b = document.createElement('b'); b.textContent = e.abierto ? 'Abierto ahora' : 'Cerrado ahora';
       sp.append(b, document.createTextNode(e.abierto ? ` · hasta las ${MC.horaTxt(e.hasta)}` : abre ? ` · abre ${abre}` : ''));
     });
-    $$('.horario tr').forEach((tr) => {
-      const hoy = Number(tr.dataset.dia) === e.dia; tr.classList.toggle('hoy', hoy);
-      // la raya del momento actual, solo en la fila de hoy y dentro de la franja dibujada
-      const svg = $('.h-barra svg', tr); let raya = $('.ahora', svg); const x = P.enX(MC.ahora().min);
-      if (!hoy || x <= 0 || x >= 1000) { if (raya) raya.remove(); return; }
-      if (!raya) { raya = document.createElementNS('http://www.w3.org/2000/svg', 'line'); raya.setAttribute('class', 'ahora'); raya.setAttribute('y1', '-3'); raya.setAttribute('y2', '27'); svg.append(raya); }
-      raya.setAttribute('x1', x); raya.setAttribute('x2', x);
-    });
+    $$('.horario tr').forEach((tr) => tr.classList.toggle('hoy', tr.dataset.dias.split(' ').includes(String(e.dia))));
+    pintaDia(e.dia, hoyOk);
     $('#notaHorario').hidden = !!F.horarioConfirmado;
+  }
+  // El día de hoy en una línea, de 9 a 20: lo relleno es abierto (rayado si está por confirmar) y la marca es la hora actual.
+  function pintaDia(d, ok) {
+    const h = F.horario[d], caja = $('#hoyLinea'), x = P.enX(MC.ahora().min);
+    $('#hoyDia').textContent = `Hoy, ${h.dia.toLowerCase()}`; $('#hoy').hidden = false;
+    caja.textContent = ''; caja.hidden = !h.tramos.length; caja.classList.toggle('por-confirmar', !ok);
+    const pon = (clase, izq, txt) => { const el = document.createElement('span'); el.className = clase; el.style.left = `${izq}%`; if (txt) el.textContent = txt; caja.append(el); return el; };
+    for (const [a, c] of h.tramos) {
+      const i = P.enX(MC.aMin(a)), f = P.enX(MC.aMin(c)); pon('hoy-tramo', i).style.width = `${f - i}%`;
+      pon('hoy-hora', i, a); pon('hoy-hora', f, c);
+    }
+    if (x > 0 && x < 100) pon('hoy-ahora', x);
   }
   // ---------------------------------------------------------------- vitrina: saltos y buscador
   let ioSaltos = null;
@@ -351,6 +357,8 @@
       }
       ['--x', '--y', '--d'].forEach((v, n) => el.style.setProperty(v, `${sitios[i][n]}%`));
     });
+    // la caja acusa el golpe cuando llega la última
+    if (nuevas) cont.animate([{ scale: 1 }, { scale: 0.975, offset: 0.3 }, { scale: 1.012, offset: 0.65 }, { scale: 1 }], { duration: 420, delay: 330 + nuevas * 60, easing: 'ease-out' });
     for (const el of hay.values()) { if (reducido()) el.remove(); else { el.classList.add('se-va'); setTimeout(() => el.remove(), 300); } }
     let mas = $('.caja-resto', cont);
     if (resto && !mas) { mas = document.createElement('span'); mas.className = 'caja-resto'; cont.append(mas); }
@@ -363,7 +371,7 @@
     const t = document.createElement('div'); t.className = 'tapa';
     const im = new Image(); im.src = 'img/piezas/tapa.webp'; im.alt = ''; im.width = 900; im.height = 900;
     const s = $('#sello').cloneNode(true); s.removeAttribute('id'); s.removeAttribute('style');
-    t.append(im, s); c.append(t);
+    t.append(im, ...$$('#tapa .cinta').map((k) => { const z = k.cloneNode(); z.removeAttribute('style'); return z; }), s); c.append(t);
   }
   const ICO_PAPELERA = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10.5 10.5v5M13.5 10.5v5"/></svg>';
   /** Quita una línea con una pequeña salida (la fila se pliega) antes de repintar. */
@@ -513,6 +521,13 @@
   });
   dlgOk.addEventListener('click', (e) => { if (e.target === dlgOk) dlgOk.close(); });
 
+
+  // ---------------------------------------------------------------- mapa y reseña: un diálogo pequeño antes de salir a Google
+  for (const [boton, dlg] of [['#mapaBtn', '#dlgMapa'], ['#resenaBtn', '#dlgResena']]) {
+    const d = $(dlg);
+    $(boton).addEventListener('click', () => { if (!d.open) d.showModal(); });
+    d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('.cerrar, a[target]')) d.close(); });
+  }
 
   // ---------------------------------------------------------------- cabecera, datos y arranque
   function datos() {

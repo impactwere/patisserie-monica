@@ -195,14 +195,15 @@
   const sec = (id) => PLATOS.filter((p) => p.sec === id);
   let ultimo = null;
 
+  const comprobados = () => (F().diasConfirmados || []).map((d) => F().horario[d].dia.toLowerCase()).join(' y ');
   function horarioDe(t) {
     const f = F(); const e = MC.estado(f); const H = f.horario;
     const conf = (d) => f.horarioConfirmado || (f.diasConfirmados || []).includes(d);
-    const nota = (d) => (conf(d) ? '' : `\n\n(Ese día está *por confirmar*: solo el lunes está comprobado. Antes de ir, llama al *${tel()}*.)`);
+    const nota = (d) => (conf(d) ? '' : `\n\n(Ese día está *por confirmar*: solo tengo comprobado el horario de ${comprobados()}. Antes de ir, llama al *${tel()}*.)`);
     if (/\b(festivo|festivos|navidad|nochebuena|nochevieja|ano nuevo|reyes|puente|semana santa|fiestas|vacaciones|agosto)\b/.test(t)) return R(`En festivos el horario puede cambiar y no lo tengo confirmado. Llama al *${tel()}* y te lo dicen al momento.`, { op: [lnk(`Llamar al ${tel()}`, telHref())] });
     let d = MC.DIAS.findIndex((x) => new RegExp(`\\b${x}s?\\b`).test(t));
     if (/\bmanana\b/.test(t) && !/\bpor la manana\b/.test(t)) d = (e.dia + 1) % 7;
-    if (/\b(completo|semana|todos los dias|horarios)\b/.test(t)) return R(`🕐 Horario:\n${H.map((h, i) => `${h.dia}: *${MC.tramosTxt(h.tramos)}*${conf(i) ? '' : ' (por confirmar)'}`).join('\n')}${f.horarioConfirmado ? '' : `\n\nSolo el lunes está comprobado en su ficha de Google. Si vas otro día, llama antes al *${tel()}*.`}`);
+    if (/\b(completo|semana|todos los dias|horarios)\b/.test(t)) return R(`🕐 Horario:\n${H.map((h, i) => `${h.dia}: *${MC.tramosTxt(h.tramos)}*${conf(i) ? '' : ' (por confirmar)'}`).join('\n')}${f.horarioConfirmado ? '' : `\n\nEn su ficha de Google solo tengo comprobado el horario de ${comprobados()}. Si vas otro día, llama antes al *${tel()}*.`}`);
     if (d >= 0 && d !== e.dia) { const h = H[d], dia = h.dia.toLowerCase(); return R(!conf(d) ? `Para el *${dia}* el horario de ejemplo es: *${h.tramos.length ? MC.tramosTxt(h.tramos) : 'cerrado'}*.${nota(d)}` : h.tramos.length ? `El *${dia}* abren de *${MC.tramosTxt(h.tramos)}*.` : `El *${dia}* está *cerrado*.`, { op: [btn('Ver todo el horario', 'horario completo')] }); }
     const h = H[e.dia];
     if (!conf(e.dia)) return R(`Hoy (${h.dia.toLowerCase()}) el horario de ejemplo es *${MC.tramosTxt(h.tramos)}*, pero ese día *está por confirmar*. Para no llevarte un chasco, llama al *${tel()}*.`, { op: [lnk(`Llamar al ${tel()}`, telHref()), btn('Ver todo el horario', 'horario completo')] });
@@ -764,7 +765,7 @@ Si estás en la tienda, avisa también al personal (o llama al *${tel()}*). Desd
     }
     if (!hits.length && /\b(antelacion|para cuando|tarda\w*|recoger(?:l[oa]s?)|(?:puedo|podria|se puede) (?:recoger|pasar)\w*|paso a por|a que hora (?:puedo|paso))\b/.test(t)) {
       const e = f.encargo || {}, m = e.margenMin || 60;
-      return R(`Al enviar el encargo eliges tú cuándo pasas: en los próximos *${e.diasVista || 7} días*, en horario de tienda y con al menos *${m === 60 ? 'una hora' : `${m} minutos`}* de margen.${f.horarioConfirmado ? '' : `\n\nDe momento solo está comprobado el horario del *lunes*: para otro día, confírmalo en el *${tel()}*.`}`, { op: [W() && W().cuantos() ? verPedido() : btn('Móntame una caja'), btn('Ver todo el horario', 'horario completo')], ir: 'encargar' });
+      return R(`Al enviar el encargo eliges tú cuándo pasas: en los próximos *${e.diasVista || 7} días*, en horario de tienda y con al menos *${m === 60 ? 'una hora' : `${m} minutos`}* de margen.${f.horarioConfirmado ? '' : `\n\nDe momento solo está comprobado el horario de *${comprobados()}*: para otro día, confírmalo en el *${tel()}*.`}`, { op: [W() && W().cuantos() ? verPedido() : btn('Móntame una caja'), btn('Ver todo el horario', 'horario completo')], ir: 'encargar' });
     }
     // presupuesto
     const dinero = /(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?\b|eur\b|pavos\b)/i.exec(crudo);

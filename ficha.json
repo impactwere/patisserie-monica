@@ -1,5 +1,5 @@
 {
-  "_nota": "Datos de La Pâtisserie de Mónica. Comprobado en Google Maps (21/12/2026): nombre, dirección, teléfono, horario del lunes, accesible en silla de ruedas. Todo lo demás (carta, precios, horario del resto de días) es de ejemplo y está marcado como por confirmar.",
+  "_nota": "Datos de La Pâtisserie de Mónica. Comprobado en Google Maps (21/12/2026): nombre, dirección, teléfono, horario del lunes y del martes (22/12/2026), accesible en silla de ruedas. Todo lo demás (carta, precios, horario del resto de días) es de ejemplo y está marcado como por confirmar.",
   "nombre": "La Pâtisserie de Mónica",
   "corto": "Pâtisserie de Mónica",
   "tipo": "Pastelería",
@@ -8,11 +8,13 @@
   "zona": "Bulevar Clara Campoamor",
   "mapa": "https://www.google.com/maps/search/?api=1&query=La%20P%C3%A2tisserie%20de%20M%C3%B3nica%2C%20Bulevar%20Clara%20Campoamor%2019%2C%20Guadalajara",
   "opiniones": "https://www.google.com/maps/search/?api=1&query=La%20P%C3%A2tisserie%20de%20M%C3%B3nica%20Guadalajara",
+  "resena": "https://search.google.com/local/writereview?placeid=ChIJwYuqFMSrQw0R-IuAQPcS8xQ",
   "telefono": "949 20 03 32",
   "accesible": true,
   "horarioConfirmado": false,
   "diasConfirmados": [
-    0
+    0,
+    1
   ],
   "horario": [
     {

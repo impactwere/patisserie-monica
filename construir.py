@@ -66,12 +66,13 @@ def main():
     html = (AQUI / 'index.html').read_text(encoding='utf-8')
     for marca, cont in [('JSONLD', jsonld(F)), ('SALTOS', R['saltos']), ('CARTA', R['carta']), ('HORARIO', R['horario']),
                         ('CONSEJOS', R['consejos']),
-                        ('DIRECCION', esc(F['direccion'])), ('TELEFONO', esc(F['telefono']))]:
+                        ('DIRECCION', esc(F['direccion'])), ('DIRECCION2', esc(F['direccion'])), ('TELEFONO', esc(F['telefono']))]:
         html = estampa(html, marca, cont)
     # enlaces con su destino ya en el HTML (funcionan sin JavaScript)
     tel = 'tel:+34' + re.sub(r'\D', '', F['telefono'])
     html = re.sub(r'data-tel href="[^"]*"', f'data-tel href="{tel}"', html)
     html = re.sub(r'data-mapa href="[^"]*"', lambda _: f'data-mapa href="{H.escape(F["mapa"])}"', html)
+    html = re.sub(r'data-resena href="[^"]*"', lambda _: f'data-resena href="{H.escape(F["resena"])}"', html)
     for i, k in [('dMapa', 'mapa'), ('dOpi', 'opiniones')]:
         html = re.sub(rf'id="{i}" href="[^"]*"', f'id="{i}" href="{H.escape(F[k])}"', html)
     (AQUI / 'index.html').write_text(html, encoding='utf-8', newline='\n')  # LF: si no, en Windows git ve todo el archivo cambiado

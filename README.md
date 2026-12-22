@@ -14,8 +14,8 @@ Es una **demostración**: `noindex`, banda visible de propuesta, los encargos no
 | Dato | Estado | Fuente |
 |---|---|---|
 | Nombre, dirección, teléfono, acceso en silla de ruedas | Real | Ficha de Google Maps (21/12/2026) |
-| Horario del **lunes** 10:00–14:00 y 16:00–18:00 | Real | Ficha de Google Maps |
-| Horario de martes a domingo | **Por confirmar** (supuesto: L–V como el lunes, sábado mañana, domingo cerrado) | — |
+| Horario del **lunes y martes** 10:00–14:00 y 16:00–18:00 | Real | Ficha de Google Maps |
+| Horario de miércoles a domingo | **Por confirmar** (supuesto: L–V como el lunes, sábado mañana, domingo cerrado) | — |
 | Productos (cookies, croissants, cruffin, rol de canela) | Vistos en sus fotos de Google; **la carta exacta, por confirmar** | Fotos de su ficha |
 | Precios | **De ejemplo** (`preciosConfirmados: false`) | — |
 | Tartas por porción | **Supuesto**, por confirmar | — |

@@ -5,7 +5,7 @@ import { requiere } from './barrido.mjs';
 const pp = requiere('puppeteer-core');
 const base = (process.argv.find((a) => a.startsWith('http')) || 'http://127.0.0.1:8795').replace(/\/$/, '');
 const solo = process.argv.includes('--solo') ? process.argv[process.argv.indexOf('--solo') + 1] : '';
-const LUNES = '2027-01-11T11:00:00', LUNES_NOCHE = '2027-01-11T21:00:00', MARTES = '2027-01-12T11:00:00';
+const LUNES = '2027-01-11T11:00:00', LUNES_NOCHE = '2027-01-11T21:00:00', MARTES = '2027-01-12T11:00:00', MARTES_NOCHE = '2027-01-12T21:00:00', MIERCOLES = '2027-01-13T11:00:00';
 
 // pasos: texto del cliente, o { boton: 'texto' } para pulsar una opción de la última respuesta (viejo: de cualquiera anterior)
 // carro: líneas «2× Cookie de chocolate» en cualquier orden · dice / noDice: sobre la última respuesta · caja: piezas de la propuesta
@@ -70,8 +70,10 @@ const CASOS = [
   { n: 'a domicilio', pasos: ['¿lo lleváis a casa?'], carro: [], dice: /no hay envío a domicilio/ },
   { n: 'es un asistente automático', pasos: ['¿eres una persona?'], dice: /asistente automático/, boton: /Llamar/ },
   { n: 'abierto ahora (lunes, confirmado)', fecha: LUNES, pasos: ['¿abrís hoy?'], dice: /ahora está abierta/i },
-  { n: 'lunes de noche', fecha: LUNES_NOCHE, pasos: ['¿está abierto?'], dice: /está cerrada/i, noDice: /Abre \*/ },
-  { n: 'martes por confirmar', fecha: MARTES, pasos: ['¿abrís hoy?'], dice: /por confirmar/i, noDice: /ahora está abierta/i },
+  { n: 'lunes de noche (el martes está confirmado)', fecha: LUNES_NOCHE, pasos: ['¿está abierto?'], dice: /está cerrada[^]*Abre \*mañana a las 10:00/i },
+  { n: 'martes de noche (el miércoles no)', fecha: MARTES_NOCHE, pasos: ['¿está abierto?'], dice: /está cerrada/i, noDice: /Abre \*/ },
+  { n: 'martes, confirmado', fecha: MARTES, pasos: ['¿abrís hoy?'], dice: /ahora está abierta/i },
+  { n: 'miércoles por confirmar', fecha: MIERCOLES, pasos: ['¿abrís hoy?'], dice: /por confirmar/i, noDice: /ahora está abierta/i },
   { n: 'domingo', fecha: MARTES, pasos: ['¿a qué hora abrís el domingo?'], dice: /domingo/i },
   { n: 'cómo llegar', pasos: ['¿cómo llego a la tienda?'], dice: /Clara Campoamor/, boton: /Google Maps/ },
   { n: 'teléfono', pasos: ['¿qué teléfono tenéis?'], dice: /949 20 03 32/, boton: /Llamar/ },

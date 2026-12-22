@@ -65,5 +65,8 @@ Si este repositorio está clonado suelto (sin la carpeta de trabajo): `gh repo c
 - **Asistente:** tras tocarlo, `node pruebas/asistente-casos.mjs <url>` (98 casos con el encargo esperado) además de las conversaciones.
   Los botones de la caja guiada escriben la frase entera («Una caja para 4 con chocolate»): si cambia un texto, tiene que seguir
   entendiéndolo `pideCaja`.
-- **Botón del asistente:** la portada le guarda el sitio con `padding-right` en `.portada-botones`; si cambia su ancho, cambia los dos.
+- **Botones flotantes (`.flota`):** la portada les guarda el sitio con `padding-right` en `.portada-botones`; si cambia su ancho, cambia los dos.
+- **Horario comprobado en Google: lunes y martes** (22/12/2026). Google solo enseña el día de hoy sin iniciar sesión: mirándolo otro día se
+  confirma otro (`diasConfirmados` en `ficha.json`, `python construir.py`, README, privacidad y los casos de `asistente-casos.mjs`).
+- **Enlace de reseña** (`resena` en `ficha.json`): lleva el identificador real de la tienda en Google. Las pruebas nunca lo abren.
 - **Medir de una en una:** con varias pruebas de Chrome a la vez salen hallazgos falsos.

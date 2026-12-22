@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="fuentes-web/letras.css">
 <link rel="stylesheet" href="estilos.css">
 <script src="arranque.js"></script>
-<!--JSONLD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Bakery", "name": "La Pâtisserie de Mónica", "telephone": "+34 949 20 03 32", "address": {"@type": "PostalAddress", "streetAddress": "Bulevar Clara Campoamor, 19", "postalCode": "19005", "addressLocality": "Guadalajara", "addressCountry": "ES"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "10:00", "closes": "14:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "16:00", "closes": "18:00"}]}</script><!--/JSONLD-->
+<!--JSONLD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Bakery", "name": "La Pâtisserie de Mónica", "telephone": "+34 949 20 03 32", "address": {"@type": "PostalAddress", "streetAddress": "Bulevar Clara Campoamor, 19", "postalCode": "19005", "addressLocality": "Guadalajara", "addressCountry": "ES"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "10:00", "closes": "14:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "16:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "10:00", "closes": "14:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "16:00", "closes": "18:00"}]}</script><!--/JSONLD-->
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -81,7 +81,7 @@
       <span class="pz pz-frambuesa"><img class="pz-sombra" src="img/piezas/sombra-frambuesa.webp" alt="" width="200" height="200" decoding="async"><img class="pz-foto" src="img/piezas/frambuesa.webp" alt="" width="240" height="240" decoding="async"></span>
       <span class="pz pz-chocolate"><img class="pz-sombra" src="img/piezas/sombra-chocolate.webp" alt="" width="200" height="200" decoding="async"><img class="pz-foto" src="img/piezas/chocolate.webp" alt="" width="240" height="240" decoding="async"></span>
       <span class="pz pz-almendra"><img class="pz-sombra" src="img/piezas/sombra-almendra.webp" alt="" width="200" height="200" decoding="async"><img class="pz-foto" src="img/piezas/almendra.webp" alt="" width="240" height="240" decoding="async"></span>
-      <div class="tapa" id="tapa"><img src="img/piezas/tapa.webp" alt="" width="900" height="900" decoding="async"><svg class="sello" id="sello"><use href="#flor"/></svg></div>
+      <div class="tapa" id="tapa"><img src="img/piezas/tapa.webp" alt="" width="900" height="900" decoding="async"><i class="cinta cinta-v"></i><i class="cinta cinta-h"></i><svg class="sello" id="sello"><use href="#flor"/></svg></div>
       <div class="etiqueta" id="etiqueta"><small>Para Lucía</small><b>lunes, 17:00</b></div>
     </div></div>
 
@@ -149,9 +149,13 @@
           </div>
         </div>
         <div class="visita-horario">
-          <p class="estado estado-hoy" id="estado" data-abierto=""><i aria-hidden="true"></i><span>Horario</span></p>
-          <table class="horario" aria-label="Horario de la semana"><!--HORARIO--><tbody><tr data-dia="0"><th scope="row">Lunes</th><td class="h-barra" aria-hidden="true"><svg viewBox="0 0 1000 24" preserveAspectRatio="none"><line class="regla" x1="0" y1="12" x2="1000" y2="12"/><rect class="tramo" x="91" y="3" width="364" height="18" rx="5"/><rect class="tramo" x="636" y="3" width="182" height="18" rx="5"/></svg></td><td class="h-txt">10:00–14:00 y 16:00–18:00</td></tr><tr data-dia="1" data-assumed><th scope="row">Martes</th><td class="h-barra" aria-hidden="true"><svg viewBox="0 0 1000 24" preserveAspectRatio="none"><line class="regla" x1="0" y1="12" x2="1000" y2="12"/><rect class="tramo" x="91" y="3" width="364" height="18" rx="5"/><rect class="tramo" x="636" y="3" width="182" height="18" rx="5"/></svg></td><td class="h-txt">10:00–14:00 y 16:00–18:00<small class="solo-lector"> (por confirmar)</small></td></tr><tr data-dia="2" data-assumed><th scope="row">Miércoles</th><td class="h-barra" aria-hidden="true"><svg viewBox="0 0 1000 24" preserveAspectRatio="none"><line class="regla" x1="0" y1="12" x2="1000" y2="12"/><rect class="tramo" x="91" y="3" width="364" height="18" rx="5"/><rect class="tramo" x="636" y="3" width="182" height="18" rx="5"/></svg></td><td class="h-txt">10:00–14:00 y 16:00–18:00<small class="solo-lector"> (por confirmar)</small></td></tr><tr data-dia="3" data-assumed><th scope="row">Jueves</th><td class="h-barra" aria-hidden="true"><svg viewBox="0 0 1000 24" preserveAspectRatio="none"><line class="regla" x1="0" y1="12" x2="1000" y2="12"/><rect class="tramo" x="91" y="3" width="364" height="18" rx="5"/><rect class="tramo" x="636" y="3" width="182" height="18" rx="5"/></svg></td><td class="h-txt">10:00–14:00 y 16:00–18:00<small class="solo-lector"> (por confirmar)</small></td></tr><tr data-dia="4" data-assumed><th scope="row">Viernes</th><td class="h-barra" aria-hidden="true"><svg viewBox="0 0 1000 24" preserveAspectRatio="none"><line class="regla" x1="0" y1="12" x2="1000" y2="12"/><rect class="tramo" x="91" y="3" width="364" height="18" rx="5"/><rect class="tramo" x="636" y="3" width="182" height="18" rx="5"/></svg></td><td class="h-txt">10:00–14:00 y 16:00–18:00<small class="solo-lector"> (por confirmar)</small></td></tr><tr data-dia="5" data-assumed><th scope="row">Sábado</th><td class="h-barra" aria-hidden="true"><svg viewBox="0 0 1000 24" preserveAspectRatio="none"><line class="regla" x1="0" y1="12" x2="1000" y2="12"/><rect class="tramo" x="91" y="3" width="364" height="18" rx="5"/></svg></td><td class="h-txt">10:00–14:00<small class="solo-lector"> (por confirmar)</small></td></tr><tr data-dia="6" data-assumed><th scope="row">Domingo</th><td class="h-barra" aria-hidden="true"><svg viewBox="0 0 1000 24" preserveAspectRatio="none"><line class="regla" x1="0" y1="12" x2="1000" y2="12"/></svg></td><td class="h-txt">Cerrado<small class="solo-lector"> (por confirmar)</small></td></tr></tbody><!--/HORARIO--></table>
-          <p class="nota-horario" id="notaHorario"><svg aria-hidden="true" viewBox="0 0 30 12"><rect class="tramo" x="1" y="1" width="28" height="10" rx="4"/></svg>Por confirmar con la tienda: solo el lunes sale en su ficha de Google. En festivos, llama antes.</p>
+          <div class="hoy-dia" id="hoy" hidden>
+            <h3 class="hoy-t" id="hoyDia">Hoy</h3>
+            <p class="estado estado-hoy" id="estado" data-abierto=""><i aria-hidden="true"></i><span>Horario</span></p>
+            <div class="hoy-linea" id="hoyLinea" aria-hidden="true"></div>
+          </div>
+          <table class="horario" aria-label="Horario de la semana"><!--HORARIO--><tbody><tr data-dias="0 1"><th scope="row">Lunes y martes</th><td>10:00–14:00</td><td>16:00–18:00</td></tr><tr data-dias="2 3 4" data-assumed><th scope="row">Miércoles a viernes<small>por confirmar</small></th><td>10:00–14:00</td><td>16:00–18:00</td></tr><tr data-dias="5" data-assumed><th scope="row">Sábado<small>por confirmar</small></th><td colspan="2">10:00–14:00</td></tr><tr data-dias="6" data-assumed><th scope="row">Domingo<small>por confirmar</small></th><td colspan="2">Cerrado</td></tr></tbody><!--/HORARIO--></table>
+          <p class="nota-horario" id="notaHorario">Lo que pone «por confirmar» falta comprobarlo con la tienda. En festivos, llama antes de venir.</p>
         </div>
       </div>
     </div>
@@ -170,11 +174,31 @@
   <button type="button" id="barraBtn"><span id="barraTxt">Ver mi encargo</span><b id="barraTotal">0,00&nbsp;€</b></button>
 </div>
 
-<!-- el asistente: un botón abajo a la derecha que se abre hasta ser el panel -->
+<!-- abajo a la derecha: cómo llegar, reseña y el asistente, que se abre hasta ser el panel -->
+<div class="flota" id="flota">
+<button class="flota-btn" id="mapaBtn" type="button" aria-haspopup="dialog" aria-label="Cómo llegar" data-rotulo="Cómo llegar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></button>
+<button class="flota-btn" id="resenaBtn" type="button" aria-haspopup="dialog" aria-label="Escribir una reseña" data-rotulo="Escribir una reseña"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg></button>
 <button class="asis-btn" id="asisBtn" type="button" aria-expanded="false" aria-controls="asis" aria-label="¿Te ayudo? Abrir el asistente automático">
   <span class="asis-btn-txt">¿Te ayudo?</span>
   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path class="punto" d="M8 10.5h.01"/><path class="punto" d="M12 10.5h.01"/><path class="punto" d="M16 10.5h.01"/></svg>
 </button>
+</div>
+
+<dialog class="mini" id="dlgMapa" aria-labelledby="dlgMapaT">
+  <button class="cerrar" type="button" aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h3 class="mini-t" id="dlgMapaT">Cómo llegar</h3>
+  <p><b><!--DIRECCION2-->Bulevar Clara Campoamor, 19<!--/DIRECCION2--></b><br>19005 Guadalajara. Se entra bien en silla de ruedas.</p>
+  <p class="estado estado-hoy" data-abierto=""><i aria-hidden="true"></i><span>Horario</span></p>
+  <a class="boton boton-principal" data-mapa href="https://www.google.com/maps/search/?api=1&amp;query=La%20P%C3%A2tisserie%20de%20M%C3%B3nica%2C%20Bulevar%20Clara%20Campoamor%2019%2C%20Guadalajara" target="_blank" rel="noopener" autofocus>Abrir en Google Maps</a>
+</dialog>
+
+<dialog class="mini mini-resena" id="dlgResena" aria-labelledby="dlgResenaT">
+  <button class="cerrar" type="button" aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h3 class="mini-t" id="dlgResenaT">¿Qué tal te fue?</h3>
+  <p>Cuéntalo en la ficha de la tienda en Google Maps. Te pedirá entrar con tu cuenta de Google, y la reseña se publica con tu nombre.</p>
+  <p class="mini-nota">Esta web es una propuesta, pero la ficha es la de verdad: escribe solo si has estado en la tienda.</p>
+  <a class="boton boton-principal" data-resena href="https://search.google.com/local/writereview?placeid=ChIJwYuqFMSrQw0R-IuAQPcS8xQ" target="_blank" rel="noopener" autofocus>Escribir mi reseña</a>
+</dialog>
 
 <!-- ficha de una pieza -->
 <dialog class="hoja" id="ficha" aria-labelledby="fichaNombre">

@@ -67,17 +67,25 @@
   function saltosHTML(F) {
     return F.secciones.filter((s) => s.platos.some((p) => !p.oculto)).map((s) => `<a href="#s-${esc(s.id)}">${esc(s.salto || s.corto || s.nombre)}</a>`).join('');
   }
-  // La semana como una línea de tiempo: cada tramo es una barra entre las 9 y las 20. Llena = comprobado; a trazos = por
-  // confirmar (no se inventa un horario). Se dibuja en SVG con atributos: la CSP no deja estilos en línea.
-  const DESDE = 9 * 60, HASTA = 20 * 60, ANCHO = 1000;
-  const enX = (m) => Math.round((Math.min(HASTA, Math.max(DESDE, m)) - DESDE) / (HASTA - DESDE) * ANCHO);
+  // El cartel de la puerta: los días seguidos con las mismas horas van en una fila («Lunes y martes»). Lo que no está
+  // comprobado lo dice con palabras (no se inventa un horario). La línea del día de hoy la pinta web.js.
+  const DESDE = 9 * 60, HASTA = 20 * 60;
+  const enX = (m) => Math.round((Math.min(HASTA, Math.max(DESDE, m)) - DESDE) / (HASTA - DESDE) * 1000) / 10;
   function horarioHTML(F) {
-    const conf = (i) => F.horarioConfirmado || (F.diasConfirmados || []).includes(i);
-    return `<tbody>${F.horario.map((h, i) => {
-      const barras = (h.tramos || []).map(([a, c]) => `<rect class="tramo" x="${enX(MC.aMin(a))}" y="3" width="${enX(MC.aMin(c)) - enX(MC.aMin(a))}" height="18" rx="5"/>`).join('');
-      return `<tr data-dia="${i}"${conf(i) ? '' : ' data-assumed'}><th scope="row">${esc(h.dia)}</th>`
-        + `<td class="h-barra" aria-hidden="true"><svg viewBox="0 0 ${ANCHO} 24" preserveAspectRatio="none"><line class="regla" x1="0" y1="12" x2="${ANCHO}" y2="12"/>${barras}</svg></td>`
-        + `<td class="h-txt">${esc(h.tramos && h.tramos.length ? MC.tramosTxt(h.tramos) : 'Cerrado')}${conf(i) ? '' : '<small class="solo-lector"> (por confirmar)</small>'}</td></tr>`;
+    const conf = (i) => !!(F.horarioConfirmado || (F.diasConfirmados || []).includes(i));
+    const grupos = [];
+    F.horario.forEach((h, i) => {
+      const clave = JSON.stringify([h.tramos || [], conf(i)]), g = grupos[grupos.length - 1];
+      if (g && g.clave === clave) g.dias.push(i); else grupos.push({ clave, dias: [i], tramos: h.tramos || [], ok: conf(i) });
+    });
+    const cols = Math.max(1, ...grupos.map((g) => g.tramos.length));
+    return `<tbody>${grupos.map((g) => {
+      const n = g.dias.map((i) => F.horario[i].dia), u = n[n.length - 1].toLowerCase();
+      const dias = n.length === 1 ? n[0] : `${n[0]} ${n.length === 2 ? 'y' : 'a'} ${u}`;
+      const horas = g.tramos.length
+        ? g.tramos.map(([a, c], i) => `<td${i === g.tramos.length - 1 && g.tramos.length < cols ? ` colspan="${cols - i}"` : ''}>${esc(a)}–${esc(c)}</td>`).join('')
+        : `<td colspan="${cols}">Cerrado</td>`;
+      return `<tr data-dias="${g.dias.join(' ')}"${g.ok ? '' : ' data-assumed'}><th scope="row">${esc(dias)}${g.ok ? '' : '<small>por confirmar</small>'}</th>${horas}</tr>`;
     }).join('')}</tbody>`;
   }
   // Lo que conviene saber antes de encargar (textos propios de la web; no se importan reseñas de nadie).
