@@ -49,10 +49,10 @@
       <a href="#encargar">Cómo encargar</a>
       <a href="#visitanos">Visítanos</a>
     </nav>
-    <button class="asis-btn" id="asisBtn" type="button" aria-expanded="false" aria-controls="asis" aria-label="¿Te ayudo? Abrir el asistente automático">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
-      <span>¿Te ayudo?</span>
-  </button>
+    <div class="cab-datos">
+      <a class="cab-dato" data-mapa href="https://www.google.com/maps/search/?api=1&amp;query=La%20P%C3%A2tisserie%20de%20M%C3%B3nica%2C%20Bulevar%20Clara%20Campoamor%2019%2C%20Guadalajara" target="_blank" rel="noopener" aria-label="Cómo llegar: abrir en Google Maps" title="Cómo llegar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></a>
+      <a class="cab-dato" data-tel href="tel:+34949200332" aria-label="Llamar al 949 20 03 32" title="Llamar a la tienda"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h4l1.6 4.4-2.2 1.5a12 12 0 0 0 5.7 5.7l1.5-2.2L20 15v4a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4Z"/></svg><span><!--TELEFONO-->949 20 03 32<!--/TELEFONO--></span></a>
+    </div>
     <button class="btn-pedido" id="btnPedido" type="button" aria-label="Ver mi encargo" aria-haspopup="dialog">
       <svg class="ico-caja" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 10.5h15v8a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5z"/><path class="ico-tapa" d="M3.5 7.5h17v3h-17z"/></svg>
       <span class="btn-pedido-txt">Mi encargo</span>
@@ -88,10 +88,9 @@
     <section class="portada" id="inicio" aria-labelledby="titular">
       <h1 id="titular"><span class="renglon"><span>La Pâtisserie</span></span> <span class="renglon"><span>de Mónica</span></span></h1>
       <div class="portada-pie">
-        <p class="entradilla">Cookies, croissants y cruffins en el Bulevar Clara Campoamor, Guadalajara. Monta tu caja y pasa a recogerla.</p>
+        <p class="entradilla">Cookies, croissants y cruffins en el <a data-mapa href="https://www.google.com/maps/search/?api=1&amp;query=La%20P%C3%A2tisserie%20de%20M%C3%B3nica%2C%20Bulevar%20Clara%20Campoamor%2019%2C%20Guadalajara" target="_blank" rel="noopener">Bulevar Clara Campoamor</a>, Guadalajara. Monta tu caja y pasa a recogerla.</p>
         <div class="portada-botones">
           <a class="boton boton-claro" href="#vitrina">Montar mi caja</a>
-          <a class="enlace-claro" href="#visitanos">Cómo llegar</a>
         </div>
       </div>
     </section>
@@ -170,6 +169,12 @@
 <div class="barra-pedido" id="barraPedido" hidden>
   <button type="button" id="barraBtn"><span id="barraTxt">Ver mi encargo</span><b id="barraTotal">0,00&nbsp;€</b></button>
 </div>
+
+<!-- el asistente: un botón abajo a la derecha que se abre hasta ser el panel -->
+<button class="asis-btn" id="asisBtn" type="button" aria-expanded="false" aria-controls="asis" aria-label="¿Te ayudo? Abrir el asistente automático">
+  <span class="asis-btn-txt">¿Te ayudo?</span>
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path class="punto" d="M8 10.5h.01"/><path class="punto" d="M12 10.5h.01"/><path class="punto" d="M16 10.5h.01"/></svg>
+</button>
 
 <!-- ficha de una pieza -->
 <dialog class="hoja" id="ficha" aria-labelledby="fichaNombre">
@@ -262,7 +267,7 @@
       <h3 class="hoja-titulo" id="okTitulo">Encargo apartado</h3>
       <p class="ok-sub" id="okSub"></p>
       <p class="ok-pago" id="okPago"></p>
-      <p class="ok-codigo">Código de encargo <b id="okCodigo"></b><small id="okHora"></small></p>
+      <p class="ok-codigo">Código de encargo <b id="okCodigo"></b><a id="okHora" class="ok-mapa" data-mapa href="https://www.google.com/maps/search/?api=1&amp;query=La%20P%C3%A2tisserie%20de%20M%C3%B3nica%2C%20Bulevar%20Clara%20Campoamor%2019%2C%20Guadalajara" target="_blank" rel="noopener" aria-label="Cómo llegar: Bulevar Clara Campoamor, 19, en Google Maps">Cómo llegar</a></p>
       <ul class="ok-lineas" id="okLineas"></ul>
       <div class="total ok-total"><span>Total</span><b id="okTotal"></b></div>
     </div>
@@ -278,16 +283,20 @@
 <div class="aviso-flotante" id="toast" role="status" aria-live="polite" hidden></div>
 
 
-<section class="asis" id="asis" aria-label="Asistente automático de la tienda">
+<section class="asis" id="asis" tabindex="-1" aria-label="Asistente automático de la tienda">
   <header class="asis-cab">
     <div><b>Asistente automático</b><small>Vitrina, precios, horario y tu encargo</small></div>
     <button type="button" id="asisNuevo" class="asis-icono" aria-label="Empezar de nuevo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
     <button type="button" id="asisCierra" class="asis-icono" aria-label="Cerrar el asistente"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </header>
+  <p class="asis-datos">
+    <a data-mapa href="https://www.google.com/maps/search/?api=1&amp;query=La%20P%C3%A2tisserie%20de%20M%C3%B3nica%2C%20Bulevar%20Clara%20Campoamor%2019%2C%20Guadalajara" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>Cómo llegar</a>
+    <a data-tel href="tel:+34949200332" aria-label="Llamar al 949 20 03 32"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h4l1.6 4.4-2.2 1.5a12 12 0 0 0 5.7 5.7l1.5-2.2L20 15v4a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4Z"/></svg><!--TELEFONO-->949 20 03 32<!--/TELEFONO--></a>
+  </p>
   <div class="asis-cuerpo" id="asisCuerpo" aria-live="polite"></div>
   <form class="asis-form" id="asisForm">
     <label class="solo-lector" for="asisTexto">Escribe tu pregunta</label>
-    <input id="asisTexto" maxlength="300" autocomplete="off" placeholder="Ej.: ¿qué rellenos tiene el cruffin?">
+    <input id="asisTexto" maxlength="300" autocomplete="off" placeholder="Ej.: 2 cookies y un cruffin">
     <button type="submit" aria-label="Enviar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-2-7-8-1Z"/></svg></button>
   </form>
   <p class="asis-nota">Responde con la información de esta web, sin IA externa. Lo que escribes se queda en tu navegador. <a href="privacidad.html#almacenamiento">Qué se guarda</a></p>

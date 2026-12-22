@@ -62,4 +62,8 @@ Si este repositorio está clonado suelto (sin la carpeta de trabajo): `gh repo c
   de `efectos.js`; si cambia, cambiarlo también en `../Imágenes/preparar_piezas.py` (caja quieta).
 - **Producto nuevo con foto:** hacen falta `img/fotos/<foto>.webp`, `img/piezas/<foto>.webp` y `img/piezas/sombra-<foto>.webp`.
 - **La 404 en local** solo carga estilos si se sirve bajo `/patisserie-monica/`; en el barrido contra `127.0.0.1:8797` da falsos fallos.
+- **Asistente:** tras tocarlo, `node pruebas/asistente-casos.mjs <url>` (98 casos con el encargo esperado) además de las conversaciones.
+  Los botones de la caja guiada escriben la frase entera («Una caja para 4 con chocolate»): si cambia un texto, tiene que seguir
+  entendiéndolo `pideCaja`.
+- **Botón del asistente:** la portada le guarda el sitio con `padding-right` en `.portada-botones`; si cambia su ancho, cambia los dos.
 - **Medir de una en una:** con varias pruebas de Chrome a la vez salen hallazgos falsos.

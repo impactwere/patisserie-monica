@@ -71,6 +71,7 @@ def main():
     # enlaces con su destino ya en el HTML (funcionan sin JavaScript)
     tel = 'tel:+34' + re.sub(r'\D', '', F['telefono'])
     html = re.sub(r'data-tel href="[^"]*"', f'data-tel href="{tel}"', html)
+    html = re.sub(r'data-mapa href="[^"]*"', lambda _: f'data-mapa href="{H.escape(F["mapa"])}"', html)
     for i, k in [('dMapa', 'mapa'), ('dOpi', 'opiniones')]:
         html = re.sub(rf'id="{i}" href="[^"]*"', f'id="{i}" href="{H.escape(F[k])}"', html)
     (AQUI / 'index.html').write_text(html, encoding='utf-8', newline='\n')  # LF: si no, en Windows git ve todo el archivo cambiado

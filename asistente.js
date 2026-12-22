@@ -73,6 +73,9 @@
     if (!despues) return { t };
     const ha = buscaPlatos(antes); const hd = buscaPlatos(despues);
     if (!ha.length) return { t: despues, sobreUltima: !antes.trim() };
+    // «2 croissants… no, mejor uno y una napolitana»: ese «uno» sigue siendo un croissant
+    const solo = /^(\d+|un|una|uno|dos|tres|cuatro|cinco|seis)(?= y |, )/.exec(despues);
+    if (hd.length && solo) return { t: `pon ${solo[0]} ${ha[ha.length - 1].clave}${despues.slice(solo[0].length)}` };
     if (hd.length) return { t: /\b(pon|ponme|quiero|anade|traeme)\b/.test(despues) ? despues : `pon ${despues}` };
     const base = ha[ha.length - 1]; const pal = (base.clave || '').split(' ')[0] || singK(norm(base.platos[0].corto || base.platos[0].nombre)).split(' ')[0];
     const trozos = despues.split(/ y |, ?/).map((x) => x.trim()).filter(Boolean).map((x) => { const r = /^(\d+|un|una|uno|dos|tres|cuatro|cinco|seis)\b ?(.*)$/.exec(x); return r ? `${r[1]} ${pal} ${r[2]}`.trim() : `${pal} ${x}`; });
@@ -186,7 +189,7 @@
   const btn = (txt, decir) => ({ txt, decir: decir || txt });
   const lnk = (txt, href) => ({ txt, href });
   const accion = (txt, hacer, principal) => ({ txt, hacer, principal });
-  const INICIO = () => [btn('¿Qué me recomiendas?'), btn('¿Qué cookies tenéis?'), btn('¿Cómo encargo?'), btn('¿Abrís hoy?'), btn('Opciones sin gluten', 'sin gluten'), btn('Hablar con una persona')];
+  const INICIO = () => [W() && W().cuantos() ? btn('¿Cuánto llevo?') : btn('Móntame una caja'), btn('¿Qué me recomiendas?'), btn('¿Cómo encargo?'), btn('¿Abrís hoy?'), btn('Opciones sin gluten', 'sin gluten'), btn('Hablar con una persona')];
   const tarjeta = (p, nota) => ({ id: p.id, nombre: p.corto || p.nombre, foto: p.foto, precio: MC.desde(F(), p), desde: MC.tieneSuplementos(F(), p), nota: nota ?? p.desc ?? '' });
   const P = (id) => PLATOS.find((p) => p.id === id);
   const sec = (id) => PLATOS.filter((p) => p.sec === id);
@@ -197,7 +200,7 @@
     const conf = (d) => f.horarioConfirmado || (f.diasConfirmados || []).includes(d);
     const nota = (d) => (conf(d) ? '' : `\n\n(Ese día está *por confirmar*: solo el lunes está comprobado. Antes de ir, llama al *${tel()}*.)`);
     if (/\b(festivo|festivos|navidad|nochebuena|nochevieja|ano nuevo|reyes|puente|semana santa|fiestas|vacaciones|agosto)\b/.test(t)) return R(`En festivos el horario puede cambiar y no lo tengo confirmado. Llama al *${tel()}* y te lo dicen al momento.`, { op: [lnk(`Llamar al ${tel()}`, telHref())] });
-    let d = MC.DIAS.findIndex((x) => new RegExp(`\\b${x}\\b`).test(t));
+    let d = MC.DIAS.findIndex((x) => new RegExp(`\\b${x}s?\\b`).test(t));
     if (/\bmanana\b/.test(t) && !/\bpor la manana\b/.test(t)) d = (e.dia + 1) % 7;
     if (/\b(completo|semana|todos los dias|horarios)\b/.test(t)) return R(`🕐 Horario:\n${H.map((h, i) => `${h.dia}: *${MC.tramosTxt(h.tramos)}*${conf(i) ? '' : ' (por confirmar)'}`).join('\n')}${f.horarioConfirmado ? '' : `\n\nSolo el lunes está comprobado en su ficha de Google. Si vas otro día, llama antes al *${tel()}*.`}`);
     if (d >= 0 && d !== e.dia) { const h = H[d], dia = h.dia.toLowerCase(); return R(!conf(d) ? `Para el *${dia}* el horario de ejemplo es: *${h.tramos.length ? MC.tramosTxt(h.tramos) : 'cerrado'}*.${nota(d)}` : h.tramos.length ? `El *${dia}* abren de *${MC.tramosTxt(h.tramos)}*.` : `El *${dia}* está *cerrado*.`, { op: [btn('Ver todo el horario', 'horario completo')] }); }
@@ -422,6 +425,75 @@
     return R(`Cambiado: *${l.cant} × ${nombreL({ id: l.id, cant: l.cant, sel: nueva })}*${r.ok ? `: ${euros(r.linea.importe)}` : ''}.\n\nTotal del encargo: *${euros(w.totalCarro())}*.`, { pedido: true, op: [verPedido()] });
   }
 
+  // ---------------------------------------------------------------- «Móntame una caja»: para cuántos y qué os gusta
+  // Una pieza por persona, solo de lo que hay en la vitrina; el total sale de los mismos precios que el encargo. Los botones
+  // escriben la frase entera («Una caja para 4 con chocolate»): así también se puede pedir de golpe y sobrevive a recargar.
+  const GUSTOS = [
+    { id: 'todo', txt: 'Un poco de todo', frase: 'variada', re: /\b(de todo|variad\w*|surtid\w*|mezcla\w*|da igual|lo que sea|sorprend\w*)\b/, piezas: ['cookie-chocolate', 'croissant', 'cruffin:frambuesa', 'tarta-queso', 'rol-canela', 'cookie-doble', 'tartaleta-limon', 'napolitana', 'croissant-frambuesa'] },
+    { id: 'chocolate', txt: 'Chocolate', frase: 'con chocolate', re: /\bchocolates?\b/, piezas: ['cookie-chocolate', 'napolitana', 'cookie-doble', 'cruffin:chocolate'] },
+    { id: 'fruta', txt: 'Fruta', frase: 'con fruta', re: /\b(frutas?|frambuesas?|limon)\b/, piezas: ['cruffin:frambuesa', 'tartaleta-limon', 'croissant-frambuesa'] },
+    { id: 'clasico', txt: 'Lo de siempre', frase: 'con lo de siempre', re: /\b(clasic\w*|de siempre|tradicional\w*)\b/, piezas: ['croissant', 'rol-canela', 'napolitana', 'tarta-queso'] },
+  ];
+  let enCaja = null; // lo que falta por saber: { n, gusto }; y con la caja ya propuesta, también cómo añadirla y cómo cambiarla
+  let propuesta = null; // la última caja propuesta: «añádela» vale aunque se pregunte algo por medio, mientras no se hable de otra pieza (`ultimo`)
+  function piezaDe(clave) {
+    const [id, op] = clave.split(':'), p = P(id); if (!p || p.agotado || MC.fueraDeHora(p)) return null;
+    const sel = {};
+    for (const g of p.grupos || []) { const it = (MC.grupo(F(), g) || { items: [] }).items.find((x) => x.id === op); if (it) sel[g] = [it.id]; }
+    return faltaDe(p, sel).faltan.length ? null : { id: p.id, sel };
+  }
+  function montaCaja(n, gusto, vuelta = 0, titulo = '') {
+    indice();
+    if (alergia) return R('Con una alergia no te propongo piezas: pide antes a la tienda los *alérgenos por escrito*. Yo no puedo garantizar ingredientes ni trazas.', { op: [lnk(`Llamar al ${tel()}`, telHref())] });
+    const g = GUSTOS.find((x) => x.id === gusto), max = (F().encargo || {}).maxUnidades || 30;
+    if (n > max) return R(`Por la web caben hasta *${max} piezas* por encargo. Para ${n}, háblalo con la tienda en el *${tel()}*.`, { op: [lnk(`Llamar al ${tel()}`, telHref())] });
+    if (!n) { enCaja = { n, gusto }; return R('¿Para cuántos es? Pongo *una pieza por persona*. Si sois otros, escribe el número.', { noIr: true, op: [btn('Para mí', `Una caja para mí${g ? ` ${g.frase}` : ''}`), ...[2, 4, 6].map((k) => btn(`Para ${k}`, `Una caja para ${k}${g ? ` ${g.frase}` : ''}`))] }); }
+    const para = n === 1 ? 'para ti' : `para *${n}*`;
+    if (!g) { enCaja = { n, gusto }; return R(`Una caja ${para}. ¿Qué te apetece?`, { noIr: true, op: GUSTOS.map((x) => btn(x.txt, `Una caja para ${n === 1 ? 'mí' : n} ${x.frase}`)) }); }
+    const piezas = g.piezas.map(piezaDe).filter(Boolean), lineas = [];
+    if (!piezas.length) return R(`De eso no queda nada en la vitrina. Pregunta en la tienda al *${tel()}*.`, { op: [btn('¿Qué me recomiendas?')] });
+    for (let i = 0; i < n; i++) {
+      const x = piezas[(i + vuelta) % piezas.length], ya = lineas.find((l) => l.id === x.id && JSON.stringify(l.sel) === JSON.stringify(x.sel));
+      if (ya) ya.cant++; else lineas.push({ id: x.id, cant: 1, sel: x.sel, nota: '' });
+    }
+    const hechas = lineas.map((l) => MC.validaLinea(F(), l).linea), total = hechas.reduce((t, l) => t + l.importe, 0);
+    const anade = () => R(textoAnadido(lineas.map((l) => meteLinea(l).linea).filter(Boolean)), { pedido: true, op: [verPedido()] });
+    const otra = n % piezas.length ? () => montaCaja(n, gusto, vuelta + n) : null; // con vueltas enteras la caja saldría igual
+    enCaja = { n, gusto, anade, otra }; propuesta = anade; ultimo = null;
+    return R(`${titulo || `Una caja ${para} ${g.frase}`}: *${euros(total)}*. Aún no la he añadido.`, {
+      caja: lineas, noIr: true, unaVez: true,
+      op: [accion('Añadir a mi encargo', anade, true), ...(otra ? [accion('Otra combinación', otra)] : []), btn('Otro gusto', `Una caja para ${n === 1 ? 'mí' : n}`)],
+    });
+  }
+  /** «Móntame una caja», «una caja para 4 con fruta», «algo para regalar»; y, si acabo de preguntar, «6» o «chocolate» a secas. */
+  function pideCaja(t, espera) {
+    const num = (m) => (m ? Number(m[1]) || NUM[m[1]] || 0 : 0), N = '(\\d{1,3}|un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)';
+    const suelto = num(new RegExp(`^(?:pues |para |somos |seremos |unos |unas )*${N}(?: personas?| piezas?)?$`).exec(t)) || (/^(?:solo )?para mi(?: sol[oa])?$/.test(t) ? 1 : 0);
+    const gusto = (GUSTOS.find((x) => x.re.test(t)) || {}).id;
+    // con la caja propuesta, lo mismo que hacen los botones pero escrito: «añádela», «otra», «otro gusto», «mejor de fruta», «no»
+    if (espera && espera.anade && t.split(' ').length <= 6 && !/\b(cookie\w*|croissant\w*|cruffin\w*|tarta\w*|napolitana\w*|rol\w*|encargo que|que|cuanto|cuesta|quita\w*|vacia\w*)\b/.test(t)) {
+      if (/\b(otro gusto|otros gustos|otro sabor|cambia\w* (?:de |el )?(?:gusto|sabor))\b/.test(t)) return montaCaja(espera.n);
+      if (gusto && gusto !== espera.gusto) return montaCaja(espera.n, gusto);
+      if (suelto || /\b(?:para|somos|seremos) \d/.test(t)) return montaCaja(suelto || num(new RegExp(`\\b(?:para|somos|seremos)\\s+${N}\\b`).exec(t)), espera.gusto);
+      if (/^(?:no )?(?:mejor |pon |dame |a ver )?(?:otra|otras|cambiala|distinta)\b/.test(t)) return espera.otra ? espera.otra() : montaCaja(espera.n);
+      if (/^no\b/.test(t)) { propuesta = null; return R('Vale, no la añado. ¿Probamos con otra cosa?', { noIr: true, op: [btn('Otro gusto', `Una caja para ${espera.n === 1 ? 'mí' : espera.n}`), btn('¿Qué me recomiendas?')] }); }
+      if (/^(?:si|vale|ok|okey|venga|dale|perfecto|perfecta|genial|adelante|esa|esta|me gusta|me encanta|la quiero|quiero esa|me la llevo|de acuerdo)\b/.test(t) || /\b(anade(?:la|lo|mela)?|anadir|apunta(?:la|lo|mela)?|ponla|ponmela|mete(?:la|mela)|encarga(?:la|mela)|encargarla)\b/.test(t)) return espera.anade();
+    }
+    if (espera && !espera.anade && t.split(' ').length <= 6 && !/\b(cookie\w*|croissant\w*|cruffin\w*|tarta\w*|napolitana\w*|que|cuanto|cuesta)\b/.test(t) && ((!espera.n && suelto) || (!espera.gusto && gusto) || (!espera.gusto && /^todo$/.test(t)))) return montaCaja(espera.n || suelto, espera.gusto || gusto || (/^todo$/.test(t) ? 'todo' : undefined));
+    if (/\b(cookies?|galletas?|quita\w*|vacia\w*|cuanto|cuesta|vale|lleva|trae|incluye)\b/.test(t)) return null;
+    indice();
+    if (/\bun[ao]? de (cada|todo)\b/.test(t)) return montaCaja(GUSTOS[0].piezas.map(piezaDe).filter(Boolean).length, 'todo', 0, 'Una de cada');
+    if (/\b(envolv\w*|envuelv\w*|papel de regalo|lazo)\b/.test(t)) return R(`Si envuelven para regalo no lo tengo confirmado. Puedes pedirlo en la *nota para la tienda* al enviar el encargo, o preguntarlo en el *${tel()}*.`, { op: [btn('Móntame una caja'), lnk(`Llamar al ${tel()}`, telHref())] });
+    if (/\btarjetas? (de )?regalo\b/.test(t)) return null;
+    const caja = /\b(caja|cajita|surtido|bandeja)\b/.test(t), regalo = /\b(regalo|regalar|regalarle|regalarselo|detalle)\b/.test(t);
+    if (!caja && !regalo) return null;
+    const n = num(new RegExp(`\\b(?:para|somos|seremos)\\s+${N}\\b`).exec(t)) || (/\bpara mi\b/.test(t) ? 1 : 0);
+    if (caja && !regalo && !n && !gusto && !/\b(monta\w*|haz\w*|hac\w*|prepara\w*|arma\w*|llena\w*)\b/.test(t)) {
+      return R('¿Cuál te apunto?', { noIr: true, op: [btn('Caja de 6 cookies', 'Quiero la caja de 6 cookies'), btn('Una variada', 'Móntame una caja variada')] });
+    }
+    return montaCaja(n, gusto);
+  }
+
   // ---------------------------------------------------------------- llevar a la zona de la página de la que se pregunta
   // Como en el asistente de AJ7: al contestar, la página se coloca en lo que se ha preguntado (el producto, su parte de la
   // carta, el horario, cómo llegar, los alérgenos…) y lo resalta.
@@ -434,7 +506,7 @@
   const ZONAS = [
     [/\b(alerg\w*|gluten|celiac\w*|lactosa|intoleran\w*|trazas|vegan\w*|vegetarian\w*)\b/, 'alergenos'],
     [/\b(horario\w*|abr\w+|abierto|abierta|cerrad\w*|a que hora|hoy|manana|domingo|lunes|martes|miercoles|jueves|viernes|sabado|festivo\w*)\b/, 'visitanos'],
-    [/\b(donde|direccion|llegar|ubicacion|ubicad\w*|mapa|aparcar|parking|calle|telefono|llamar)\b/, 'visitanos'],
+    [/\b(donde|direccion|llegar|llego|llegamos|ubicacion|ubicad\w*|mapa|aparcar|parking|calle|telefono|llamar)\b/, 'visitanos'],
     [/\b(como encargo|como se encarga|encarg\w*|recog\w*|pagar|pago|bizum|tarjeta|efectivo)\b/, 'encargar'],
     [/\b(recomiend\w*|aconsej\w*|sugier\w*|lo mejor|especialidad|primera vez)\b/, 'vitrina'],
     [/\b(cookie\w*|galleta\w*)\b/, 's-cookies'], [/\b(croissant\w*|bolleria|napolitana\w*|cruffin\w*|canela)\b/, 's-bolleria'],
@@ -495,6 +567,7 @@
   function responder0(crudo) {
     indice();
     const f = F(); let t = norm(crudo);
+    const faltaCaja = enCaja; enCaja = null;
     if (!t) return R('Dime qué te apetece y te ayudo 🙂', { op: INICIO() });
     // Una urgencia interrumpe también las elecciones pendientes y sus botones anteriores.
     if (/\b(can t breathe|cannot breathe|cant breathe|trouble breathing|difficulty breathing|choking|throat closing|swollen (tongue|lips|throat)|chest pain|anaphylaxis)\b/.test(t)) {
@@ -510,6 +583,9 @@
 Si estás en la tienda, avisa también al personal (o llama al *${tel()}*). Desde aquí no puedo valorar síntomas.`, { op: [lnk('Llamar al 112', 'tel:112'), lnk('Llamar a la tienda', telHref())] });
     }
     if (/https?:\/\/|www\.|bit\.ly/i.test(crudo)) return R('Por seguridad no abro enlaces. ¿Te ayudo con la vitrina o el horario?', { op: INICIO().slice(0, 3) });
+    if (/\b(eres|sois|es esto|hablo con|estoy hablando con) (un |una )?(robot|bot|maquina|persona|humano|humana|ia|inteligencia artificial|chatbot)\b/.test(t)) {
+      return R(`Soy un *asistente automático*, no una persona: respondo con la información de esta web. Si prefieres hablar con alguien, en la tienda te atienden en el *${tel()}*.`, { op: [lnk(`Llamar al ${tel()}`, telHref()), ...INICIO().slice(0, 2)] });
+    }
     // pedir una persona va antes que cualquier búsqueda en la vitrina (W0080)
     if (/\b(hablar con (una persona|alguien|una humana|un humano|monica|la duena|la encargada|el encargado)|persona real|humano|humana|no quiero (un|una|hablar con un|hablar con una) (bot|maquina|robot)|encargad[ao] de la tienda|atencion al cliente)\b/.test(t) || /^(una )?persona$/.test(t)) {
       return R(`Claro. En la tienda te atienden en el *${tel()}* (en su horario) o en persona en ${f.direccion}.`, { op: [lnk(`Llamar al ${tel()}`, telHref()), lnk('Cómo llegar', f.mapa)] });
@@ -535,6 +611,7 @@ Si estás en la tienda, avisa también al personal (o llama al *${tel()}*). Desd
     if (alergia && /\b(recomiend\w*|sugier\w*|aconsej\w*|que (me )?(pido|puedo)|merendar|presupuesto|que (puedo )?tomar|mejor opcion|recommend\w*)\b/.test(t)) {
       return R('Antes de elegir, pide a la tienda los *alérgenos por escrito*. No puedo garantizar ingredientes ni descartar trazas.', { op: [lnk('Llamar a la tienda', telHref())] });
     }
+    { const r = pideCaja(t, faltaCaja); if (r) return r; }
     const cantidadNueva = /^(?:no mejor|perdon|perdona|mejor dicho) (\d+|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)$/.exec(t);
     if (cantidadNueva && ultimaLinea) return cambiaPedido('mejor ' + cantidadNueva[1], []) || R('¿De qué producto quieres cambiar la cantidad?');
     let t2 = corrige(t); const cor = trasCorreccion(t2); t2 = cor.t;
@@ -568,10 +645,12 @@ Si estás en la tienda, avisa también al personal (o llama al *${tel()}*). Desd
       return R(`${base}\n\n⚠️ Pide a la tienda los *alérgenos por escrito* y *avísales de tu ${tipoAl ? `alergia o intolerancia (${tipoAl})` : 'alergia'}* antes de encargar. Con una alergia grave, confírmalo siempre con el personal.`, { cards: tipoAl === 'gluten' ? sg.slice(0, 2).map((p) => tarjeta(p)) : [], op: [accion('Ver los alérgenos', () => { irA('alergenos', esMovil()); return null; }), lnk(`Llamar al ${tel()}`, telHref())] });
     }
     // tartas enteras, de cumpleaños o personalizadas, envío a domicilio…: no están en la información; nunca se añade al encargo
-    if (/\b(tarta entera|tartas enteras|tarta grande|tarta de cumpleanos|cumpleanos|cumple|personalizad\w*|con nombre|con foto|boda|comunion|bautizo|catering|evento\w*|domicilio|a casa|envio\w*|enviais|glovo|just eat|uber eats|terraza|wifi)\b/.test(t) || (/\btarta\b/.test(t) && /\b(para \d+|para (seis|siete|ocho|nueve|diez|doce|quince|veinte) personas|entera)\b/.test(t))) {
-      const que = /\b(domicilio|a casa|envio\w*|enviais|glovo|just eat|uber eats)\b/.test(t) ? 'En esta web no hay envío a domicilio: los encargos se recogen en la tienda' : /\b(terraza|wifi)\b/.test(t) ? 'Eso no lo tengo en la información de la tienda' : 'En la vitrina solo hay tartas por porción; si hacen tartas enteras o personalizadas no lo sé';
+    if (/\b(tarta entera|tartas enteras|tarta grande|tarta de cumpleanos|cumpleanos|cumple|personalizad\w*|con nombre|con foto|boda|comunion|bautizo|catering|evento\w*|domicilio|(?:llevais|llevan|traeis|traen|mandais|mandan|servis|repartis)\b.*\ba (?:mi )?casa|a casa\b.*\b(?:llevais|traeis|mandais|servis|repartis)|repartidor|envio\w*|enviais|glovo|just eat|uber eats|terraza|wifi)\b/.test(t) || (/\btarta\b/.test(t) && /\b(para \d+|para (seis|siete|ocho|nueve|diez|doce|quince|veinte) personas|entera)\b/.test(t))) {
+      const que = /\b(domicilio|(?:llevais|llevan|traeis|traen|mandais|mandan|servis|repartis)\b.*\ba (?:mi )?casa|a casa\b.*\b(?:llevais|traeis|mandais|servis|repartis)|repartidor|envio\w*|enviais|glovo|just eat|uber eats)\b/.test(t) ? 'En esta web no hay envío a domicilio: los encargos se recogen en la tienda' : /\b(terraza|wifi)\b/.test(t) ? 'Eso no lo tengo en la información de la tienda' : 'En la vitrina solo hay tartas por porción; si hacen tartas enteras o personalizadas no lo sé';
       return R(`${que}. Pregúntalo al *${tel()}* y te lo dicen al momento.`, { op: [lnk(`Llamar al ${tel()}`, telHref()), btn('¿Qué tartas tenéis?')] });
     }
+    const temporada = /\b(roscon\w*|panettone\w*|turron\w*|polvoron\w*|mantecado\w*|mazapan\w*|bunuelo\w*|torrija\w*|huesos? de santo|mona de pascua|tronco de navidad)\b/.exec(t);
+    if (temporada) return R(`No hay *${crudo.split(/[^\p{L}]+/u).find((w) => norm(w) === temporada[1]) || temporada[1]}* en la vitrina de esta web. Si lo hacen por temporada, te lo dicen en el *${tel()}*.`, { op: [lnk(`Llamar al ${tel()}`, telHref()), btn('Móntame una caja'), btn('¿Qué me recomiendas?')] });
     // quejas y personas (P22, P23)
     if (/\b(queja\w*|reclama\w*|fatal|no estaba listo|no estaba preparado|duro|estaba malo|cobrado (dos|2) veces|cobrado de mas|vergonzoso|hoja de reclamaciones)\b/.test(t)) {
       return R(`Siento mucho lo que ha pasado. Cuéntaselo a la tienda para que lo solucionen: en persona o al *${tel()}*.`, { op: [lnk(`Llamar al ${tel()}`, telHref())] });
@@ -655,6 +734,11 @@ Si estás en la tienda, avisa también al personal (o llama al *${tel()}*). Desd
       ultimaLinea = linea; ultimo = p;
       return R(`Cambio hecho. Ahora tienes *${linea.cant} × ${nombreL(linea)}*. El total es *${euros(w.totalCarro())}*.`, { pedido: true, op: [verPedido()] });
     }
+    // «añádela» con una caja propuesta: es la caja, no una pieza suelta; con una alergia declarada, no se propone nada
+    if (!hits.length && propuesta && !ultimo && /^(?:vale |pues |si |venga |ok |y )*(?:ponla|ponmela|anadela|anademela|apuntala|me la pones|me la llevo|me la quedo|la quiero|(?:anade|pon|quiero) la caja)(?: por favor| a mi encargo)?$/.test(t)) {
+      if (alergia) { propuesta = null; return montaCaja(1, 'todo'); }
+      const anade = propuesta; propuesta = null; return anade();
+    }
     // «vale, ponla», «añádelo», «me la pones»: lo último de lo que se ha hablado
     if (!hits.length && ultimo && (/^(?:vale |pues |si |venga |ok |y )*(?:ponla|ponlo|anadelo|anadela|me lo pones|me la pones|ponme (?:esa|ese|eso)|quiero (?:esa|ese|eso))(?: por favor)?$/.test(t) || /^(vale |pues |si |venga |ok )*(esa|ese|eso|esa misma|ese mismo|la primera|el primero|me lo quedo|me la quedo)( por favor)?$/.test(t))) {
       return pide([{ i: 0, j: 0, fin: 0, platos: [ultimo], cant: /\b(dos|2)\b/.test(t) ? 2 : 1, clave: '' }], '');
@@ -666,10 +750,21 @@ Si estás en la tienda, avisa también al personal (o llama al *${tel()}*). Desd
       return R(`• *${a.corto || a.nombre}*: ${euros(pa)}${a.desc ? `. ${a.desc}` : ''}\n• *${b.corto || b.nombre}*: ${euros(pb)}${b.desc ? `. ${b.desc}` : ''}\n\n${dif < 0.01 ? 'Cuestan *lo mismo*.' : `*${pa < pb ? a.corto || a.nombre : b.corto || b.nombre}* sale *${euros(dif)} más barato*.`}`, { cards: [tarjeta(a), tarjeta(b)] });
     }
     // qué lleva
-    if (/\b(que lleva|que llevan|lleva|ingrediente\w*|de que es|como es|que tiene|que trae)\b/.test(t) && nombrados.length) {
+    if (/\b(que lleva|que llevan|lleva|ingrediente\w*|de que es|como es|que tiene|que trae|que es|que son|rellen\w*|sabor\w*)\b/.test(t) && nombrados.length) {
       const p = nombrados[0]; ultimo = p;
       const grupos = (p.grupos || []).map((g) => MC.grupo(f, g)).filter(Boolean);
       return R(`*${p.nombre}* · ${MC.tieneSuplementos(f, p) ? 'desde ' : ''}${euros(MC.desde(f, p))}\n${p.desc || 'En la vitrina no viene el detalle de ingredientes: pregúntalo a la tienda.'}${alergia ? '\n\n⚠️ Con tu alergia, *no te fíes de esta descripción*: pide los alérgenos por escrito a la tienda.' : ''}${grupos.length ? `\n\nPuedes elegir: ${grupos.map((g) => `${g.nombre.toLowerCase()} (${g.items.map((i) => i.nombre.toLowerCase()).join(', ')})`).join('; ')}.` : ''}\n\nAlérgenos: pídelos a la tienda por escrito.`, { cards: [tarjeta(p)] });
+    }
+    if (/\b(calori\w*|nutricional\w*|congel\w*|conserva\w*|aguanta\w*|recien (hech|horne)\w*|del dia|a que hora sale\w*|factura\w*|tarjetas? (de )?regalo|busco (trabajo|empleo)|curriculum|contratais|sin azucar|diabet\w*)\b/.test(t)) {
+      return R(/\b(sin azucar|diabet\w*)\b/.test(t) ? `En la vitrina no hay piezas marcadas *sin azúcar*, y no te puedo decir cuál te conviene. Pregunta los ingredientes a la tienda en el *${tel()}*.` : `Eso no lo tengo en la información de la tienda y no quiero inventármelo. Te lo dicen en el *${tel()}*.`, { noIr: true, op: [lnk(`Llamar al ${tel()}`, telHref())] });
+    }
+    if (/\b(mas (vendid|pedid|popular|famos)\w*|estrella|favorit\w*)\b/.test(t)) {
+      const l = ['cruffin', 'cookie-chocolate', 'croissant-frambuesa'].map(P).filter((p) => p && !p.agotado);
+      return lista('No tengo datos de ventas, así que no te digo cuál se vende más. Para empezar, mira estas:', l);
+    }
+    if (!hits.length && /\b(antelacion|para cuando|tarda\w*|recoger(?:l[oa]s?)|(?:puedo|podria|se puede) (?:recoger|pasar)\w*|paso a por|a que hora (?:puedo|paso))\b/.test(t)) {
+      const e = f.encargo || {}, m = e.margenMin || 60;
+      return R(`Al enviar el encargo eliges tú cuándo pasas: en los próximos *${e.diasVista || 7} días*, en horario de tienda y con al menos *${m === 60 ? 'una hora' : `${m} minutos`}* de margen.${f.horarioConfirmado ? '' : `\n\nDe momento solo está comprobado el horario del *lunes*: para otro día, confírmalo en el *${tel()}*.`}`, { op: [W() && W().cuantos() ? verPedido() : btn('Móntame una caja'), btn('Ver todo el horario', 'horario completo')], ir: 'encargar' });
     }
     // presupuesto
     const dinero = /(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?\b|eur\b|pavos\b)/i.exec(crudo);
@@ -693,11 +788,11 @@ Si estás en la tienda, avisa también al personal (o llama al *${tel()}*). Desd
       const caja = P('caja-cookies'), cr = P('croissant');
       if (!caja && !cr) return R(`Para ${gente}, mejor pregunta en la tienda qué hay hoy en la vitrina.`);
       const cajas = caja ? Math.max(1, Math.ceil(gente / 6)) : 0;
-      return R(`Para *${gente}*, lo más práctico:\n${caja ? `• ${cajas} × *${caja.nombre}* (${euros(caja.precio)}${cajas > 1 ? ` cada una, ${euros(cajas * caja.precio)}` : ''})\n` : ''}${cr ? `• o ${gente} × *${cr.corto}* (${euros(gente * cr.precio)} en total)` : ''}`, { cards: [caja, cr].filter(Boolean).map((p) => tarjeta(p)) });
+      return R(`Para *${gente}*, lo más práctico:\n${caja ? `• ${cajas} × *${caja.nombre}* (${euros(caja.precio)}${cajas > 1 ? ` cada una, ${euros(cajas * caja.precio)}` : ''})\n` : ''}${cr ? `• o ${gente} × *${cr.corto}* (${euros(gente * cr.precio)} en total)` : ''}`, { cards: [caja, cr].filter(Boolean).map((p) => tarjeta(p)), op: [btn('Móntame una variada', `Una caja para ${gente} variada`)] });
     }
     // horario y sitio
-    if (/\b(horario\w*|abierto|abierta|abiertos|abris|abre|abren|abrir|cerrado|cerrada|cerrais|cierra|cierran|hora|hoy|manana|lunes|martes|miercoles|jueves|viernes|sabado|domingo|festivo\w*|navidad|nochebuena|nochevieja|reyes)\b/.test(t) && !hits.length && !/\b(encarg\w*|recog\w*)\b/.test(t)) return horarioDe(t);
-    if (/\b(donde|direccion|ubicacion|llegar|maps|mapa|calle|estais|aparcar|aparcamiento|parking)\b/.test(t)) {
+    if (/\b(horario\w*|abierto|abierta|abiertos|abris|abre|abren|abrir|cerrado|cerrada|cerrais|cierra|cierran|hora|hoy|manana|lunes|martes|miercoles|jueves|viernes|sabados?|domingos?|festivo\w*|navidad|nochebuena|nochevieja|reyes)\b/.test(t) && !hits.length && !/\b(encarg\w*|recog\w*)\b/.test(t)) return horarioDe(t);
+    if (/\b(donde|direccion|ubicacion|llegar|llego|llegamos|como (?:voy|vamos|se va|ir)|maps|mapa|calle|estais|aparcar|aparcamiento|parking)\b/.test(t)) {
       return R(`📍 *${f.direccion}*, ${f.ciudad}. Tiene acceso en silla de ruedas.${/\b(aparcar|aparcamiento|parking)\b/.test(t) ? '\n\nSobre aparcamiento no tengo datos de la tienda.' : ''}`, { op: [lnk('Abrir en Google Maps', f.mapa), btn('¿Abrís hoy?')], ir: 'visitanos' });
     }
     if (/\b(telefono|llamar|contacto|numero|whatsapp|wasap|facebook|instagram|redes|correo|email)\b/.test(t)) return R(`📞 *${tel()}*\n📍 ${f.direccion}, ${f.ciudad}${/\b(whatsapp|wasap|instagram|facebook|redes|correo|email)\b/.test(t) ? '\n\nWhatsApp, correo o redes no los tengo confirmados: el teléfono sí.' : ''}`, { op: [lnk('Llamar', telHref())] });
@@ -715,12 +810,12 @@ Si estás en la tienda, avisa también al personal (o llama al *${tel()}*). Desd
       if (l.length) return lista(`Con *${(dicho ? dicho[1] : alg[1]).trim()}* en la vitrina:`, l);
     }
     // temas de la casa
-    if (/\b(tarta|tartas|pastel\w*|postre\w*|merienda|merendar)\b/.test(t) && !unicos.length) {
+    if (/\b(tarta|tartas|pastel\w*|postre\w*)\b/.test(t) && !unicos.length) {
       const tartas = sec('tartas');
       if (!tartas.length) return R(`Ahora mismo no hay tartas en la vitrina. Pregunta en la tienda al *${tel()}*.`);
       return lista('🍰 *Tartas por porción*', tartas, 'Tartas enteras o personalizadas: pregúntalo a la tienda.');
     }
-    if (/\b(recomiend\w*|aconsej\w*|sugier\w*|que pido|que me pido|lo mejor|especialidad|famoso|tipico|primera vez|no se que)\b/.test(t)) {
+    if (/\b(recomiend\w*|aconsej\w*|sugier\w*|que pido|que me pido|lo mejor|especialidad|famoso|tipico|primera vez|no se que|merienda|merendar|desayun\w*|antojo|algo dulce)\b/.test(t)) {
       if (/\b(salado\w*|salada\w*|sin dulce\w*)\b/.test(t)) return R(`En la vitrina de esta web todo es dulce. Si tienen algo salado, te lo dicen en el *${tel()}*.`);
       const l = ['cruffin', 'cookie-chocolate', 'croissant-frambuesa', 'rol-canela'].map(P).filter((p) => p && !p.agotado);
       return l.length ? lista('Si es tu primera vez, prueba alguna de estas:', l.slice(0, 4), 'Dime cuál te apetece y te lo añado al encargo.') : R(`Pregunta en la tienda qué queda hoy: *${tel()}*.`);
@@ -746,7 +841,7 @@ Si estás en la tienda, avisa también al personal (o llama al *${tel()}*). Desd
     if (hits.length) return precios(hits, t);
     if (/\b(carta|menu|vitrina|precio|precios|cuanto|que teneis|que hay|que vendeis)\b/.test(t)) return R(`En la vitrina hay *cookies* (también en caja de 6), *croissants y bollería* (croissant, napolitana, cruffin, rol de canela) y *tartas por porción*. Los precios son de ejemplo hasta que los confirme la tienda. ¿Qué te enseño?`, { op: [btn('Cookies', 'que cookies teneis'), btn('Croissants', 'que croissants teneis'), btn('Tartas', 'que tartas teneis')], ir: 'vitrina' });
     if (/^(hola|buenas|hey|buenos dias|buenas tardes|buenas noches|que tal)\b/.test(t)) return R(`¡Hola! 👋 Soy el asistente automático de *La Pâtisserie de Mónica*. Te digo qué hay y cuánto cuesta, y si quieres te lo añado a tu encargo: prueba con «2 cookies y un cruffin de frambuesa».`, { op: INICIO() });
-    if (/\b(gracias|genial|perfecto|vale|ok|guay|adios|hasta luego)\b/.test(t)) return R('¡A ti! Que lo disfrutes 🌸');
+    if (/\b(gracias|genial|perfecto|vale|ok|guay|adios|hasta luego|thanks|thank you|bye)\b/.test(t)) return R('¡A ti! Que lo disfrutes 🌸');
     return R(`Eso no lo sé responder con la información de esta web 🙏 Puedo ayudarte con la vitrina, los precios, el horario o tu encargo. Si es otra cosa, pregúntalo en la tienda al *${tel()}*.`, { op: [...INICIO().slice(0, 3), lnk(`Llamar al ${tel()}`, telHref())], nota: true });
   }
 
@@ -775,10 +870,22 @@ Si estás en la tienda, avisa también al personal (o llama al *${tel()}*). Desd
     const p = /^[pd]-(.+)$/.exec(id); if (p) { const x = MC.plato(F(), p[1]); if (x) return x.corto || x.nombre; }
     return 'la página';
   }
-  function pinta(m) {
+  function pinta(m, nuevo) {
+    const pon = (el) => { if (nuevo) el.classList.add('entra'); cuerpo.append(el); };
     const d = document.createElement('div'); d.className = `msj ${m.quien === 'yo' ? 'yo' : 'bot'}`;
     if (m.quien === 'yo') d.textContent = m.texto; else conNegritas(d, m.texto);
-    cuerpo.append(d);
+    pon(d);
+    // la caja que propongo, vista desde arriba: la misma de «Mi encargo»
+    if (m.caja && W()) {
+      const k = document.createElement('div'); k.className = 'caja-chat';
+      const b = document.createElement('div'); b.className = 'caja-m'; b.setAttribute('aria-hidden', 'true'); W().llenaCaja(b, m.caja);
+      const ul = document.createElement('ul');
+      for (const l of m.caja) {
+        const v = MC.validaLinea(F(), l); if (!v.ok) continue;
+        const li = document.createElement('li'); li.textContent = `${v.linea.cant} × ${v.linea.nombre}${v.linea.eleccion ? ` (${v.linea.eleccion.toLowerCase()})` : ''}`; ul.append(li);
+      }
+      k.append(b, ul); pon(k);
+    }
     if (m.cards && m.cards.length) {
       const c = document.createElement('div'); c.className = 'tarjetas-chat';
       for (const x of m.cards) {
@@ -793,7 +900,7 @@ Si estás en la tienda, avisa también al personal (o llama al *${tel()}*). Desd
         mas.addEventListener('click', () => { if (matchMedia('(max-width: 720px)').matches && (MC.plato(F(), x.id)?.grupos || []).length) cerrar(false); W() && W().anadir(x.id, mas); });
         fila.append(tx, pr, mas); c.append(fila);
       }
-      cuerpo.append(c);
+      pon(c);
     }
     if (m.op && m.op.length) {
       const o = document.createElement('div'); o.className = 'opciones-chat';
@@ -806,16 +913,17 @@ Si estás en la tienda, avisa también al personal (o llama al *${tel()}*). Desd
         });
         o.append(b);
       }
-      cuerpo.append(o);
+      pon(o);
     }
-    if (m.nota) { const n = document.createElement('div'); n.className = 'msj nota'; n.textContent = 'Demostración: en la tienda de verdad, una pregunta así la contestaría el personal por teléfono o en persona.'; cuerpo.append(n); }
-    cuerpo.scrollTop = cuerpo.scrollHeight;
+    if (m.nota) { const n = document.createElement('div'); n.className = 'msj nota'; n.textContent = 'Demostración: en la tienda de verdad, una pregunta así la contestaría el personal por teléfono o en persona.'; pon(n); }
+    // una respuesta larga se lee desde el principio, no desde el final
+    cuerpo.scrollTop = nuevo && m.quien !== 'yo' ? d.offsetTop - cuerpo.offsetTop - 10 : cuerpo.scrollHeight;
   }
   function responde(r) {
     const m = Object.assign({ quien: 'bot' }, r);
     // en el móvil el chat ocupa la pantalla: la página se coloca detrás y un botón lleva a verlo
     if (m.ir && esMovil() && document.getElementById(m.ir)) { const z = m.ir; m.op = [...(m.op || []), accion(`👀 Ver ${nombreZona(z)}`, () => { irA(z, true); return null; })]; }
-    const { op, ...guardable } = m; historial.push(Object.assign(guardable, { ir: undefined, op: (op || []).filter((x) => !x.hacer) })); pinta(m); guardaHist();
+    const { op, ...guardable } = m; historial.push(Object.assign(guardable, { ir: undefined, op: (op || []).filter((x) => !x.hacer) })); pinta(m, true); guardaHist();
     if (m.ir) irA(m.ir, false);
   }
   function guardaHist() { try { sessionStorage.setItem(GUARDA, JSON.stringify(historial.slice(-30))); } catch (_) { /* nada */ } }
@@ -824,7 +932,7 @@ Si estás en la tienda, avisa también al personal (o llama al *${tel()}*). Desd
     texto = String(texto || '').trim().slice(0, 300);
     if (!texto || ocupado) return;
     const visible = texto.replace(/\bES\d{2}[ \d]{10,}|\b(?:\d[ -]?){13,19}\b/gi, '•••• (tapado)');
-    const yo = { quien: 'yo', texto: visible }; historial.push(yo); pinta(yo);
+    const yo = { quien: 'yo', texto: visible }; historial.push(yo); pinta(yo, true);
     ocupado = true;
     const esc = document.createElement('div'); esc.className = 'escribiendo'; esc.setAttribute('aria-label', 'Escribiendo'); esc.innerHTML = '<i></i><i></i><i></i>'; cuerpo.append(esc); cuerpo.scrollTop = cuerpo.scrollHeight;
     esperaRespuesta = setTimeout(() => {
@@ -833,16 +941,16 @@ Si estás en la tienda, avisa también al personal (o llama al *${tel()}*). Desd
       responde(r); ocupado = false;
     }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 380);
   }
-  function bienvenida() { responde(R(`¡Hola! 👋 Soy el *asistente automático* de La Pâtisserie de Mónica (no soy una persona). Te digo qué hay, qué lleva y cuánto cuesta, y te lo añado a tu encargo.\n\nPrueba con «2 cookies y un cruffin de frambuesa». Si prefieres hablar con la tienda: *${tel()}*.`, { op: INICIO() })); }
+  function bienvenida() { responde(R('¡Hola! 👋 Soy el *asistente automático* de la tienda, no una persona. Te digo qué hay, qué lleva y cuánto cuesta, y te lo pongo en la caja.', { op: INICIO() })); }
   let antes = null;
   function abrir(pregunta) {
     antes = document.activeElement; panel.classList.add('abierto'); boton.setAttribute('aria-expanded', 'true'); boton.hidden = true;
     if (!cuerpo.childElementCount) {
       let previo = []; try { previo = JSON.parse(sessionStorage.getItem(GUARDA) || '[]'); } catch (_) { previo = []; }
-      if (previo.length) { historial = previo; previo.forEach(pinta); } else bienvenida();
+      if (previo.length) { historial = previo; previo.forEach((m) => pinta(m)); } else { bienvenida(); cuerpo.scrollTop = 0; }
     }
     if (pregunta) enviar(pregunta);
-    setTimeout(() => entrada.focus({ preventScroll: true }), 60);
+    setTimeout(() => (esMovil() ? panel : entrada).focus({ preventScroll: true }), 60);
   }
   function cerrar(devolver = true) {
     panel.classList.remove('abierto'); boton.setAttribute('aria-expanded', 'false'); boton.hidden = false;
@@ -852,8 +960,8 @@ Si estás en la tienda, avisa también al personal (o llama al *${tel()}*). Desd
   $('#asisCierra').addEventListener('click', () => cerrar());
   $('#asisNuevo').addEventListener('click', () => {
     clearTimeout(esperaRespuesta); ocupado = false;
-    pendiente = null; ultimo = null; ultimaLinea = null; ultimaLista = []; alergia = '';
-    historial = []; cuerpo.innerHTML = ''; guardaHist(); bienvenida(); entrada.focus();
+    pendiente = null; propuesta = null; ultimo = null; ultimaLinea = null; ultimaLista = []; alergia = '';
+    enCaja = null; historial = []; cuerpo.innerHTML = ''; guardaHist(); bienvenida(); if (!esMovil()) entrada.focus();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('abierto') && !document.querySelector('dialog[open]')) cerrar(); });
   form.addEventListener('submit', (e) => { e.preventDefault(); const v = entrada.value; entrada.value = ''; enviar(v); });

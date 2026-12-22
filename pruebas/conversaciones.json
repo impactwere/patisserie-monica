@@ -218,5 +218,9 @@
    "¿hay algo con pistacho?",
    "algo con chocolate blanco"
   ]
- }
+ },
+  {"nombre": "caja guiada con botones de palabra", "mensajes": ["móntame una caja", "somos 3", "fruta", "añádela", "!carro"]},
+  {"nombre": "caja guiada: cambia de idea a mitad", "mensajes": ["quiero montar una caja", "¿a qué hora abrís el lunes?", "una caja para 4 con chocolate", "otro gusto", "quita todo", "!carro"]},
+  {"nombre": "contacto: mapa, teléfono y redes", "mensajes": ["¿cómo llego a la tienda?", "¿cuál es el teléfono?", "¿tenéis instagram o whatsapp?", "¿eres una persona?"]},
+  {"nombre": "recogida y lo que no consta", "mensajes": ["¿puedo recogerlo hoy?", "¿el croissant está recién hecho?", "¿cuántas calorías tiene un cruffin?", "¿hacéis roscón de reyes?", "¿tenéis algo sin azúcar? soy diabética"]}
 ]

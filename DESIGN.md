@@ -21,6 +21,8 @@ La v2 copiaba la estructura de MentaCanela. De ella queda el motor del encargo y
   Escala: 14 · 16 · 18 · 24 · 36 · título fluido · nombre de la portada.
 - **Forma:** 12 px en controles, 24 px en hojas, arco de escaparate en las fotos. Sin tarjetas: la foto y el texto van sobre la pared.
 - **Ritmo de la vitrina:** rejilla de 12 columnas con anchos distintos por fila (`RITMO` en `plantillas.js`), misma altura en cada fila.
+  Desde 1240 px el nombre de cada parte va a la izquierda y se queda quieto mientras pasan sus piezas; así las fotos miden 22vw de alto
+  (un cuarto menos que antes) y una parte entera cabe en la pantalla. En tableta, tres por fila; en móvil, dos.
 - **Movimiento:** una curva para entrar `cubic-bezier(.2,.8,.2,1)`; 150 ms al pulsar, 250–450 ms al abrir, salidas más cortas.
 
 ## La escena (`efectos.js`)
@@ -29,6 +31,16 @@ La v2 copiaba la estructura de MentaCanela. De ella queda el motor del encargo y
 - El desplazamiento es el del navegador: no se secuestra. Solo se tocan `transform` y `opacity`, y no se dibuja nada en reposo.
 - La sombra es una silueta aparte ya difuminada: no gira con la pieza y se aleja cuanto más alto está.
 - Sin JavaScript o con «reducir movimiento»: portada quieta, los tres pasos a la vista y la caja ya llena (`caja-llena.webp`).
+
+## Contacto y asistente (22/12/2026)
+- **Mapa y teléfono, a un toque en todas las pantallas:** en la cabecera (el número entero desde 1400 px; si no, el icono), en la
+  dirección de la portada, arriba del panel del asistente, en Visítanos y en la confirmación del encargo. Solo lo comprobado: Google
+  Maps y 949 20 03 32. En pantallas estrechas la flor deja su sitio al nombre para que quepan.
+- **El asistente vive abajo a la derecha.** Es el único botón flotante. En la portada dice «¿Te ayudo?» y ocupa el hueco que le guarda
+  «Montar mi caja»; al bajar se recoge en un círculo de 56 px para no tapar las piezas. El panel crece desde el botón (`clip-path`) y
+  vuelve a él. En móvil sube por encima de la barra de «Mi encargo», y al abrirlo no salta el teclado.
+- **La caja guiada** («Móntame una caja»: para cuántos, qué apetece) enseña la propuesta en la misma caja de cartón que «Mi encargo».
+- La cabecera lleva fondo en cuanto el nombre sale de la portada: antes las piezas pasaban por detrás del texto y no se leía.
 
 ## Otros gestos
 - Al añadir, la pieza vuela en curva hasta la cajita de la cabecera, que abre la tapa.
@@ -42,5 +54,5 @@ Piezas, caja, tapa y fotos creadas con GPT con el mismo estilo (encargos en `../
 las den, con permiso escrito.
 
 ## Lo que no se hace
-Botones flotantes, carruseles, galería de relleno, iconos por sección, tarjetas dentro de tarjetas, animaciones sin fin, textos que
+Más botones flotantes que el del asistente, globos que saltan solos, carruseles, galería de relleno, iconos por sección, tarjetas dentro de tarjetas, animaciones sin fin, textos que
 aparecen al bajar, inventar reseñas o «lo más vendido», «abierto ahora» de un día sin confirmar, la valoración de Google.

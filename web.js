@@ -498,7 +498,7 @@
       const pr = document.createElement('span'); pr.className = 'ok-l-pr'; pr.textContent = l.importe != null ? MC.euros(l.importe) : '';
       li.append(tx, pr); ul.append(li);
     });
-    $('#okHora').textContent = `En ${F.direccion}`;
+    $('#okHora').textContent = `Cómo llegar: ${F.direccion}`;
     $('#okTotal').textContent = MC.euros(p.total);
     $('#okPago').textContent = 'Pagas al recogerlo en la tienda. Es una demostración: este encargo no se ha enviado a la pastelería.';
     if (!dlgOk.open) dlgOk.showModal();
@@ -534,5 +534,5 @@
   abreDesdeHash();
 
   // para el asistente y las pruebas
-  window.MCWeb = { anadir, anadeLinea, quitaUno, fijaLinea, abreFicha, abrePedido, abreConfirmacion, ultimo: () => ultimo, F: () => F, carro: () => carro, totalCarro, cuantos: () => carro.reduce((s, l) => s + l.cant, 0), porPlato: cuantos };
+  window.MCWeb = { anadir, anadeLinea, quitaUno, fijaLinea, abreFicha, abrePedido, abreConfirmacion, ultimo: () => ultimo, F: () => F, carro: () => carro, totalCarro, cuantos: () => carro.reduce((s, l) => s + l.cant, 0), porPlato: cuantos, llenaCaja };
 })();

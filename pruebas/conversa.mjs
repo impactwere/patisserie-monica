@@ -39,10 +39,10 @@ for (const c of convs) {
     }, hora);
   }
   p.on('dialog', (d) => d.dismiss());
-  await p.goto(`${base}/`, { waitUntil: 'load' });
-  await p.evaluate(() => { sessionStorage.clear(); localStorage.clear(); });
-  await p.goto(`${base}/`, { waitUntil: 'load' });
-  await espera(600);
+  // una sola carga, ya con el navegador vacío, y sin esperar a las fotos: aquí solo se leen textos y el encargo
+  await p.evaluateOnNewDocument(() => { sessionStorage.clear(); localStorage.clear(); });
+  await p.goto(`${base}/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await p.waitForFunction(() => window.MCAsistente && window.MCWeb && window.MCWeb.F(), { timeout: 30000 });
   // bloquea el envío de pedidos y avisos
   await p.evaluate(() => { const F = window.fetch; window.fetch = (u, o) => (o && o.method && o.method !== 'GET' ? Promise.resolve(new Response('{}', { status: 200 })) : F(u, o)); });
   await p.evaluate(() => window.MCAsistente && window.MCAsistente.abrir());
@@ -91,7 +91,10 @@ for (const c of convs) {
     turnos.push({ cliente: m, ...(r || { respuesta: '(sin respuesta en 3 s)' }), ...(dlg ? { dialogo: dlg } : {}), carro: await carro(p) });
   }
   salida.push({ nombre: c.nombre, turnos, errores });
+  console.error(`${salida.length}/${convs.length} ${c.nombre}${errores.length ? ' · ERRORES ' + errores.join(' | ') : ''}`);
   await p.close();
 }
-await nav.close();
-console.log(JSON.stringify(salida, null, 1));
+// primero el resultado: con el ordenador cargado, cerrar Chrome puede tardar más que toda la prueba
+fs.writeFileSync(1, JSON.stringify(salida, null, 1) + '\n');
+await Promise.race([nav.close(), espera(8000)]);
+process.exit(salida.some((c) => c.errores.length) ? 1 : 0);
