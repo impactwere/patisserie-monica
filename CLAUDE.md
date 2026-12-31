@@ -34,7 +34,7 @@ Cambios grandes o arriesgados: rama (`git switch -c <nombre>`), `git push -u ori
 ## 3. Reglas de este repositorio
 
 - GitHub Pages: un push a `main` publica en https://impactwere.com/patisserie-monica/ .
-- Diseño, estructura y motor copiados de MentaCanela (`DESIGN.md` dice qué se copia y qué cambia): paleta de la pared y el rótulo de la tienda, Instrument Serif + Figtree, foto en arco, caja de cartón y la flor del logotipo como sello.
+- Diseño propio, versión 3 «La caja»: manda `DESIGN.md`. El motor del asistente y de la carta sale de MentaCanela.
 - La vitrina sale de `ficha.json` → `python construir.py` (escribe `ficha.js` y los bloques de `index.html` con `plantillas.js`): nunca se editan a mano esos bloques.
 - **No inventar** precios, horarios, productos, formas de pago ni «lo más vendido». Solo el horario del lunes está comprobado (Google): lo demás va como «por confirmar» y ni la web ni el asistente dicen «abierto» o «abre» de un día sin confirmar.
 - Asistente (`asistente.js`, sin IA externa): 112 lo primero ante una reacción, nunca «sin gluten» asegurado, pedir una persona va antes que nada, el texto del visitante siempre como texto. Tras cambiarlo: `node --check` y las 32 conversaciones de `pruebas/conversaciones.json` revisadas.
